@@ -1,0 +1,81 @@
+name: Nix
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  links:
+    name: links and configurations on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - uses: cachix/install-nix-action@v32.1.0
+        with:
+          extra_nix_config: experimental-features = nix-command flakes
+
+      - name: Lint the installer
+        run: nix run --inputs-from . nixpkgs#shellcheck -- install.sh
+
+      # Activate only .nix/links.nix, without the packages, so the job tests
+      # the linking in a scratch HOME without downloading every tool.
+      - name: Link into a scratch HOME
+        env:
+          HOME: ${{ runner.temp }}/home
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME"
+          ln -s "$GITHUB_WORKSPACE" "$HOME/.dotfiles"
+          printf 'pre-existing\n' > "$HOME/.bashrc"
+
+          nix build --impure --out-link "$RUNNER_TEMP/links" --expr '
+            let
+              flake = builtins.getFlake (toString ./.);
+            in
+            (flake.inputs.home-manager.lib.homeManagerConfiguration {
+              pkgs = flake.inputs.nixpkgs.legacyPackages.${builtins.currentSystem};
+              modules = [
+                ./.nix/links.nix
+                {
+                  home.username = builtins.getEnv "USER";
+                  home.homeDirectory = builtins.getEnv "HOME";
+                  home.stateVersion = "26.11";
+                }
+              ];
+            }).activationPackage'
+          HOME_MANAGER_BACKUP_EXT=hm-backup "$RUNNER_TEMP/links/activate"
+
+          test "$(cat "$HOME/.bashrc")" = "$(cat bash/.bashrc)"
+          grep -qx 'pre-existing' "$HOME/.bashrc.hm-backup"
+          test -d "$HOME/.config/nvim"
+          test -e "$HOME/.local/share/fonts/UndefinedNerdFont-Medium.otf"
+          test -d "$HOME/scripts"
+
+          if [ "$(uname -s)" = "Darwin" ]; then
+            test ! -e "$HOME/.config/sway"
+            test ! -e "$HOME/.config/hypr"
+          else
+            test -d "$HOME/.config/sway"
+            test -d "$HOME/.config/hypr"
+          fi
+
+      - name: Evaluate every configuration
+        run: |
+          set -euo pipefail
+          if [ "$(uname -s)" = "Darwin" ]; then
+            nix eval --raw .#darwinConfigurations.lucy.system.drvPath
+            nix eval --impure --raw .#homeConfigurations.aarch64-darwin.activationPackage.drvPath
+          else
+            nix eval --impure --raw .#homeConfigurations.x86_64-linux.activationPackage.drvPath
+            nix eval --impure --raw .#homeConfigurations.aarch64-linux.activationPackage.drvPath
+            nix eval --impure --json .#nixOnDroidConfigurations.default.config.home-manager.config.home.packages \
+              --apply 'ps: builtins.length ps'
+          fi

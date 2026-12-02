@@ -23,6 +23,8 @@ let
   };
 in
 {
+  imports = [ ./links.nix ];
+
   home.stateVersion = "26.11";
 
   home.packages = with pkgs; [

@@ -2,12 +2,10 @@
 #
 # Dotfiles installer.
 #
-# Reuses (or clones) the dotfiles repository and symlinks every package into
-# $HOME using ./scripts/scripts/tido (installed as `tido`), a dependency-free
-# replacement for GNU Stow. Conflicting files are moved into a timestamped
-# backup directory; nothing is deleted during the install.
-#
-# Programs come from flake.nix through Nix, which is installed when missing.
+# Reuses (or clones) the dotfiles repository at ~/.dotfiles, installs Nix when
+# it is missing, and switches the configuration in flake.nix. home-manager
+# installs the programs and links every package into $HOME; a file it would
+# replace is renamed with an .hm-backup suffix, never deleted.
 
 
 set -eu
@@ -71,9 +69,7 @@ check_dependencies() {
     missing_deps=""
 
     command_exists git || missing_deps="$missing_deps git"
-    if ! command_exists curl && ! command_exists wget; then
-        missing_deps="$missing_deps curl-or-wget"
-    fi
+    command_exists curl || missing_deps="$missing_deps curl"
 
     if [ -n "$missing_deps" ]; then
         error "Missing required dependencies:${missing_deps}"
@@ -85,65 +81,33 @@ check_dependencies() {
     success "All dependencies are installed"
 }
 
-# Work out where the dotfiles live.
-#
-# A real checkout at ~/.dotfiles is the source of truth: it is used and updated
-# in place, and it is never replaced by a symlink. An earlier installer did
-# exactly that, moving the user's clone aside and leaving ~/.dotfiles a link.
-# $DOTFILES, when set (tiroir exports it), overrides that location.
+# The links home-manager creates point into ~/.dotfiles, so the checkout lives
+# there: a clone, or a symlink to one. It is fast-forwarded when present and
+# cloned when missing. A checkout elsewhere is refused rather than linked from,
+# and anything else at ~/.dotfiles is moved aside before the clone.
 resolve_source() {
-    script_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)"
-
-    # 1. $DOTFILES from the environment, when it points at a checkout.
-    if [ -n "${DOTFILES:-}" ]; then
-        if [ -f "$DOTFILES/install.sh" ] && [ -d "$DOTFILES/scripts" ]; then
-            SOURCE_DIR="$(cd -P "$DOTFILES" 2>/dev/null && pwd -P)"
-            info "Using \$DOTFILES checkout: $SOURCE_DIR"
-            update_repo
-            return 0
-        fi
-        warn "\$DOTFILES ($DOTFILES) is not a dotfiles checkout; ignoring it"
-    fi
-
-    # 2. A real checkout at ~/.dotfiles - the canonical location.
-    if [ -d "$DOTFILES_LINK/.git" ] && [ ! -L "$DOTFILES_LINK" ]; then
+    if [ -d "$DOTFILES_LINK/.git" ]; then
         SOURCE_DIR="$DOTFILES_LINK"
         info "Using checkout: $SOURCE_DIR"
         update_repo
         return 0
     fi
 
-    # 3. ~/.dotfiles is a symlink to a checkout (made by an older installer).
-    #    Keep working from it, but never create one again.
-    if [ -L "$DOTFILES_LINK" ]; then
-        # readlink -f is missing before macOS 12.3 and on BusyBox, so resolve
-        # through cd/pwd -P instead.
-        resolved="$(cd -P "$DOTFILES_LINK" 2>/dev/null && pwd -P || true)"
-        if [ -n "$resolved" ] && [ -d "$resolved" ]; then
-            SOURCE_DIR="$resolved"
-            warn "$DOTFILES_LINK is a symlink to $SOURCE_DIR; a real clone is preferred"
-            return 0
-        fi
-        warn "Removing dangling symlink: $DOTFILES_LINK"
-        rm -- "$DOTFILES_LINK"
+    script_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+    if [ -f "$script_dir/flake.nix" ] && [ -f "$script_dir/install.sh" ]; then
+        error "This checkout is at $script_dir, but the links point at $DOTFILES_LINK"
+        printf '%bMove it there, then run %s/install.sh%b\n' "${YELLOW}" "$DOTFILES_LINK" "${NC}"
+        exit 1
     fi
 
-    # 4. Running from a local checkout never clones over it.
-    if [ -f "$script_dir/install.sh" ] && [ -d "$script_dir/scripts" ]; then
-        SOURCE_DIR="$script_dir"
-        info "Using local checkout: $SOURCE_DIR"
-        return 0
-    fi
-
-    # 5. Something else lives at ~/.dotfiles - preserve it, then clone.
-    if [ -e "$DOTFILES_LINK" ]; then
+    if [ -e "$DOTFILES_LINK" ] || [ -L "$DOTFILES_LINK" ]; then
         mkdir -p -- "$BACKUP_DIR"
         mv -- "$DOTFILES_LINK" "$BACKUP_DIR/.dotfiles-pre-existing"
         warn "Existing $DOTFILES_LINK moved to $BACKUP_DIR/.dotfiles-pre-existing"
     fi
 
     info "Cloning dotfiles into $DOTFILES_LINK"
-    if git clone --depth 1 "$DOTFILES_REPO" "$DOTFILES_LINK"; then
+    if git clone "$DOTFILES_REPO" "$DOTFILES_LINK"; then
         SOURCE_DIR="$DOTFILES_LINK"
         success "Repository cloned"
     else
@@ -179,115 +143,6 @@ init_submodules() {
         success "Submodules ready"
     else
         warn "Could not initialize submodules"
-    fi
-}
-
-# Copy one existing item into the backup directory. Symlinks are skipped: they
-# are recreated by tido and the link itself carries no data.
-backup_item() {
-    src="$1"
-    dest="$2"
-    label="$3"
-
-    [ -e "$src" ] || return 1
-    [ -L "$src" ] && return 1
-
-    mkdir -p -- "$(dirname -- "$dest")"
-
-    if cp -R -- "$src" "$dest" 2>/dev/null; then
-        info "Backed up: $label"
-        return 0
-    fi
-
-    warn "Failed to backup: $label"
-    return 1
-}
-
-# Create backup of existing configuration
-create_backup() {
-    info "Creating backup of existing configuration..."
-    mkdir -p -- "$BACKUP_DIR/.config"
-
-    files_to_backup="
-        .bashrc .bash_profile .bash_settings .bash_interactive
-        .prompt .profile .zprofile .zshrc .zsh_interactive
-        .zsh_settings .aliases .functions .variables
-    "
-    dirs_to_backup=".vim .fonts scripts .local/share/fonts"
-    config_dirs_to_backup="nvim mise kitty sway hypr foot mako facile palette widgets vis yazi"
-
-    backup_count=0
-
-    for item in $files_to_backup; do
-        if backup_item "$HOME/$item" "$BACKUP_DIR/$item" "$item"; then
-            backup_count=$((backup_count + 1))
-        fi
-    done
-
-    for item in $dirs_to_backup; do
-        if backup_item "$HOME/$item" "$BACKUP_DIR/$item" "$item"; then
-            backup_count=$((backup_count + 1))
-        fi
-    done
-
-    for item in $config_dirs_to_backup; do
-        if backup_item "$HOME/.config/$item" "$BACKUP_DIR/.config/$item" ".config/$item"; then
-            backup_count=$((backup_count + 1))
-        fi
-    done
-
-    if [ "$backup_count" -gt 0 ]; then
-        success "Backed up $backup_count items to: $BACKUP_DIR"
-    else
-        info "No existing configuration files found to backup"
-    fi
-}
-
-# Link every dotfiles package into $HOME with tido.
-#
-# tido is the single linker: it links all non-hidden package directories, so
-# the installer does not pass a hardcoded list that can drift from the repo.
-install_dotfiles() {
-    tido_script="$SOURCE_DIR/scripts/scripts/tido"
-
-    if [ ! -f "$tido_script" ]; then
-        error "tido not found in $SOURCE_DIR"
-        return 1
-    fi
-
-    info "Linking dotfiles with tido..."
-    if sh -- "$tido_script" link --target "$HOME" --backup "$BACKUP_DIR"; then
-        success "Dotfiles configuration completed"
-    else
-        error "Dotfiles linking failed"
-        return 1
-    fi
-}
-
-# macOS does not scan ~/.local/share/fonts the way fontconfig does on Linux, so
-# the fonts package would be linked but never picked up. Symlink each font into
-# ~/Library/Fonts, which Font Book and terminal emulators do read. Existing
-# files are left alone; nothing is overwritten.
-install_fonts_macos() {
-    [ "$(uname -s)" = "Darwin" ] || return 0
-
-    font_src="$HOME/.local/share/fonts"
-    [ -d "$font_src" ] || return 0
-
-    mkdir -p "$HOME/Library/Fonts"
-    linked=0
-    for font in "$font_src"/*.otf "$font_src"/*.ttf; do
-        [ -e "$font" ] || continue
-        dest="$HOME/Library/Fonts/${font##*/}"
-        if [ -e "$dest" ] || [ -L "$dest" ]; then
-            continue
-        fi
-        ln -s "$font" "$dest"
-        linked=$((linked + 1))
-    done
-
-    if [ "$linked" -gt 0 ]; then
-        success "Linked $linked font(s) into ~/Library/Fonts"
     fi
 }
 
@@ -329,13 +184,13 @@ install_nix() {
     [ -n "$(nix_bin)" ] && return 0
 
     if is_termux; then
-        warn "Termux cannot run Nix: install the Nix-on-Droid app and run this installer inside it"
+        error "Termux cannot run Nix: install the Nix-on-Droid app and run this installer inside it"
         return 1
     fi
 
     for util in curl tar xz; do
         if ! command_exists "$util"; then
-            warn "The Nix installer needs $util; install it, then re-run the installer"
+            error "The Nix installer needs $util; install it, then re-run the installer"
             return 1
         fi
     done
@@ -348,7 +203,7 @@ install_nix() {
     nix_installer="$(mktemp)"
     if ! curl -fsSL https://nixos.org/nix/install -o "$nix_installer"; then
         rm -f -- "$nix_installer"
-        warn "Could not download the Nix installer"
+        error "Could not download the Nix installer"
         return 1
     fi
 
@@ -358,7 +213,7 @@ install_nix() {
         success "Installed Nix"
     else
         rm -f -- "$nix_installer"
-        warn "Failed to install Nix"
+        error "Failed to install Nix"
         return 1
     fi
 }
@@ -376,105 +231,81 @@ enable_flakes() {
     info "Enabled flakes in $conf"
 }
 
-# Install the packages declared in flake.nix. Nix-on-Droid and Macs with their
+# Install the packages and links declared in flake.nix. Nix-on-Droid and Macs with their
 # own nix-darwin configuration switch the whole system; every other machine
 # gets the standalone home-manager configuration for its platform. The
 # nix-darwin and home-manager CLIs come from the flake's lock, so they always
 # match the modules.
 apply_nix() {
     nix="$(nix_bin)"
-    [ -n "$nix" ] || return 0
+    [ -n "$nix" ] || return 1
 
     if command_exists nix-on-droid; then
         info "Switching the Nix-on-Droid configuration..."
-        if nix-on-droid switch --flake "$SOURCE_DIR"; then
-            success "Nix-on-Droid configuration applied"
-        else
-            warn "Nix-on-Droid switch failed"
-        fi
+        nix-on-droid switch --flake "$SOURCE_DIR" || return 1
+        success "Nix-on-Droid configuration applied"
         return 0
     fi
 
     if [ "$(uname -s)" = "Darwin" ]; then
         host="$(scutil --get LocalHostName 2>/dev/null || hostname -s)"
-        if ! darwin_hosts="$("$nix" eval --json "$SOURCE_DIR#darwinConfigurations" --apply builtins.attrNames)"; then
-            warn "flake.nix does not evaluate, skipping the packages"
-            return 0
-        fi
+        darwin_hosts="$("$nix" eval --json "$SOURCE_DIR#darwinConfigurations" --apply builtins.attrNames)" || return 1
         if printf '%s\n' "$darwin_hosts" | grep -q "\"$host\""; then
             info "Switching the nix-darwin configuration for $host (asks for sudo)..."
-            if sudo "$nix" run --inputs-from "$SOURCE_DIR" nix-darwin -- switch --flake "$SOURCE_DIR#$host"; then
-                success "nix-darwin configuration applied"
-            else
-                warn "nix-darwin switch failed"
-            fi
+            sudo "$nix" run --inputs-from "$SOURCE_DIR" nix-darwin -- switch --flake "$SOURCE_DIR#$host" || return 1
+            success "nix-darwin configuration applied"
             return 0
         fi
     fi
 
-    if ! system="$("$nix" eval --impure --raw --expr builtins.currentSystem)"; then
-        warn "nix is not working, skipping the packages"
-        return 0
-    fi
+    system="$("$nix" eval --impure --raw --expr builtins.currentSystem)" || return 1
     info "Applying the home-manager configuration for $system..."
-    if "$nix" run --inputs-from "$SOURCE_DIR" home-manager -- \
-        switch --flake "$SOURCE_DIR#$system" --impure -b hm-backup; then
-        success "home-manager configuration applied"
-    else
-        warn "home-manager switch failed; flake.nix may not support $system"
-    fi
+    "$nix" run --inputs-from "$SOURCE_DIR" home-manager -- \
+        switch --flake "$SOURCE_DIR#$system" --impure -b hm-backup || return 1
+    success "home-manager configuration applied"
 }
 
-facile_bin() {
-    tool_bin facile
-}
+# Install kit when it is missing, then install the Facile tools the shell
+# config calls. kit sync installs what ~/.config/kit/kit.yml lists; kit add
+# then covers tiroir, palette and poke on a machine whose list lacks them. kit
+# add rebuilds a tool even when it is installed, so only missing ones are added.
+install_kit() {
+    kit="$(tool_bin kit)"
 
-install_facile() {
-    facile="$(facile_bin)"
-
-    if [ -z "$facile" ]; then
-        if ! command_exists curl && ! command_exists wget; then
-            warn "neither curl nor wget available, skipping facile install"
+    if [ -z "$kit" ]; then
+        kit_installer="$(mktemp)"
+        if ! curl -fsSL https://raw.githubusercontent.com/FacileStudio/kit/main/install.sh -o "$kit_installer"; then
+            rm -f -- "$kit_installer"
+            warn "Could not download the kit installer"
             return 0
         fi
 
-        mkdir -p -- "$HOME/.local/bin"
-        info "Installing facile..."
-        ok=0
-        if command_exists curl; then
-            curl -fsSL https://raw.githubusercontent.com/FacileStudio/facile/main/install.sh | bash >/dev/null 2>&1 && ok=1
-        elif command_exists wget; then
-            wget -qO- https://raw.githubusercontent.com/FacileStudio/facile/main/install.sh | bash >/dev/null 2>&1 && ok=1
-        fi
-
-        if [ "$ok" -eq 1 ]; then
-            export PATH="$HOME/.local/bin:$PATH"
-            facile="$(facile_bin)"
-            success "Installed facile into $HOME/.local/bin"
+        info "Installing kit..."
+        if sh "$kit_installer" --no-path; then
+            rm -f -- "$kit_installer"
+            kit="$(tool_bin kit)"
+            success "Installed kit into $HOME/.local/bin"
         else
-            warn "Failed to install facile"
+            rm -f -- "$kit_installer"
+            warn "Failed to install kit"
             return 0
         fi
-    else
-        info "facile is already installed"
     fi
 
-    if [ -n "$facile" ]; then
-        missing_tools=""
-        [ -n "$(tool_bin tiroir)" ] || missing_tools="$missing_tools tiroir"
-        [ -n "$(tool_bin palette)" ] || missing_tools="$missing_tools palette"
-        [ -n "$(tool_bin poke)" ] || missing_tools="$missing_tools poke"
-        if [ -z "$missing_tools" ]; then
-            info "facile tools already installed (tiroir, palette, poke)"
-        else
-            info "Installing facile tools:$missing_tools"
-            # shellcheck disable=SC2086
-            if "$facile" install $missing_tools; then
-                success "Installed facile tools:$missing_tools"
-            else
-                warn "Some facile tools could not be installed"
-            fi
-        fi
+    [ -n "$kit" ] || return 0
+
+    if [ -f "$HOME/.config/kit/kit.yml" ]; then
+        "$kit" sync || warn "kit could not install everything on its list"
+    fi
+
+    missing_tools=""
+    for tool in tiroir palette poke; do
+        [ -n "$(tool_bin "$tool")" ] || missing_tools="$missing_tools $tool"
+    done
+    if [ -n "$missing_tools" ]; then
+        info "Installing Facile tools:$missing_tools"
+        # shellcheck disable=SC2086
+        "$kit" add $missing_tools || warn "Some Facile tools could not be installed"
     fi
 
     palette_cmd="$(tool_bin palette)"
@@ -569,14 +400,12 @@ show_summary() {
 
     printf '%bInstallation Details:%b\n' "${WHITE}" "${NC}"
     printf '  %b-%b Source:      %s\n' "${CYAN}" "${NC}" "$SOURCE_DIR"
-    printf '  %b-%b Backup:      %s\n' "${CYAN}" "${NC}" "$BACKUP_DIR"
+    printf '  %b-%b Backups:     files home-manager replaced end in .hm-backup\n' "${CYAN}" "${NC}"
     printf '  %b-%b Install time: %s\n' "${CYAN}" "${NC}" "$(date)"
 
-    printf '\n%bManaging the symlinks:%b\n' "${WHITE}" "${NC}"
-    printf '  %b-%b Re-link everything:  %btido link%b\n' "${CYAN}" "${NC}" "${YELLOW}" "${NC}"
-    printf '  %b-%b Preview changes:     %btido list%b\n' "${CYAN}" "${NC}" "${YELLOW}" "${NC}"
-    printf '  %b-%b Remove a package:    %btido unlink nvim%b\n' "${CYAN}" "${NC}" "${YELLOW}" "${NC}"
-    printf '  %b-%b Clean backup files:  %btido clean%b\n' "${CYAN}" "${NC}" "${YELLOW}" "${NC}"
+    printf '\n%bAfter editing the repository:%b\n' "${WHITE}" "${NC}"
+    printf '  %b-%b Edited a config file: nothing to do, the links point at the checkout\n' "${CYAN}" "${NC}"
+    printf '  %b-%b Added a file or package: re-run %b~/.dotfiles/install.sh%b to switch\n' "${CYAN}" "${NC}" "${YELLOW}" "${NC}"
 
     printf '\n%bNext Steps:%b\n' "${WHITE}" "${NC}"
     printf '  %b1.%b Restart your terminal or run: %bsource ~/.bashrc%b (or ~/.zshrc)\n' "${CYAN}" "${NC}" "${YELLOW}" "${NC}"
@@ -611,26 +440,13 @@ main() {
         warn "tmux-yank needs a clipboard helper (pbcopy on macOS, wl-clipboard on Wayland, xclip or xsel on X11)"
     fi
 
-    if [ -f /etc/alpine-release ] || (command_exists ldd && ldd --version 2>&1 | grep -qi musl); then
-        if [ ! -f /usr/include/linux/errqueue.h ] || ! command_exists cc; then
-            warn "musl detected without build essentials; for Node and C/Rust tools, install: apk add build-base linux-headers libgcc libstdc++"
-        fi
-    fi
-
     resolve_source
     init_submodules
 
-    printf '\n%bInstalling dotfiles...%b\n' "${YELLOW}" "${NC}"
-    printf '%bBackup location: %s%b\n' "${WHITE}" "$BACKUP_DIR" "${NC}"
-
-    create_backup
-    install_dotfiles || { error "Dotfiles installation failed"; exit 1; }
-    install_fonts_macos
-    if install_nix; then
-        enable_flakes
-        apply_nix
-    fi
-    install_facile
+    install_nix || exit 1
+    enable_flakes
+    apply_nix || { error "Switching the Nix configuration failed"; exit 1; }
+    install_kit
     seed_tiroir_defaults
 
     show_summary

@@ -1,0 +1,41 @@
+{ config, lib, pkgs, ... }:
+let
+  repo = ../.;
+  checkout = "${config.home.homeDirectory}/.dotfiles";
+  linuxOnly = [ "foot" "hypr" "mako" "niri" "sway" "waybar" "widgets" ];
+  alwaysShared = [ ".config" ".local" ".local/share" ];
+
+  packages = lib.attrNames (lib.filterAttrs
+    (name: type: type == "directory"
+      && !lib.hasPrefix "." name
+      && !(pkgs.stdenv.hostPlatform.isDarwin && lib.elem name linuxOnly))
+    (builtins.readDir repo));
+
+  join = rel: name: if rel == "" then name else "${rel}/${name}";
+
+  childrenOf = rel: lib.concatMap
+    (pkg:
+      let dir = "${repo}/${pkg}/${rel}"; in
+      lib.optionals (builtins.pathExists dir && builtins.readFileType dir == "directory")
+        (lib.mapAttrsToList (name: type: { inherit pkg name type; }) (builtins.readDir dir)))
+    packages;
+
+  walk = rel: lib.concatLists (lib.mapAttrsToList
+    (name: owners:
+      let path = join rel name; in
+      if lib.length owners > 1 || lib.elem path alwaysShared
+      then walk path
+      else [ (lib.nameValuePair path {
+        source = config.lib.file.mkOutOfStoreSymlink "${checkout}/${(lib.head owners).pkg}/${path}";
+      }) ])
+    (lib.groupBy (child: child.name) (childrenOf rel)));
+  fonts = "fonts/.local/share/fonts";
+  macFonts = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin (lib.mapAttrs'
+    (name: _: lib.nameValuePair "Library/Fonts/${name}" {
+      source = config.lib.file.mkOutOfStoreSymlink "${checkout}/${fonts}/${name}";
+    })
+    (builtins.readDir "${repo}/${fonts}"));
+in
+{
+  home.file = lib.listToAttrs (walk "") // macFonts;
+}

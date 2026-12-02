@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal dotfiles, linked into `$HOME` with [`tido`](./scripts/scripts/tido), a dependency-free symlink manager included in this repository.
+Personal dotfiles for macOS, Linux and Android. Nix installs the programs, and home-manager links every config file into `$HOME`.
 
 ## Requirements
 
@@ -51,7 +51,7 @@ only you can choose a school directory or an ntfy topic.
 
 | Variable        | Used by | Purpose |
 | --------------- | ------- | ------- |
-| `DOTFILES`      | `install.sh`, `tido`, `palette-vis`, `god` | Path to this checkout. Tiroir exports it; the installer and `tido` fall back to `~/.dotfiles`. |
+| `DOTFILES`      | `palette-vis`, `god` | Path to this checkout, always `~/.dotfiles`. Tiroir exports it. |
 | `WORKSPACE`     | `goc` | Main workspace directory. |
 | `WORKSPACE_PRO` | `gow` | Work/professional workspace directory. |
 | `SCHOOL`        | `gos` | School directory. |
@@ -82,42 +82,41 @@ The installer installs Nix when it is missing, then the packages.
 Run from a checkout (`./install.sh`) and that checkout is used as-is; the
 installer never clones over a local checkout.
 
-The checkout is taken from `$DOTFILES` when that variable is set (tiroir exports
-it), otherwise from `~/.dotfiles`. The repository lives there as a **real
-clone**: it is cloned when missing and fast-forwarded with `git pull` when
-present. It is never replaced by a symlink.
+The checkout must live at `~/.dotfiles`, because every link points there. The
+installer clones it when missing and fast-forwards it with `git pull` when
+present. Run from a checkout anywhere else, it stops and asks you to move it.
 
 ### Manual install
 
 ```sh
 git clone https://github.com/saravenpi/dotfiles ~/.dotfiles
-cd ~/.dotfiles
-git submodule update --init --recursive
-./scripts/scripts/tido
+~/.dotfiles/install.sh
 ```
 
 ## What The Installer Does
 
-1. Picks a source: `$DOTFILES` when it is set, then a real clone at
-   `~/.dotfiles`, then the checkout it was run from
+1. Uses the clone at `~/.dotfiles`, or clones it, and fast-forwards it
 2. Initializes git submodules (the zsh-autosuggestions plugin lives in one)
-3. Backs up conflicting files to `~/.config/config.old.<timestamp>/`
-4. Links every package into `$HOME` with `tido` (conflicts are moved aside,
-   never deleted)
-5. On macOS, links the fonts into `~/Library/Fonts`
-6. Installs Nix when it is missing, enables flakes in
-   `~/.config/nix/nix.conf`, then installs the packages (see [Nix](#nix))
-7. Seeds the missing environment defaults in `tiroir` (see above), leaving
+3. Installs Nix when it is missing and enables flakes in
+   `~/.config/nix/nix.conf`
+4. Switches the configuration for this machine (see [Nix](#nix)): it installs
+   the packages and links every config file into `$HOME`. A file in the way is
+   renamed with an `.hm-backup` suffix, never deleted
+5. Installs [kit](https://github.com/FacileStudio/kit) when it is missing,
+   runs `kit sync`, and adds `tiroir`, `palette` and `poke` when they are missing
+6. Seeds the missing environment defaults in `tiroir` (see above), leaving
    every value already in the store untouched
-8. Warns if the `tmux-yank` clipboard helper is missing (it is not installed
+7. Warns if the `tmux-yank` clipboard helper is missing (it is not installed
    for you)
 
 ## Nix
 
-Nix installs the programs; `tido` links the config files. Nix never generates a
-dotfile, so a machine without Nix still gets a working config.
-
-The packages live in `.nix/home.nix`, shared by every machine. The flake exposes
+The packages live in `.nix/home.nix`, shared by every machine. `.nix/links.nix`
+links the config files: every top-level directory of the repository is a
+package whose contents mirror `$HOME`, so adding a package needs no list to
+update. Each link points straight at the file in `~/.dotfiles`, not at a copy in
+the Nix store, so editing a config takes effect at once. Adding or removing a
+file needs a switch: re-run `~/.dotfiles/install.sh`. The flake exposes
 one configuration per platform, and the installer picks the right one:
 
 | Machine | Configuration | Applied with |
@@ -162,8 +161,8 @@ first: `command -v zsh | sudo tee -a /etc/shells`, then `chsh -s "$(command -v z
 | `mise`    | `~/.config/mise`                              |
 | `tmux`    | `~/.config/tmux/tmux.conf`, `~/.config/tmux/plugins` |
 | `fonts`   | `~/.local/share/fonts` (Helvetica, undefined Nerd Font), linked into `~/Library/Fonts` on macOS |
-| `scripts` | `~/scripts` (includes `tido` and `setwallpaper`, added to `PATH`) |
-| `facile`  | `~/.facile.yml`                               |
+| `scripts` | `~/scripts` (includes `setwallpaper`, added to `PATH`) |
+| `facile`  | `~/.config/facile/config.yml` (extra tool sources; kit reads it as a fallback) |
 | `bulle`   | `~/.config/bulle/config.yml` (the server owns the provider, models, persona, Matrix bot and jobs; your personal prompt lives in tiroir as `BULLE_ADDITIONAL_PROMPT`, never in the repo) |
 | `sway`    | `~/.config/sway` (the alternative session)    |
 | `hypr`    | `~/.config/hypr` (Hyprland, the default session) |
@@ -173,9 +172,9 @@ first: `command -v zsh | sudo tee -a /etc/shells`, then `chsh -s "$(command -v z
 | `yazi`    | `~/.config/yazi` (palette-generated theme)    |
 
 On macOS the Linux-only desktop packages (`foot`, `hypr`, `mako`, `niri`,
-`sway`, `waybar`, `widgets`) are skipped when linking every package. Name one
-explicitly (`tido link sway`) to link it anyway; `tido unlink` still visits
-them so links left by an older install can be removed.
+`sway`, `waybar`, `widgets`) are not linked. A directory that several packages
+write into, such as `~/.config`, stays a real directory with one link per
+package inside it.
 
 `palette sync` writes Yazi's theme to `~/.config/yazi/theme.toml`, which the
 `yazi` package versions. Yazi merges it over its built-in dark/light preset,
@@ -256,67 +255,23 @@ every target (Kitty, tmux, Neovim, sway, Hyprland, foot, waybar, widgets, mako,
 Yazi and Vim). A missing or failing `palette` only prints a warning; the
 wallpaper change itself still succeeds.
 
-`~/scripts` is added to `PATH` by the shell settings, so once the dotfiles are
-linked `tido` runs from anywhere.
-
-## Managing The Symlinks
-
-```sh
-tido                       # show usage help
-tido link                  # link every package into $HOME
-tido link nvim tmux        # link only these packages
-tido list                  # dry run: show what would change
-tido clean                 # remove backup directories
-tido unlink nvim           # remove the links created for a package
-tido link --target DIR     # link into DIR instead of $HOME
-tido link -b DIR           # keep conflicting files here
-```
-
-Before `~/scripts` is on `PATH`, run it in place:
-`./scripts/scripts/tido ...`.
-
-`tido` reads `$DOTFILES` when it is set and otherwise finds the checkout from
-its own resolved path. It does not depend on GNU `readlink -f`: it follows the
-link chain one hop at a time and resolves the parent with `pwd -P`, which works
-on older macOS and BusyBox too. It folds a package directory into a single
-symlink when the target path does not exist yet, descends into directories that
-already exist, and moves any real file in the way into a backup instead of
-overwriting it. A directory that several packages contribute to (such as
-`~/.config`, shared by `nvim` and `mise`) is always kept as a real directory,
-with one symlink per package inside it. Links are always written as absolute
-paths, and a relative link left behind by GNU stow is rewritten the next time
-`tido` runs. It is safe to run repeatedly.
-
 ## Submodules
 
 `zsh/.zsh/zsh-autosuggestions` is a git submodule pinned to a specific commit.
-The installer initializes it; after a manual clone run
-`git submodule update --init --recursive` before `tido`.
+The installer initializes it.
 
 ## Continuous Integration
 
-The macOS job (`.github/workflows/macos.yml`) runs `tido` under the system
-bash 3.2, the oldest shell it has to support. `readlink -f` only exists on
-macOS 12.3 and newer, so the job installs a `readlink` shim that rejects `-f`:
-`tido` must keep working through its portable fallback. A second run without
-the shim covers the native resolver on current macOS. The same job then runs
-`install.sh` in a scratch `HOME` and asserts the backup, the links and the
-fonts in `~/Library/Fonts`.
-
-The Linux job (`.github/workflows/linux.yml`) runs `install.sh` in a scratch
-`HOME` under the runner's `/bin/sh` (dash), with mise and facile stubbed out,
-and asserts the backup and the desktop-package links. Both jobs stub the
-network installers, so they exercise the scripts instead of downloading
-toolchains.
+`.github/workflows/nix.yml` runs on Linux and macOS. It lints `install.sh`,
+activates `.nix/links.nix` alone in a scratch `HOME` with a pre-existing
+`.bashrc`, and asserts the links, the `.hm-backup` copy and the Linux-only
+packages. It then evaluates every configuration in the flake. The link test
+skips the packages, so it does not download any toolchain.
 
 ## Backups And Recovery
 
-Nothing is ever deleted while installing:
-
-- The installer copies existing config to `~/.config/config.old.<timestamp>/`.
-- `tido` moves conflicting files to `--backup DIR`
-  (default `<target>/.tido-backups/<timestamp>/`), preserving their paths.
-
-To recover an item, move it back from the backup directory to `$HOME` and
-re-run `tido`. Backup directories are safe to delete once the install looks
-right; run `tido clean` to remove all backup directories.
+Nothing is deleted while installing. When home-manager would replace a file
+that it does not manage, it renames that file with an `.hm-backup` suffix in
+place. To recover one, delete the link and rename the backup back. A previous
+switch is one command away: `darwin-rebuild --rollback` on lucy,
+`home-manager generations` elsewhere.
