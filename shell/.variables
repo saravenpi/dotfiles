@@ -10,6 +10,10 @@ elif [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
     . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 fi
 
+# Node comes from Nix, whose store is read-only, so npm -g installs into
+# ~/.local and the binaries land in ~/.local/bin, which is already on PATH.
+export NPM_CONFIG_PREFIX="$HOME/.local"
+
 # XDG runtime directories and the wlroots renderer variables only apply to a
 # Linux session; macOS has no /run/user and no Wayland compositor.
 if [ "$(uname -s)" = "Linux" ]; then

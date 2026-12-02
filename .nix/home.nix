@@ -49,6 +49,7 @@ in
     meson
     mise
     neovim
+    nodejs_26
     pandoc
     pipx
     python314
