@@ -274,7 +274,7 @@ install_kit() {
 
     if [ -z "$kit" ]; then
         kit_installer="$(mktemp)"
-        if ! curl -fsSL https://raw.githubusercontent.com/FacileStudio/kit/main/install.sh -o "$kit_installer"; then
+        if ! curl -fsSL https://forge.facile.studio/FacileStudio/kit/raw/branch/main/install.sh -o "$kit_installer"; then
             rm -f -- "$kit_installer"
             warn "Could not download the kit installer"
             return 0

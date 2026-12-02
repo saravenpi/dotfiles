@@ -46,6 +46,7 @@ in
     gum
     imagemagick
     jdk21
+    lefthook
     lua5_5
     lua-language-server
     meson

@@ -102,7 +102,7 @@ git clone https://github.com/saravenpi/dotfiles ~/.dotfiles
 4. Switches the configuration for this machine (see [Nix](#nix)): it installs
    the packages and links every config file into `$HOME`. A file in the way is
    renamed with an `.hm-backup` suffix, never deleted
-5. Installs [kit](https://github.com/FacileStudio/kit) when it is missing,
+5. Installs [kit](https://forge.facile.studio/FacileStudio/kit) when it is missing,
    runs `kit sync`, and adds `tiroir` and `poke` when they are missing
 6. Seeds the missing environment defaults in `tiroir` (see above), leaving
    every value already in the store untouched
@@ -162,7 +162,6 @@ first: `command -v zsh | sudo tee -a /etc/shells`, then `chsh -s "$(command -v z
 | `tmux`    | `~/.config/tmux/tmux.conf`, `~/.config/tmux/plugins` |
 | `fonts`   | `~/.local/share/fonts` (Helvetica, undefined Nerd Font), linked into `~/Library/Fonts` on macOS |
 | `scripts` | `~/scripts` (includes `setwallpaper`, added to `PATH`) |
-| `facile`  | `~/.config/facile/config.yml` (extra tool sources; kit reads it as a fallback) |
 | `bulle`   | `~/.config/bulle/config.yml` (the server owns the provider, models, persona, Matrix bot and jobs; your personal prompt lives in tiroir as `BULLE_ADDITIONAL_PROMPT`, never in the repo) |
 | `sway`    | `~/.config/sway` (the alternative session)    |
 | `hypr`    | `~/.config/hypr` (Hyprland, the default session) |
