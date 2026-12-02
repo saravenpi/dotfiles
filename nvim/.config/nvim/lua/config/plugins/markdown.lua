@@ -1,6 +1,6 @@
 return {
 	{ url = "https://github.com/OXY2DEV/markview.nvim" },
-	{ url = "https://github.com/saravenpi/pebble.nvim", config = function()
+	{ url = "https://forge.facile.studio/yann/pebble.nvim", config = function()
 		require("markview").setup()
 		require("pebble").setup({
 			auto_setup_keymaps = true,
