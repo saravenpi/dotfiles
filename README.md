@@ -162,6 +162,7 @@ first: `command -v zsh | sudo tee -a /etc/shells`, then `chsh -s "$(command -v z
 | `tmux`    | `~/.config/tmux/tmux.conf`, `~/.config/tmux/plugins` |
 | `fonts`   | `~/.local/share/fonts` (Helvetica, undefined Nerd Font), linked into `~/Library/Fonts` on macOS |
 | `scripts` | `~/scripts` (includes `setwallpaper`, added to `PATH`) |
+| `kit`     | `~/.config/kit/config.yml` (extra Facile tools for kit; kit's own `kit.yml` list is not tracked) |
 | `bulle`   | `~/.config/bulle/config.yml` (the server owns the provider, models, persona, Matrix bot and jobs; your personal prompt lives in tiroir as `BULLE_ADDITIONAL_PROMPT`, never in the repo) |
 | `sway`    | `~/.config/sway` (the alternative session)    |
 | `hypr`    | `~/.config/hypr` (Hyprland, the default session) |
