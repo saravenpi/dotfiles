@@ -103,7 +103,7 @@ git clone https://forge.facile.studio/yann/dotfiles ~/.dotfiles
    the packages and links every config file into `$HOME`. A file in the way is
    renamed with an `.hm-backup` suffix, never deleted
 5. Installs [kit](https://forge.facile.studio/FacileStudio/kit) when it is missing,
-   runs `kit sync`, and adds `tiroir` and `poke` when they are missing
+   runs `kit sync`, and adds `tiroir`, `palette` and `poke` when they are missing
 6. Seeds the missing environment defaults in `tiroir` (see above), leaving
    every value already in the store untouched
 7. Warns if the `tmux-yank` clipboard helper is missing (it is not installed
