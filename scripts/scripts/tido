@@ -558,7 +558,7 @@ collect_packages() {
         return 0
     fi
     for p_entry in "$SRC_DIR"/*; do
-        [ -d "$p_entry" ] || continue
+        [ -d "$p_entry" ] && [ ! -L "$p_entry" ] || continue
         p_name="${p_entry##*/}"
         case "$p_name" in
             .*) continue ;;
