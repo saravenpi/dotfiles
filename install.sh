@@ -27,7 +27,7 @@ NC='\033[0m'
 
 BACKUP_DIR="$HOME/.config/config.old.$(date +%Y%m%d_%H%M%S)"
 DOTFILES_LINK="$HOME/.dotfiles"
-DOTFILES_REPO="https://github.com/saravenpi/dotfiles"
+DOTFILES_REPO="https://forge.facile.studio/yann/dotfiles"
 
 SOURCE_DIR=""
 
@@ -74,7 +74,7 @@ check_dependencies() {
     if [ -n "$missing_deps" ]; then
         error "Missing required dependencies:${missing_deps}"
         printf '\n%bPlease install the missing dependencies first:%b\n' "${YELLOW}" "${NC}"
-        printf '%bSee installation instructions at: https://github.com/saravenpi/dotfiles#requirements%b\n' "${WHITE}" "${NC}"
+        printf '%bSee installation instructions at: https://forge.facile.studio/yann/dotfiles#requirements%b\n' "${WHITE}" "${NC}"
         exit 1
     fi
 
@@ -415,7 +415,7 @@ show_summary() {
     warn_login_shell
 
     printf '\n%bReport issues at:%b\n' "${WHITE}" "${NC}"
-    printf '  %bhttps://github.com/saravenpi/dotfiles/issues%b\n' "${BLUE}" "${NC}"
+    printf '  %bhttps://forge.facile.studio/yann/dotfiles/issues%b\n' "${BLUE}" "${NC}"
     printf '%b=======================================%b\n' "${WHITE}" "${NC}"
 
     # `welcome` is an optional command the user may provide; show it when it

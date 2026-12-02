@@ -1,3 +1,4 @@
-palette: saravenpi/palette
-pres: saravenpi/pres
-poke: saravenpi/poke
+palette: yann/palette
+pres: yann/pres
+poke: yann/poke
+widgets: yann/widgets

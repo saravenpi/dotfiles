@@ -1,6 +1,6 @@
 # ~/.config/widgets/config.yml
 # Wayland desktop components configuration for sway, niri, and hyprland.
-# Powered by widgets (https://github.com/saravenpi/widgets)
+# Powered by widgets (https://forge.facile.studio/yann/widgets)
 
 general:
   font: "undefined 11"

@@ -74,7 +74,7 @@ them need to be set by hand. `XDG_RUNTIME_DIR` is created on Linux when missing.
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/saravenpi/dotfiles/main/install.sh | sh
+curl -fsSL https://forge.facile.studio/yann/dotfiles/raw/branch/main/install.sh | sh
 ```
 
 The installer installs Nix when it is missing, then the packages.
@@ -89,7 +89,7 @@ present. Run from a checkout anywhere else, it stops and asks you to move it.
 ### Manual install
 
 ```sh
-git clone https://github.com/saravenpi/dotfiles ~/.dotfiles
+git clone https://forge.facile.studio/yann/dotfiles ~/.dotfiles
 ~/.dotfiles/install.sh
 ```
 
@@ -201,7 +201,7 @@ variant as their terminal font, and the sway title font uses
 `Undefined Nerd Font`.
 
 Desktop widgets (statusbar, sidebar, launcher) live in the separate
-[saravenpi/widgets](https://github.com/Saravenpi/widgets) Cargo workspace;
+[yann/widgets](https://forge.facile.studio/yann/widgets) Cargo workspace;
 `make install` puts their binaries in `~/.local/bin`, which the Hyprland and
 sway configs start. `palette sync` writes the shared colors to
 `~/.config/widgets/palette.css`; the widgets watch that file and restyle
@@ -220,7 +220,7 @@ at login.
 Two programs here can serve Wayland notifications, and only one can run at a
 time: a session bus has exactly one owner of `org.freedesktop.Notifications`.
 
-- The **sidebar** from [saravenpi/widgets](https://github.com/Saravenpi/widgets)
+- The **sidebar** from [yann/widgets](https://forge.facile.studio/yann/widgets)
   is the default. It owns the bus name from login, keeps the last 50
   notifications in `$XDG_STATE_HOME/widgets/notifications.json`, shows them in
   the top-right as they arrive and lists the history under `mod+n`. Hyprland
