@@ -1,6 +1,15 @@
 #!/bin/sh
 command -v tiroir >/dev/null 2>&1 && eval "$(tiroir export)"
 
+# Nix: the multi-user installer already writes this into /etc/zshrc on macOS,
+# but the dotfiles must also work on NixOS and single-user installs. The
+# profile script guards itself, so sourcing it twice is harmless.
+if [ -e "$HOME/.nix-profile/etc/profile.d/nix.sh" ]; then
+    . "$HOME/.nix-profile/etc/profile.d/nix.sh"
+elif [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+    . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
+
 # XDG runtime directories and the wlroots renderer variables only apply to a
 # Linux session; macOS has no /run/user and no Wayland compositor.
 if [ "$(uname -s)" = "Linux" ]; then

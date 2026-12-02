@@ -6,6 +6,8 @@
 # $HOME using ./scripts/scripts/tido (installed as `tido`), a dependency-free
 # replacement for GNU Stow. Conflicting files are moved into a timestamped
 # backup directory; nothing is deleted during the install.
+#
+# Programs come from flake.nix through Nix, which is installed when missing.
 
 
 set -eu
@@ -299,63 +301,127 @@ tool_bin() {
     fi
 }
 
-mise_bin() {
-    tool_bin mise
-}
-
-# Install mise, the tool manager that owns ~/.config/mise/config.toml. The
-# binary goes into ~/.local/bin, which the shell settings add to PATH.
-install_mise() {
-    if [ -n "$(mise_bin)" ]; then
-        info "mise is already installed"
-        return 0
-    fi
-
-    if ! command_exists curl && ! command_exists wget; then
-        warn "neither curl nor wget available, skipping mise install"
-        return 0
-    fi
-
-    mkdir -p -- "$HOME/.local/bin"
-
-    info "Installing mise..."
-    ok=0
-    if command_exists curl; then
-        curl -fsSL https://mise.run | MISE_INSTALL_PATH="$HOME/.local/bin/mise" sh >/dev/null 2>&1 && ok=1
-    elif command_exists wget; then
-        wget -qO- https://mise.run | MISE_INSTALL_PATH="$HOME/.local/bin/mise" sh >/dev/null 2>&1 && ok=1
-    fi
-
-    if [ "$ok" -eq 1 ]; then
-        export PATH="$HOME/.local/bin:$PATH"
-        success "Installed mise into $HOME/.local/bin"
-    else
-        warn "Failed to install mise"
+# Locate nix on PATH, or in the profiles the official installer writes, since
+# a fresh install is not on PATH until the shell is reloaded.
+nix_bin() {
+    if command_exists nix; then
+        command -v nix
+    elif [ -x /nix/var/nix/profiles/default/bin/nix ]; then
+        printf '%s\n' /nix/var/nix/profiles/default/bin/nix
+    elif [ -x "$HOME/.nix-profile/bin/nix" ]; then
+        printf '%s\n' "$HOME/.nix-profile/bin/nix"
     fi
 }
 
-# Install every tool declared in the mise config (bun, go, python, ...).
-# This is by far the slowest step: mise downloads language runtimes and
-# CLIs. It is skipped with a warning when mise or the config is missing, and a
-# partial failure is not fatal.
-install_mise_tools() {
-    mise="$(mise_bin)"
+# Plain Termux, as opposed to the Nix-on-Droid app, which has no PREFIX there.
+is_termux() {
+    case "${PREFIX:-}" in
+        */com.termux/*) return 0 ;;
+    esac
+    return 1
+}
 
-    if [ -z "$mise" ]; then
-        warn "mise not available, skipping tool installation"
-        return 0
+# Install Nix with the official installer when it is missing. It asks for sudo
+# and, on macOS, creates an APFS volume for /nix. A machine without
+# systemd (Alpine with OpenRC, containers) gets a single-user install, because
+# the installer only knows how to run the daemon under systemd or launchd.
+install_nix() {
+    [ -n "$(nix_bin)" ] && return 0
+
+    if is_termux; then
+        warn "Termux cannot run Nix: install the Nix-on-Droid app and run this installer inside it"
+        return 1
     fi
 
-    if [ ! -f "$HOME/.config/mise/config.toml" ]; then
-        warn "No mise config at ~/.config/mise/config.toml, skipping tool installation"
-        return 0
+    for util in curl tar xz; do
+        if ! command_exists "$util"; then
+            warn "The Nix installer needs $util; install it, then re-run the installer"
+            return 1
+        fi
+    done
+
+    mode="--no-daemon"
+    if [ "$(uname -s)" = "Darwin" ] || [ -d /run/systemd/system ]; then
+        mode="--daemon"
     fi
 
-    info "Installing mise tools (this can take a while)..."
-    if "$mise" install --yes; then
-        success "Installed mise tools"
+    nix_installer="$(mktemp)"
+    if ! curl -fsSL https://nixos.org/nix/install -o "$nix_installer"; then
+        rm -f -- "$nix_installer"
+        warn "Could not download the Nix installer"
+        return 1
+    fi
+
+    info "Installing Nix ($mode)..."
+    if sh "$nix_installer" "$mode" --yes --no-channel-add; then
+        rm -f -- "$nix_installer"
+        success "Installed Nix"
     else
-        warn "Some mise tools could not be installed on this platform"
+        rm -f -- "$nix_installer"
+        warn "Failed to install Nix"
+        return 1
+    fi
+}
+
+# Turn on flakes for this user. The official installer leaves them off, and
+# the switch below and every later rebuild need them.
+enable_flakes() {
+    conf="$HOME/.config/nix/nix.conf"
+    if [ -f "$conf" ] && grep -q '^experimental-features' "$conf"; then
+        return 0
+    fi
+
+    mkdir -p -- "$(dirname -- "$conf")"
+    printf 'experimental-features = nix-command flakes\n' >>"$conf"
+    info "Enabled flakes in $conf"
+}
+
+# Install the packages declared in flake.nix. Nix-on-Droid and Macs with their
+# own nix-darwin configuration switch the whole system; every other machine
+# gets the standalone home-manager configuration for its platform. The
+# nix-darwin and home-manager CLIs come from the flake's lock, so they always
+# match the modules.
+apply_nix() {
+    nix="$(nix_bin)"
+    [ -n "$nix" ] || return 0
+
+    if command_exists nix-on-droid; then
+        info "Switching the Nix-on-Droid configuration..."
+        if nix-on-droid switch --flake "$SOURCE_DIR"; then
+            success "Nix-on-Droid configuration applied"
+        else
+            warn "Nix-on-Droid switch failed"
+        fi
+        return 0
+    fi
+
+    if [ "$(uname -s)" = "Darwin" ]; then
+        host="$(scutil --get LocalHostName 2>/dev/null || hostname -s)"
+        if ! darwin_hosts="$("$nix" eval --json "$SOURCE_DIR#darwinConfigurations" --apply builtins.attrNames)"; then
+            warn "flake.nix does not evaluate, skipping the packages"
+            return 0
+        fi
+        if printf '%s\n' "$darwin_hosts" | grep -q "\"$host\""; then
+            info "Switching the nix-darwin configuration for $host (asks for sudo)..."
+            if sudo "$nix" run --inputs-from "$SOURCE_DIR" nix-darwin -- switch --flake "$SOURCE_DIR#$host"; then
+                success "nix-darwin configuration applied"
+            else
+                warn "nix-darwin switch failed"
+            fi
+            return 0
+        fi
+    fi
+
+    if ! system="$("$nix" eval --impure --raw --expr builtins.currentSystem)"; then
+        warn "nix is not working, skipping the packages"
+        return 0
+    fi
+    info "Applying the home-manager configuration for $system..."
+    if "$nix" run --inputs-from "$SOURCE_DIR" home-manager -- \
+        switch --flake "$SOURCE_DIR#$system" --impure -b hm-backup; then
+        success "home-manager configuration applied"
+    else
+        warn "home-manager switch failed; flake.nix may not support $system"
     fi
 }
 
@@ -560,8 +626,10 @@ main() {
     create_backup
     install_dotfiles || { error "Dotfiles installation failed"; exit 1; }
     install_fonts_macos
-    install_mise
-    install_mise_tools
+    if install_nix; then
+        enable_flakes
+        apply_nix
+    fi
     install_facile
     seed_tiroir_defaults
 

@@ -24,7 +24,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$HOME" "$RUNNER_TEMP/bin"
 
-          for tool in mise facile palette tiroir; do
+          for tool in nix facile palette tiroir; do
             printf '#!/bin/sh\nexit 1\n' > "$RUNNER_TEMP/bin/$tool"
           done
           chmod +x "$RUNNER_TEMP"/bin/*

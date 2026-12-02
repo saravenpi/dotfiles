@@ -3,6 +3,10 @@
 .AppleDouble
 .LSOverride
 
+# Nix build outputs
+result
+result-*
+
 # Shell history
 .bash_history
 .zsh_history

@@ -13,7 +13,7 @@ Core dependencies:
 
 The installer needs only `git` and `curl`; run `xcode-select --install` first if
 `git` is missing. Homebrew is picked up automatically from `/opt/homebrew` or
-`/usr/local` when it is installed.
+`/usr/local` when it is installed. Packages come from Nix; see [Nix](#nix).
 
 The Linux desktop packages (`sway`, `hypr`, `foot`, `mako`, `niri`, `waybar`,
 `widgets`) have no macOS equivalent and are left unused; `kitty` is the terminal.
@@ -29,19 +29,9 @@ tty1, XDG runtime directories, wlroots variables) is skipped automatically.
 - Runtime directory: on distributions without systemd (Alpine with OpenRC, Void with runit), shell profiles fall back to creating `/tmp/user-$(id -u)` with mode `0700` if `XDG_RUNTIME_DIR` is not set.
 - Clipboard: `tmux-yank` needs a clipboard helper — `wl-clipboard` on Wayland, or `xclip`/`xsel` on X11. `pbcopy` is used on macOS.
 
-The installer also sets up [mise](https://mise.jdx.dev): it installs the mise
-binary into `~/.local/bin`, then runs `mise install` to fetch every tool declared
-in `~/.config/mise/config.toml` (the language runtimes and CLIs). When mise
-cannot be set up, the installer simply warns and moves on. The mise install
-needs no elevated privileges: the shell settings add `~/.local/bin` to `PATH`.
-
 The prompt is a small custom script shared by both shells: `shell/.prompt` is
 linked to `~/.prompt` and sourced by `~/.zshrc` and `~/.bashrc` alike, so bash
 and zsh show the same prompt.
-
-Tool installation is the slowest part of the install and needs network access.
-Re-run `mise install` later to pick up any tools that failed or were added to the
-config since.
 
 ## Environment Variables
 
@@ -87,6 +77,8 @@ them need to be set by hand. `XDG_RUNTIME_DIR` is created on Linux when missing.
 curl -fsSL https://raw.githubusercontent.com/saravenpi/dotfiles/main/install.sh | sh
 ```
 
+The installer installs Nix when it is missing, then the packages.
+
 Run from a checkout (`./install.sh`) and that checkout is used as-is; the
 installer never clones over a local checkout.
 
@@ -113,14 +105,50 @@ git submodule update --init --recursive
 4. Links every package into `$HOME` with `tido` (conflicts are moved aside,
    never deleted)
 5. On macOS, links the fonts into `~/Library/Fonts`
-6. Installs [mise](https://mise.jdx.dev) into `~/.local/bin` when missing
-7. Installs every tool declared in `~/.config/mise/config.toml` (bun,
-   go, python, ...) with `mise install`. This is the slow
-   step: mise downloads runtimes and CLIs, so a partial failure only warns
-8. Seeds the missing environment defaults in `tiroir` (see above), leaving
+6. Installs Nix when it is missing, enables flakes in
+   `~/.config/nix/nix.conf`, then installs the packages (see [Nix](#nix))
+7. Seeds the missing environment defaults in `tiroir` (see above), leaving
    every value already in the store untouched
-9. Warns if the `tmux-yank` clipboard helper is missing (it is not installed
+8. Warns if the `tmux-yank` clipboard helper is missing (it is not installed
    for you)
+
+## Nix
+
+Nix installs the programs; `tido` links the config files. Nix never generates a
+dotfile, so a machine without Nix still gets a working config.
+
+The packages live in `.nix/home.nix`, shared by every machine. The flake exposes
+one configuration per platform, and the installer picks the right one:
+
+| Machine | Configuration | Applied with |
+| --- | --- | --- |
+| lucy (macOS) | `darwinConfigurations.lucy` | `sudo darwin-rebuild switch --flake ~/.dotfiles#lucy` |
+| Any other Mac, Linux | `homeConfigurations.<system>` | `home-manager switch --flake ~/.dotfiles#<system> --impure` |
+| Android | `nixOnDroidConfigurations.default` | `nix-on-droid switch --flake ~/.dotfiles` |
+
+`<system>` is `aarch64-darwin`, `x86_64-linux` or `aarch64-linux`. The
+home-manager configurations read `$USER` and `$HOME`, hence `--impure`, so one
+flake fits every username. Intel Macs are out: nixpkgs 26.11 dropped
+`x86_64-darwin`.
+
+How Nix gets installed:
+
+- **macOS, Debian and other systemd distros:** multi-user install with the
+  daemon. Needs `sudo`.
+- **Alpine, containers, anything without systemd:** single-user install.
+  Needs `curl`, `tar` and `xz`: `apk add curl tar xz`.
+- **Android:** plain Termux cannot run Nix. Install the
+  [Nix-on-Droid](https://github.com/nix-community/nix-on-droid) app, clone
+  the repo inside it, and run `./install.sh`. aarch64 only.
+
+`fusible` is fetched from its GitHub release. There is no `linux_arm64` build,
+so ARM Linux and Android skip it.
+
+`mise` is installed by Nix and only pins per-project runtimes
+(`.mise.toml`, `.tool-versions`). It no longer installs global tools.
+
+To set `zsh` from Nix as the login shell on Linux, add it to `/etc/shells`
+first: `command -v zsh | sudo tee -a /etc/shells`, then `chsh -s "$(command -v zsh)"`.
 
 ## Packages
 
