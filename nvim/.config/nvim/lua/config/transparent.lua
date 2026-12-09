@@ -31,6 +31,9 @@ local always_clear = {
 }
 
 local function is_panel(name)
+	if name:sub(1, 9) == "lualine_a" then
+		return false
+	end
 	for _, prefix in ipairs(panel_prefixes) do
 		if name:sub(1, #prefix) == prefix then
 			return true
