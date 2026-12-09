@@ -9,6 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - `shell`, `yazi`, `j`: `EDITOR` defaults to `nvim`, and yazi opens files with it.
+- `scripts`: `scan-local-network` detects the subnet from the default route instead of assuming `192.168.0.0/24`, sweeps it with `fping` (or `nmap`), and prints a table of IP, name, MAC and vendor, with the gateway and this device marked.
 
 ### Fixed
 
