@@ -66,11 +66,15 @@ in
     shellcheck
     shfmt
     stylua
+    taplo
     tmux
     tokei
+    tree-sitter
     typescript-language-server
     typst
     vhs
+    vscode-langservers-extracted
+    yaml-language-server
     yazi
     yq-go
     zoxide
