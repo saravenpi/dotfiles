@@ -13,7 +13,8 @@ fi
 
 # brew shellenv prepends Homebrew, so put the Nix profiles back in front:
 # packages declared in flake.nix win over a brew copy of the same tool.
-for nix_dir in /run/current-system/sw/bin "/etc/profiles/per-user/${USER:-}/bin" "$HOME/.nix-profile/bin"; do
+for nix_dir in "$HOME/.local/state/kit/nix-profile/bin" /run/current-system/sw/bin \
+    "/etc/profiles/per-user/${USER:-}/bin" "$HOME/.nix-profile/bin"; do
     [ -d "$nix_dir" ] && PATH="$nix_dir:$PATH"
 done
 unset nix_dir
