@@ -9,8 +9,10 @@ is_darwin() {
 }
 
 usage() {
-    printf 'usage: scan-local-network [CIDR]\n'
+    printf 'usage: scan-local-network [-p | --ports[=LIST]] [CIDR]\n'
     printf 'List every device on the local network. CIDR defaults to the subnet of the default route.\n'
+    printf '  -p, --ports        also scan the 100 most common TCP ports (needs nmap, off by default)\n'
+    printf '  --ports=LIST       scan these ports instead, for example --ports=22,80,443 or --ports=1-1024\n'
 }
 
 default_interface() {
@@ -123,6 +125,26 @@ lookup_name() {
     printf '%s\n' "${name%.}"
 }
 
+scan_ports() {
+    local spec=$1 hosts=$2
+    local -a args=(-p "$spec")
+    [ "$spec" = top ] && args=(--top-ports 100)
+    nmap -Pn -n --open -T4 "${args[@]}" -oG - $hosts 2>/dev/null | awk '
+        /^Host:/ && /Ports:/ {
+            ip = $2
+            sub(/.*Ports: /, "")
+            sub(/\t.*/, "")
+            n = split($0, entries, ", ")
+            out = ""
+            for (i = 1; i <= n; i++) {
+                split(entries[i], f, "/")
+                out = out (out == "" ? "" : " ") f[1] (f[5] == "" ? "" : "/" f[5])
+            }
+            print ip "\t" out
+        }
+    '
+}
+
 normalize_mac() {
     printf '%s\n' "$1" | awk -F: '
         {
@@ -164,31 +186,33 @@ vendor_of() {
 }
 
 render() {
-    awk -F '\t' -v cidr="$1" -v iface="$2" -v elapsed="$3" -v color="$4" '
+    awk -F '\t' -v cidr="$1" -v iface="$2" -v elapsed="$3" -v color="$4" -v ports="$5" '
         function pad(s, w) { return sprintf("%-" w "s", s) }
         function paint(code, s) { return color ? "\033[" code "m" s "\033[0m" : s }
         function cell(s, w) { return s == "" ? paint("2", pad("-", w)) : pad(s, w) }
         function rule(n,   i, r) { r = ""; for (i = 0; i < n; i++) r = r "-"; return r }
+        BEGIN { cols = ports ? 5 : 4 }
         {
             n++
-            for (i = 1; i <= 4; i++) {
+            for (i = 1; i <= 5; i++) {
                 f[n, i] = $i
-                if (length($i) > w[i]) w[i] = length($i)
+                if (i <= cols && length($i) > w[i]) w[i] = length($i)
             }
-            tag[n] = $5
+            tag[n] = $6
         }
         END {
-            split("IP,NAME,MAC,VENDOR", head, ",")
-            for (i = 1; i <= 4; i++) if (length(head[i]) > w[i]) w[i] = length(head[i])
+            split("IP,NAME,MAC,VENDOR,PORTS", head, ",")
+            for (i = 1; i <= cols; i++) if (length(head[i]) > w[i]) w[i] = length(head[i])
             printf "\n  %s  %s\n\n", paint("1", cidr), paint("2", "via " iface)
             line = "  "
-            for (i = 1; i <= 4; i++) line = line pad(head[i], w[i]) "  "
+            for (i = 1; i <= cols; i++) line = line pad(head[i], w[i]) "  "
             print paint("1", line)
             line = "  "
-            for (i = 1; i <= 4; i++) line = line rule(w[i]) "  "
+            for (i = 1; i <= cols; i++) line = line rule(w[i]) "  "
             print paint("2", line)
             for (r = 1; r <= n; r++) {
-                line = "  " pad(f[r, 1], w[1]) "  " cell(f[r, 2], w[2]) "  " cell(f[r, 3], w[3]) "  " cell(f[r, 4], w[4])
+                line = "  " pad(f[r, 1], w[1])
+                for (i = 2; i <= cols; i++) line = line "  " cell(f[r, i], w[i])
                 if (tag[r] == "") sub(/ +$/, "", line)
                 if (tag[r] == "gateway") line = line "  " paint("36", "gateway")
                 if (tag[r] == "you") line = line "  " paint("32", "you")
@@ -200,14 +224,33 @@ render() {
 }
 
 main() {
-    case "${1:-}" in
-        -h | --help)
-            usage
-            return 0
-            ;;
-    esac
+    local arg cidr_arg="" ports=""
+    for arg in "$@"; do
+        case "$arg" in
+            -h | --help)
+                usage
+                return 0
+                ;;
+            -p | --ports) ports=top ;;
+            --ports=*)
+                ports=${arg#--ports=}
+                case "$ports" in
+                    "" | *[!0-9,-]*)
+                        printf 'scan-local-network: invalid port list: %s\n' "$ports" >&2
+                        return 1
+                        ;;
+                esac
+                ;;
+            *) cidr_arg=$arg ;;
+        esac
+    done
 
-    local iface gateway cidr self_cidr self_ip self_mac tmp ip mac name tag color=0 hosts
+    if [ -n "$ports" ] && ! has nmap; then
+        printf 'scan-local-network: --ports needs nmap\n' >&2
+        return 1
+    fi
+
+    local iface gateway cidr self_cidr self_ip self_mac tmp ip mac name tag color=0 hosts port_list
 
     iface=$(default_interface)
     if [ -z "$iface" ]; then
@@ -219,7 +262,7 @@ main() {
     self_ip=${self_cidr%/*}
     self_mac=$(interface_mac "$iface")
     gateway=$(default_gateway)
-    cidr=$(network_cidr "${1:-$(clamp_cidr "$self_cidr")}")
+    cidr=$(network_cidr "${cidr_arg:-$(clamp_cidr "$self_cidr")}")
     OUI=$(oui_file)
 
     if [ -z "$self_ip" ]; then
@@ -243,6 +286,7 @@ main() {
         in_subnet "$cidr" | sort -u | sort -t. -k1,1n -k2,2n -k3,3n -k4,4n >"$tmp/hosts"
     hosts=$(cat "$tmp/hosts")
 
+    [ -n "$ports" ] && scan_ports "$ports" "$(printf '%s ' $hosts)" >"$tmp/ports" &
     for ip in $hosts; do
         if [ "$ip" = "$self_ip" ]; then
             hostname | sed 's/\.local$//' >"$tmp/name.$ip"
@@ -263,8 +307,10 @@ main() {
         tag=""
         [ "$ip" = "$gateway" ] && tag="gateway"
         [ "$ip" = "$self_ip" ] && tag="you"
-        printf '%s\t%s\t%s\t%s\t%s\n' "$ip" "$name" "$mac" "$([ -n "$mac" ] && vendor_of "$mac")" "$tag"
-    done | render "$cidr" "$iface" "$SECONDS" "$color"
+        port_list=""
+        [ -n "$ports" ] && port_list=$(awk -F '\t' -v ip="$ip" '$1 == ip { print $2; exit }' "$tmp/ports")
+        printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$ip" "$name" "$mac" "$([ -n "$mac" ] && vendor_of "$mac")" "$port_list" "$tag"
+    done | render "$cidr" "$iface" "$SECONDS" "$color" "$ports"
 }
 
 main "$@"
