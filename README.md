@@ -167,6 +167,7 @@ first: `command -v zsh | sudo tee -a /etc/shells`, then `chsh -s "$(command -v z
 | `hypr`    | `~/.config/hypr` (Hyprland, the default session) |
 | `foot`    | `~/.config/foot`                              |
 | `kitty`   | `~/.config/kitty` (kitty.conf + palette colors) |
+| `ghostty` | `~/.config/ghostty` (config + `themes/palette`, Undefined Nerd Font Mono) |
 | `mako`    | `~/.config/mako` (config + palette colors)    |
 | `yazi`    | `~/.config/yazi` (palette-generated theme)    |
 
@@ -195,7 +196,7 @@ Font License are untouched.
 The `fonts` package also ships `UndefinedNerdFont-Medium.otf`, the `undefined`
 monospace face patched with the Nerd Fonts v3.5.1 glyph set and named
 `Undefined Nerd Font`, plus the single-width `UndefinedNerdFontMono-Medium.otf`
-sibling named `Undefined Nerd Font Mono`. `foot` and `kitty` use the Mono
+sibling named `Undefined Nerd Font Mono`. `foot`, `ghostty` and `kitty` use the Mono
 variant as their terminal font, and the sway title font uses
 `Undefined Nerd Font`.
 
