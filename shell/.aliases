@@ -1,7 +1,10 @@
 #!/bin/bash
 
 # ls styling
-if command ls --color=auto . >/dev/null 2>&1; then
+if command -v eza >/dev/null 2>&1; then
+    alias ls="eza --icons=auto --group-directories-first"
+    alias tn="eza --tree --icons=auto"
+elif command ls --color=auto . >/dev/null 2>&1; then
     alias ls="ls --color=auto"
     command -v tree >/dev/null 2>&1 && alias tn="tree -C"
 elif command ls -G . >/dev/null 2>&1; then
