@@ -8,6 +8,12 @@ format_current_git_branch() {
     fi
 }
 
+format_nix_shell() {
+    if [ -n "${IN_NIX_SHELL:-}" ]; then
+        printf ' [nix]'
+    fi
+}
+
 NEWLINE="
 "
 PROMPT_HOST_COLOR="$(printf '\033[35m')"
@@ -18,10 +24,10 @@ PROMPT_RESET="$(printf '\033[0m')"
 if [ -n "${ZSH_VERSION:-}" ]; then
     setopt PROMPT_SUBST 2>/dev/null || true
     # shellcheck disable=SC2016
-    export PROMPT="%{${PROMPT_HOST_COLOR}%}${PROMPT_HOST} %{${PROMPT_PATH_COLOR}%}%~%{${PROMPT_RESET}%} "'$(format_current_git_branch)'"%{${PROMPT_RESET}%} ${NEWLINE}%{${PROMPT_BRANCH_COLOR}%}>%{${PROMPT_RESET}%} "
+    export PROMPT="%{${PROMPT_HOST_COLOR}%}${PROMPT_HOST} %{${PROMPT_PATH_COLOR}%}%~%{${PROMPT_RESET}%} "'$(format_current_git_branch)$(format_nix_shell)'"%{${PROMPT_RESET}%} ${NEWLINE}%{${PROMPT_BRANCH_COLOR}%}>%{${PROMPT_RESET}%} "
 elif [ -n "${BASH_VERSION:-}" ]; then
     # shellcheck disable=SC2016
-    export PS1="\[${PROMPT_HOST_COLOR}\]${PROMPT_HOST} \[${PROMPT_PATH_COLOR}\]\w\[${PROMPT_RESET}\] "'$(format_current_git_branch)'"\[${PROMPT_RESET}\] ${NEWLINE}\[${PROMPT_BRANCH_COLOR}\]>\[${PROMPT_RESET}\] "
+    export PS1="\[${PROMPT_HOST_COLOR}\]${PROMPT_HOST} \[${PROMPT_PATH_COLOR}\]\w\[${PROMPT_RESET}\] "'$(format_current_git_branch)$(format_nix_shell)'"\[${PROMPT_RESET}\] ${NEWLINE}\[${PROMPT_BRANCH_COLOR}\]>\[${PROMPT_RESET}\] "
 else
     export PS1="${PROMPT_HOST} > "
 fi
