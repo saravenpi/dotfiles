@@ -356,7 +356,7 @@ seed_tiroir_defaults() {
     seed_tiroir_default "$tiroir_bin" NUAGE "$HOME/Documents/NuagePersonal"
     seed_tiroir_default "$tiroir_bin" PORTALS "$HOME/Portals"
     seed_tiroir_default "$tiroir_bin" HARNESS "bulle"
-    seed_tiroir_default "$tiroir_bin" EDITOR "vis"
+    seed_tiroir_default "$tiroir_bin" EDITOR "nvim"
     seed_tiroir_default "$tiroir_bin" MYBINS "$HOME/mybins"
     seed_tiroir_default "$tiroir_bin" XDG_CONFIG_HOME "${XDG_CONFIG_HOME:-$HOME/.config}"
 

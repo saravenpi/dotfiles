@@ -427,7 +427,3 @@ bnn() {
     nvim "Inbox/${filename}.md"
 }
 
-vis() {
-    [ -d "${1:-}" ] && (cd "$1" && command vis) || command vis "$@"
-}
-

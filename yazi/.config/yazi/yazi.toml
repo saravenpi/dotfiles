@@ -1,6 +1,6 @@
 [opener]
 edit = [
-    { run = 'vis "$@"', block = true, desc = "vis" }
+    { run = 'nvim "$@"', block = true, desc = "nvim" }
 ]
 
 [open]
