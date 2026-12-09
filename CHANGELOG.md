@@ -9,6 +9,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - `just`: installed by Nix in `nix/home.nix` as a default command runner.
+- `switch`: one command that applies the Nix configuration on any OS (nix-darwin, home-manager or nix-on-droid).
+- `nd`: alias for `nix develop`.
+- `tmux`: `prefix \` splits the window horizontally.
 
 ## [0.20.0] - 2026-12-09
 
