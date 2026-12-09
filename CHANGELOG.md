@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `just`: installed by Nix in `nix/home.nix` as a default command runner.
+
 ## [0.20.0] - 2026-12-09
 
 ### Added

@@ -49,6 +49,7 @@ in
     gum
     imagemagick
     jdk21
+    just
     lefthook
     lua5_5
     lua-language-server
