@@ -144,3 +144,17 @@ command -v kicad >/dev/null 2>&1 && alias kicad="GDK_BACKEND=x11 kicad"
 
 # TUI File explorer
 command -v yazi >/dev/null 2>&1 && alias f="yazi"
+
+# Nix Aliases
+command -v nix >/dev/null 2>&1 && alias nd="nix develop"
+
+switch() {
+    flake="$HOME/.dotfiles"
+    if command -v nix-on-droid >/dev/null 2>&1; then
+        nix-on-droid switch --flake "$flake"
+    elif command -v darwin-rebuild >/dev/null 2>&1; then
+        sudo darwin-rebuild switch --flake "$flake#$(scutil --get LocalHostName 2>/dev/null || hostname -s)"
+    else
+        home-manager switch --flake "$flake#$(nix eval --impure --raw --expr builtins.currentSystem)" --impure -b hm-backup
+    fi
+}
