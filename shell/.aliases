@@ -29,7 +29,7 @@ alias rx="chmod -x"
 # Shell
 alias breload="clear && source $HOME/.bashrc"
 alias brel="breload"
-alias zreload="clear && source $HOME/.zshrc"
+alias zreload='clear && source "$HOME/.$([ -n "$ZSH_VERSION" ] && echo zsh || echo bash)rc"'
 alias zrel="zreload"
 
 # Quick navigation
