@@ -6,19 +6,43 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-09
+
+### Added
+
+- `nix`: one flake drives nix-darwin on lucy, standalone home-manager on any other Mac or Linux machine, and nix-on-droid on Android. `install.sh` installs Nix when it is missing and applies the configuration for the host.
+- `nix`: home-manager links every package into `$HOME` (`nix/links.nix`) with out-of-store symlinks, so edits in `~/.dotfiles` take effect without a switch. A file it would replace is renamed with an `.hm-backup` suffix.
+- `nix`: node 26 with npm globals in `~/.local`, and the language servers for C, Rust, Go, TypeScript, Bash, JSON, YAML and TOML.
+- `kit`: `~/.config/kit/config.yml` tracks kit's extra tool sources.
+- `nvim`: JSON, YAML and TOML language servers and tree-sitter parsers, and a transparent palette background.
+- `shell`: the prompt shows `[nix]` inside a nix shell, and `fetch` runs fastfetch.
+- `ci`: a Nix workflow that activates the links in a scratch HOME on Linux and macOS.
+
 ### Changed
 
+- Breaking: `install.sh` no longer installs mise or its global tools. Packages come from `nix/home.nix`, and mise keeps only per-project pins.
+- Breaking: home-manager creates the links instead of `tido`, so the checkout must live at `~/.dotfiles`.
+- `install.sh`: installs kit from forge.facile.studio, runs `kit sync`, and adds tiroir, palette and poke with kit.
+- Own repository links (dotfiles, palette, pres, poke, widgets) point to forge.facile.studio.
 - `shell`, `yazi`, `j`: `EDITOR` defaults to `nvim`, and yazi opens files with it.
-- `scripts`: `scan-local-network` detects the subnet from the default route instead of assuming `192.168.0.0/24`, sweeps it with `fping` (or `nmap`), and prints a table of IP, name, MAC and vendor, with the gateway and this device marked.
+- `shell`: `zreload` and `zrel` source the rc file of the running shell instead of always `.zshrc`.
+- `yazi`: the theme background uses the palette color.
+- `nvim`: pebble.nvim installs from the forge.
 
 ### Fixed
 
 - `nvim`: enable the Lua, C, Rust, Go, TypeScript and Bash language servers with `vim.lsp.enable`; no server was ever started before.
+- `shell`: nix profiles stay ahead of Homebrew on `PATH`, and `mise activate` no longer uses `--shims`.
+- `zsh`: put the kit nix profile on `PATH` in `.zprofile`.
 
 ### Removed
 
-- `nvim`: mason and mason-lspconfig; the servers come from Nix.
-- `vis`: the package, its Nix install, the `vis` wrapper function, the `cvis` alias and `palette-vis`.
+- Breaking: `tido`.
+- Breaking: `vis`: the package, its Nix install, the `vis` wrapper function, the `cvis` alias, `palette-vis` and the `~/.config/vis` link.
+- `facile`: the config package; kit replaces the facile CLI.
+- `nvim`: mason and mason-lspconfig, since the servers come from Nix, and the unused paper.nvim lock entry.
+- `scripts`: `scan-local-network`, replaced by ronde.
+- `ci`: the separate Linux and macOS workflows, replaced by the Nix workflow.
 
 ## [0.19.0] - 2026-11-03
 
