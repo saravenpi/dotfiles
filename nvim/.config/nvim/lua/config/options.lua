@@ -16,6 +16,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.colorcolumn = "80"
 
+require("config.transparent").setup()
 vim.cmd.colorscheme("palette")
 
 vim.api.nvim_create_autocmd("VimLeave", {

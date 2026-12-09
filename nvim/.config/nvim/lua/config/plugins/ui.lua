@@ -21,7 +21,7 @@ return {
 	end },
 	{ url = "https://github.com/nvim-lualine/lualine.nvim", config = function()
 		local ok_pal, pal = pcall(require, "palette")
-		local lua_theme = (ok_pal and pal.lualine_theme) or "auto"
+		local lua_theme = (ok_pal and require("config.transparent").lualine(pal.lualine_theme)) or "auto"
 
 		require("lualine").setup({
 			options = {
