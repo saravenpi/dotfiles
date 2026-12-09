@@ -25,7 +25,7 @@ jobs:
       - name: Lint the installer
         run: nix run --inputs-from . nixpkgs#shellcheck -- install.sh
 
-      # Activate only .nix/links.nix, without the packages, so the job tests
+      # Activate only nix/links.nix, without the packages, so the job tests
       # the linking in a scratch HOME without downloading every tool.
       - name: Link into a scratch HOME
         env:
@@ -43,7 +43,7 @@ jobs:
             (flake.inputs.home-manager.lib.homeManagerConfiguration {
               pkgs = flake.inputs.nixpkgs.legacyPackages.${builtins.currentSystem};
               modules = [
-                ./.nix/links.nix
+                ./nix/links.nix
                 {
                   home.username = builtins.getEnv "USER";
                   home.homeDirectory = builtins.getEnv "HOME";
@@ -58,6 +58,7 @@ jobs:
           test -d "$HOME/.config/nvim"
           test -e "$HOME/.local/share/fonts/UndefinedNerdFont-Medium.otf"
           test -d "$HOME/scripts"
+          test ! -e "$HOME/nix"
 
           if [ "$(uname -s)" = "Darwin" ]; then
             test ! -e "$HOME/.config/sway"

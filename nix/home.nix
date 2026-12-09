@@ -30,7 +30,9 @@ in
   home.packages = with pkgs; [
     act
     bun
+    bash-language-server
     cargo
+    clang-tools
     clippy
     cmake
     csvlens
@@ -43,6 +45,7 @@ in
     glow
     go
     go-tools
+    gopls
     gum
     imagemagick
     jdk21
@@ -57,6 +60,7 @@ in
     pipx
     python314
     ripgrep
+    rust-analyzer
     rustc
     rustfmt
     shellcheck
@@ -64,9 +68,9 @@ in
     stylua
     tmux
     tokei
+    typescript-language-server
     typst
     vhs
-    vis
     yazi
     yq-go
     zoxide

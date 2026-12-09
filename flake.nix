@@ -29,7 +29,7 @@
       standalone = system: home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.${system};
         modules = [
-          ./.nix/home.nix
+          ./nix/home.nix
           {
             home.username = user;
             home.homeDirectory = home system;
@@ -42,20 +42,20 @@
 
       darwinConfigurations.lucy = nix-darwin.lib.darwinSystem {
         modules = [
-          ./.nix/darwin.nix
+          ./nix/darwin.nix
           home-manager.darwinModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "hm-backup";
-            home-manager.users.fangafunk = import ./.nix/home.nix;
+            home-manager.users.fangafunk = import ./nix/home.nix;
           }
         ];
       };
 
       nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
         pkgs = import nixpkgs { system = "aarch64-linux"; };
-        modules = [ ./.nix/droid.nix ];
+        modules = [ ./nix/droid.nix ];
       };
     };
 }

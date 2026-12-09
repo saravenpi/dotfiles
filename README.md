@@ -45,13 +45,13 @@ The installer seeds the missing keys through `tiroir` with the defaults this
 configuration expects: `DOTFILES` (the checkout it links), `WORKSPACE=~/Code`,
 `WORKSPACE_PRO=~/Code/Facile`, `BRAIN=~/Documents/NuagePersonal/Wiki`,
 `NUAGE=~/Documents/NuagePersonal`, `PORTALS=~/Portals`, `HARNESS=bulle`,
-`EDITOR=vis`, `MYBINS=~/mybins` and `XDG_CONFIG_HOME=~/.config`. Existing
+`EDITOR=nvim`, `MYBINS=~/mybins` and `XDG_CONFIG_HOME=~/.config`. Existing
 values are never overwritten. `SCHOOL` and `NTFY_SH` have no default because
 only you can choose a school directory or an ntfy topic.
 
 | Variable        | Used by | Purpose |
 | --------------- | ------- | ------- |
-| `DOTFILES`      | `palette-vis`, `god` | Path to this checkout, always `~/.dotfiles`. Tiroir exports it. |
+| `DOTFILES`      | `god` | Path to this checkout, always `~/.dotfiles`. Tiroir exports it. |
 | `WORKSPACE`     | `goc` | Main workspace directory. |
 | `WORKSPACE_PRO` | `gow` | Work/professional workspace directory. |
 | `SCHOOL`        | `gos` | School directory. |
@@ -60,7 +60,7 @@ only you can choose a school directory or an ntfy topic.
 | `PORTALS`       | `cportal` | Directory holding portal YAML files. |
 | `HARNESS`       | `a` (when `bulle` is installed) | Command the `a` alias runs. |
 | `NTFY_SH`       | `tellme` | ntfy.sh topic URL used for notifications. |
-| `EDITOR`        | `e` and the `c*`/`brain` aliases, `j` | Editor command. Defaults to `vis`; override it in tiroir or the environment. |
+| `EDITOR`        | `e` and the `c*`/`brain` aliases, `j` | Editor command. Defaults to `nvim`; override it in tiroir or the environment. |
 | `MYBINS`        | `~/.bash_settings`, `~/.zsh_settings` | Local binary directory added to `PATH`; defaults to `~/mybins`. |
 | `XDG_CONFIG_HOME` | `setwallpaper` | Config root; defaults to `~/.config`. |
 | `WLR_RENDERER`  | sway on Linux | Optional renderer override (`pixman` on VMs); detected automatically when a virtual GPU is present. |
@@ -111,10 +111,10 @@ git clone https://forge.facile.studio/yann/dotfiles ~/.dotfiles
 
 ## Nix
 
-The packages live in `.nix/home.nix`, shared by every machine. `.nix/links.nix`
+The packages live in `nix/home.nix`, shared by every machine. `nix/links.nix`
 links the config files: every top-level directory of the repository is a
 package whose contents mirror `$HOME`, so adding a package needs no list to
-update. Each link points straight at the file in `~/.dotfiles`, not at a copy in
+update. The `nix` directory is the exception: it holds this configuration and is never linked. Each link points straight at the file in `~/.dotfiles`, not at a copy in
 the Nix store, so editing a config takes effect at once. Adding or removing a
 file needs a switch: re-run `~/.dotfiles/install.sh`. The flake exposes
 one configuration per platform, and the installer picks the right one:
@@ -155,9 +155,8 @@ first: `command -v zsh | sudo tee -a /etc/shells`, then `chsh -s "$(command -v z
 | --------- | --------------------------------------------- |
 | `bash`    | `~/.bashrc`, `~/.bash_profile`, `~/.bash_*`   |
 | `shell`   | `~/.aliases`, `~/.functions`, `~/.variables`, `~/.prompt` |
-| `nvim`    | `~/.config/nvim`                              |
+| `nvim`    | `~/.config/nvim` (default editor)             |
 | `vim`     | `~/.vim`                                      |
-| `vis`     | `~/.config/vis` (default editor)              |
 | `mise`    | `~/.config/mise`                              |
 | `tmux`    | `~/.config/tmux/tmux.conf`, `~/.config/tmux/plugins` |
 | `fonts`   | `~/.local/share/fonts` (Helvetica, undefined Nerd Font), linked into `~/Library/Fonts` on macOS |
@@ -263,7 +262,7 @@ The installer initializes it.
 ## Continuous Integration
 
 `.github/workflows/nix.yml` runs on Linux and macOS. It lints `install.sh`,
-activates `.nix/links.nix` alone in a scratch `HOME` with a pre-existing
+activates `nix/links.nix` alone in a scratch `HOME` with a pre-existing
 `.bashrc`, and asserts the links, the `.hm-backup` copy and the Linux-only
 packages. It then evaluates every configuration in the flake. The link test
 skips the packages, so it does not download any toolchain.

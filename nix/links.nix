@@ -8,6 +8,7 @@ let
   packages = lib.attrNames (lib.filterAttrs
     (name: type: type == "directory"
       && !lib.hasPrefix "." name
+      && name != "nix"
       && !(pkgs.stdenv.hostPlatform.isDarwin && lib.elem name linuxOnly))
     (builtins.readDir repo));
 

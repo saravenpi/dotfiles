@@ -6,6 +6,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- `shell`, `yazi`, `j`: `EDITOR` defaults to `nvim`, and yazi opens files with it.
+
+### Fixed
+
+- `nvim`: enable the Lua, C, Rust, Go, TypeScript and Bash language servers with `vim.lsp.enable`; no server was ever started before.
+
+### Removed
+
+- `nvim`: mason and mason-lspconfig; the servers come from Nix.
+- `vis`: the package, its Nix install, the `vis` wrapper function, the `cvis` alias and `palette-vis`.
+
 ## [0.19.0] - 2026-11-03
 
 ### Changed
