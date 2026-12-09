@@ -6,12 +6,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-09
+
 ### Added
 
 - `just`: installed by Nix in `nix/home.nix` as a default command runner.
 - `switch`: one command that applies the Nix configuration on any OS (nix-darwin, home-manager or nix-on-droid).
 - `nd`: alias for `nix develop`.
 - `tmux`: `prefix \` splits the window horizontally.
+- `shell`: when `eza` is installed, `ls` and its aliases (`ll`, `la`, `lal`, `lla`, `l`) use it with icons and directories first, and `tn` prints an `eza` tree with icons.
+- `ghostty` package: `~/.config/ghostty/config` and `themes/palette`, so Ghostty uses Undefined Nerd Font Mono and the palette colors. `palette sync` has no Ghostty target, so regenerate `themes/palette` from `palette/.config/palette/config.yml` by hand.
+
+### Changed
+
+- `palette`: the colorscheme is regenerated from the current wallpaper with `palette generate -m wal`, which keeps its coral red, teal and peach instead of the purple tint of the default `tonal` mode. Every synced target (kitty, foot, tmux, nvim, vim, sway, hypr, waybar, widgets, mako, yazi) was refreshed.
+
+### Fixed
+
+- `nvim`: the NORMAL, VISUAL and other lualine mode labels were dark text on a transparent background. The transparent background no longer clears the `lualine_a` mode block.
 
 ## [0.20.0] - 2026-12-09
 
