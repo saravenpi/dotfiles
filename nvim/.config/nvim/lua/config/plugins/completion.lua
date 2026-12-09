@@ -1,20 +1,16 @@
 return {
-	{ url = "https://github.com/mason-org/mason.nvim", config = function()
-		require("mason").setup()
-	end },
-	{ url = "https://github.com/mason-org/mason-lspconfig.nvim", dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" }, config = function()
-
-		local capabilities = require("cmp_nvim_lsp").default_capabilities()
-		local server_settings = {
-			lua_ls = {
-				capabilities = capabilities,
-				settings = {
-					Lua = {
-						diagnostics = { globals = { "vim" } },
-					},
+	{ url = "https://github.com/neovim/nvim-lspconfig", dependencies = { "hrsh7th/cmp-nvim-lsp" }, config = function()
+		vim.lsp.config("*", {
+			capabilities = require("cmp_nvim_lsp").default_capabilities(),
+		})
+		vim.lsp.config("lua_ls", {
+			settings = {
+				Lua = {
+					diagnostics = { globals = { "vim" } },
 				},
 			},
-		}
+		})
+		vim.lsp.enable({ "lua_ls", "clangd", "rust_analyzer", "gopls", "ts_ls", "bashls" })
 
 		vim.api.nvim_create_autocmd("LspAttach", {
 			callback = function(ev)
@@ -28,7 +24,6 @@ return {
 			end,
 		})
 	end },
-	{ url = "https://github.com/neovim/nvim-lspconfig" },
 	{ url = "https://github.com/hrsh7th/nvim-cmp", dependencies = { "hrsh7th/cmp-nvim-lsp", "hrsh7th/cmp-path", "L3MON4D3/LuaSnip", "saadparwaiz1/cmp_luasnip" }, config = function()
 		local cmp = require("cmp")
 		local luasnip = require("luasnip")
