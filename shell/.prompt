@@ -20,13 +20,13 @@ fi
 format_current_git_branch() {
     git_branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
     if [ -n "$git_branch" ]; then
-        printf '%s%s%s' "$PROMPT_BRANCH_OPEN" "$git_branch" "$PROMPT_BRANCH_CLOSE"
+        printf '%s%s%s%s%s' "$PROMPT_BRANCH_COLOR" "$PROMPT_BRANCH_OPEN" "$PROMPT_RESET" "$git_branch" "$PROMPT_BRANCH_CLOSE"
     fi
 }
 
 format_nix_shell() {
     if [ -n "${IN_NIX_SHELL:-}" ]; then
-        printf ' %s' "$PROMPT_NIX_LABEL"
+        printf ' %s%s%s' "$PROMPT_NIX_COLOR" "$PROMPT_NIX_LABEL" "$PROMPT_RESET"
     fi
 }
 
@@ -35,6 +35,7 @@ NEWLINE="
 PROMPT_HOST_COLOR="$(printf '\033[35m')"
 PROMPT_PATH_COLOR="$(printf '\033[36m')"
 PROMPT_BRANCH_COLOR="$(printf '\033[32m')"
+PROMPT_NIX_COLOR="$(printf '\033[34m')"
 PROMPT_RESET="$(printf '\033[0m')"
 
 if [ -n "${ZSH_VERSION:-}" ]; then
