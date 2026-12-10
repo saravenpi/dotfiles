@@ -295,6 +295,10 @@
 			"color": "grey",
 			"glyph": ""
 		},
+		"trio.yml": {
+			"color": "cyan",
+			"glyph": "󰕘"
+		},
 		"tsconfig.json": {
 			"color": "green",
 			"glyph": ""

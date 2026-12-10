@@ -2469,6 +2469,11 @@ filenames:
       glyph: 
       style:
         foreground: White
+  trio.yml:
+    icon:
+      glyph: "\U000F0558"
+      style:
+        foreground: Cyan
   tsconfig.json:
     icon:
       glyph: 
