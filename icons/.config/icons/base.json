@@ -1,0 +1,1092 @@
+{
+	"directories": {
+		".cache": {
+			"color": "cyan",
+			"glyph": "󰪺"
+		},
+		".config": {
+			"color": "cyan",
+			"glyph": "󱁿"
+		},
+		".git": {
+			"color": "orange",
+			"glyph": ""
+		},
+		".github": {
+			"color": "azure",
+			"glyph": ""
+		},
+		".local": {
+			"color": "cyan",
+			"glyph": "󰉌"
+		},
+		".vim": {
+			"color": "green",
+			"glyph": "󰉋"
+		},
+		"AppData": {
+			"color": "orange",
+			"glyph": "󰉌"
+		},
+		"Applications": {
+			"color": "orange",
+			"glyph": "󱧺"
+		},
+		"Desktop": {
+			"color": "orange",
+			"glyph": "󰚝"
+		},
+		"Documents": {
+			"color": "orange",
+			"glyph": "󱧶"
+		},
+		"Downloads": {
+			"color": "orange",
+			"glyph": "󰉍"
+		},
+		"Favorites": {
+			"color": "orange",
+			"glyph": "󱃪"
+		},
+		"Library": {
+			"color": "orange",
+			"glyph": "󰲂"
+		},
+		"Music": {
+			"color": "orange",
+			"glyph": "󱍙"
+		},
+		"Network": {
+			"color": "orange",
+			"glyph": "󰡰"
+		},
+		"Pictures": {
+			"color": "orange",
+			"glyph": "󰉏"
+		},
+		"ProgramData": {
+			"color": "orange",
+			"glyph": "󰉌"
+		},
+		"Public": {
+			"color": "orange",
+			"glyph": "󱧰"
+		},
+		"System": {
+			"color": "orange",
+			"glyph": "󱧼"
+		},
+		"Templates": {
+			"color": "orange",
+			"glyph": "󱋣"
+		},
+		"Trash": {
+			"color": "orange",
+			"glyph": "󱧴"
+		},
+		"Users": {
+			"color": "orange",
+			"glyph": "󰉌"
+		},
+		"Videos": {
+			"color": "orange",
+			"glyph": "󱞊"
+		},
+		"Volumes": {
+			"color": "orange",
+			"glyph": "󰉓"
+		},
+		"autoload": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"bin": {
+			"color": "yellow",
+			"glyph": "󱧺"
+		},
+		"boot": {
+			"color": "yellow",
+			"glyph": "󰴋"
+		},
+		"build": {
+			"color": "grey",
+			"glyph": "󱧼"
+		},
+		"colors": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"compiler": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"dev": {
+			"color": "yellow",
+			"glyph": "󱧼"
+		},
+		"doc": {
+			"color": "purple",
+			"glyph": "󱂷"
+		},
+		"docs": {
+			"color": "purple",
+			"glyph": "󱂷"
+		},
+		"etc": {
+			"color": "yellow",
+			"glyph": "󱁿"
+		},
+		"ftdetect": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"ftplugin": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"home": {
+			"color": "yellow",
+			"glyph": "󱂵"
+		},
+		"indent": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"keymap": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"lang": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"lib": {
+			"color": "yellow",
+			"glyph": "󰲂"
+		},
+		"lsp": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"lua": {
+			"color": "blue",
+			"glyph": "󰉋"
+		},
+		"media": {
+			"color": "yellow",
+			"glyph": "󱧺"
+		},
+		"mini.nvim": {
+			"color": "red",
+			"glyph": "󰚝"
+		},
+		"mnt": {
+			"color": "yellow",
+			"glyph": "󰉓"
+		},
+		"node_modules": {
+			"color": "green",
+			"glyph": ""
+		},
+		"nvim": {
+			"color": "green",
+			"glyph": "󰉋"
+		},
+		"opt": {
+			"color": "yellow",
+			"glyph": "󰉗"
+		},
+		"pack": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"parser": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"plugin": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"proc": {
+			"color": "yellow",
+			"glyph": "󰢬"
+		},
+		"queries": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"root": {
+			"color": "yellow",
+			"glyph": "󰷌"
+		},
+		"rplugin": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"sbin": {
+			"color": "yellow",
+			"glyph": "󱧺"
+		},
+		"snippets": {
+			"color": "yellow",
+			"glyph": "󱁽"
+		},
+		"spell": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"src": {
+			"color": "purple",
+			"glyph": "󰴉"
+		},
+		"srv": {
+			"color": "yellow",
+			"glyph": "󱋣"
+		},
+		"syntax": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"test": {
+			"color": "blue",
+			"glyph": "󱞊"
+		},
+		"tests": {
+			"color": "blue",
+			"glyph": "󱞊"
+		},
+		"tmp": {
+			"color": "yellow",
+			"glyph": "󰪺"
+		},
+		"tutor": {
+			"color": "green",
+			"glyph": "󱁽"
+		},
+		"usr": {
+			"color": "yellow",
+			"glyph": "󰉌"
+		},
+		"var": {
+			"color": "yellow",
+			"glyph": "󱋣"
+		}
+	},
+	"extensions": {
+		"3gp": {
+			"color": "yellow",
+			"glyph": "󰈫"
+		},
+		"7z": {
+			"color": "blue",
+			"glyph": "󰗄"
+		},
+		"aac": {
+			"color": "yellow",
+			"glyph": "󰈣"
+		},
+		"aif": {
+			"color": "cyan",
+			"glyph": "󰈣"
+		},
+		"astro": {
+			"color": "orange",
+			"glyph": ""
+		},
+		"avi": {
+			"color": "grey",
+			"glyph": "󰈫"
+		},
+		"bash": {
+			"color": "grey",
+			"glyph": ""
+		},
+		"bmp": {
+			"color": "green",
+			"glyph": "󰈟"
+		},
+		"bz": {
+			"color": "orange",
+			"glyph": "󰗄"
+		},
+		"bz2": {
+			"color": "orange",
+			"glyph": "󰗄"
+		},
+		"bz3": {
+			"color": "orange",
+			"glyph": "󰗄"
+		},
+		"c": {
+			"color": "blue",
+			"glyph": "󰙱"
+		},
+		"cast": {
+			"color": "red",
+			"glyph": "󰈫"
+		},
+		"cjs": {
+			"color": "yellow",
+			"glyph": "󰌞"
+		},
+		"clj": {
+			"color": "green",
+			"glyph": ""
+		},
+		"code-snippets": {
+			"color": "yellow",
+			"glyph": "󰘦"
+		},
+		"conf": {
+			"color": "grey",
+			"glyph": "󰒓"
+		},
+		"cpp": {
+			"color": "azure",
+			"glyph": "󰙲"
+		},
+		"cs": {
+			"color": "green",
+			"glyph": "󰌛"
+		},
+		"css": {
+			"color": "azure",
+			"glyph": "󰌜"
+		},
+		"csv": {
+			"color": "green",
+			"glyph": ""
+		},
+		"cts": {
+			"color": "azure",
+			"glyph": "󰛦"
+		},
+		"dart": {
+			"color": "blue",
+			"glyph": ""
+		},
+		"doc": {
+			"color": "azure",
+			"glyph": "󱎒"
+		},
+		"dockerfile": {
+			"color": "blue",
+			"glyph": "󰡨"
+		},
+		"docm": {
+			"color": "azure",
+			"glyph": "󱎒"
+		},
+		"docx": {
+			"color": "azure",
+			"glyph": "󱎒"
+		},
+		"dot": {
+			"color": "azure",
+			"glyph": "󱎒"
+		},
+		"dotx": {
+			"color": "azure",
+			"glyph": "󱎒"
+		},
+		"env": {
+			"color": "grey",
+			"glyph": "󰈔"
+		},
+		"eps": {
+			"color": "red",
+			"glyph": ""
+		},
+		"erl": {
+			"color": "red",
+			"glyph": ""
+		},
+		"ex": {
+			"color": "purple",
+			"glyph": ""
+		},
+		"exe": {
+			"color": "red",
+			"glyph": "󰖳"
+		},
+		"exs": {
+			"color": "purple",
+			"glyph": ""
+		},
+		"fish": {
+			"color": "grey",
+			"glyph": ""
+		},
+		"flac": {
+			"color": "orange",
+			"glyph": "󰈣"
+		},
+		"gif": {
+			"color": "azure",
+			"glyph": "󰵸"
+		},
+		"go": {
+			"color": "azure",
+			"glyph": "󰟓"
+		},
+		"graphql": {
+			"color": "red",
+			"glyph": "󰡷"
+		},
+		"gz": {
+			"color": "grey",
+			"glyph": "󰗄"
+		},
+		"h": {
+			"color": "purple",
+			"glyph": "󰫵"
+		},
+		"hcl": {
+			"color": "azure",
+			"glyph": "󰫵"
+		},
+		"hpp": {
+			"color": "azure",
+			"glyph": "󰙲"
+		},
+		"hs": {
+			"color": "purple",
+			"glyph": "󰲒"
+		},
+		"html": {
+			"color": "orange",
+			"glyph": "󰌝"
+		},
+		"ini": {
+			"color": "azure",
+			"glyph": "󰯂"
+		},
+		"ipynb": {
+			"color": "orange",
+			"glyph": "󰠮"
+		},
+		"java": {
+			"color": "orange",
+			"glyph": "󰬷"
+		},
+		"jl": {
+			"color": "purple",
+			"glyph": ""
+		},
+		"jpeg": {
+			"color": "orange",
+			"glyph": "󰈥"
+		},
+		"jpg": {
+			"color": "orange",
+			"glyph": "󰈥"
+		},
+		"js": {
+			"color": "yellow",
+			"glyph": "󰌞"
+		},
+		"json": {
+			"color": "yellow",
+			"glyph": "󰘦"
+		},
+		"json5": {
+			"color": "orange",
+			"glyph": "󰘦"
+		},
+		"jsonc": {
+			"color": "yellow",
+			"glyph": "󰘦"
+		},
+		"jsx": {
+			"color": "azure",
+			"glyph": ""
+		},
+		"kt": {
+			"color": "blue",
+			"glyph": "󱈙"
+		},
+		"less": {
+			"color": "purple",
+			"glyph": "󰌜"
+		},
+		"lua": {
+			"color": "azure",
+			"glyph": "󰢱"
+		},
+		"m4a": {
+			"color": "purple",
+			"glyph": "󰈣"
+		},
+		"m4v": {
+			"color": "orange",
+			"glyph": "󰈫"
+		},
+		"md": {
+			"color": "grey",
+			"glyph": "󰍔"
+		},
+		"mjs": {
+			"color": "yellow",
+			"glyph": "󰌞"
+		},
+		"mkv": {
+			"color": "green",
+			"glyph": "󰈫"
+		},
+		"ml": {
+			"color": "orange",
+			"glyph": ""
+		},
+		"mov": {
+			"color": "cyan",
+			"glyph": "󰈫"
+		},
+		"mp3": {
+			"color": "azure",
+			"glyph": "󰈣"
+		},
+		"mp4": {
+			"color": "azure",
+			"glyph": "󰈫"
+		},
+		"mpeg": {
+			"color": "purple",
+			"glyph": "󰈫"
+		},
+		"mpg": {
+			"color": "purple",
+			"glyph": "󰈫"
+		},
+		"mts": {
+			"color": "azure",
+			"glyph": "󰛦"
+		},
+		"nix": {
+			"color": "azure",
+			"glyph": "󱄅"
+		},
+		"ogg": {
+			"color": "grey",
+			"glyph": "󰈣"
+		},
+		"pdf": {
+			"color": "red",
+			"glyph": "󰈦"
+		},
+		"php": {
+			"color": "purple",
+			"glyph": "󰌟"
+		},
+		"png": {
+			"color": "purple",
+			"glyph": "󰸭"
+		},
+		"pps": {
+			"color": "red",
+			"glyph": "󱎐"
+		},
+		"ppsm": {
+			"color": "red",
+			"glyph": "󱎐"
+		},
+		"ppsx": {
+			"color": "red",
+			"glyph": "󱎐"
+		},
+		"ppt": {
+			"color": "red",
+			"glyph": "󱎐"
+		},
+		"pptm": {
+			"color": "red",
+			"glyph": "󱎐"
+		},
+		"pptx": {
+			"color": "red",
+			"glyph": "󱎐"
+		},
+		"proto": {
+			"color": "red",
+			"glyph": ""
+		},
+		"purs": {
+			"color": "grey",
+			"glyph": ""
+		},
+		"py": {
+			"color": "yellow",
+			"glyph": "󰌠"
+		},
+		"r": {
+			"color": "blue",
+			"glyph": "󰟔"
+		},
+		"rar": {
+			"color": "green",
+			"glyph": "󰗄"
+		},
+		"rb": {
+			"color": "red",
+			"glyph": "󰴭"
+		},
+		"rpm": {
+			"color": "red",
+			"glyph": "󰗄"
+		},
+		"rs": {
+			"color": "orange",
+			"glyph": "󱘗"
+		},
+		"sass": {
+			"color": "red",
+			"glyph": "󰟬"
+		},
+		"scss": {
+			"color": "red",
+			"glyph": "󰟬"
+		},
+		"sh": {
+			"color": "grey",
+			"glyph": ""
+		},
+		"sit": {
+			"color": "red",
+			"glyph": "󰗄"
+		},
+		"snd": {
+			"color": "red",
+			"glyph": "󰈣"
+		},
+		"sol": {
+			"color": "azure",
+			"glyph": ""
+		},
+		"sql": {
+			"color": "grey",
+			"glyph": "󰆼"
+		},
+		"svelte": {
+			"color": "orange",
+			"glyph": ""
+		},
+		"svg": {
+			"color": "yellow",
+			"glyph": "󰜡"
+		},
+		"swift": {
+			"color": "orange",
+			"glyph": "󰛥"
+		},
+		"tar": {
+			"color": "cyan",
+			"glyph": "󰗄"
+		},
+		"tex": {
+			"color": "green",
+			"glyph": ""
+		},
+		"tf": {
+			"color": "blue",
+			"glyph": "󱁢"
+		},
+		"tgz": {
+			"color": "grey",
+			"glyph": "󰗄"
+		},
+		"tif": {
+			"color": "yellow",
+			"glyph": "󰈟"
+		},
+		"tiff": {
+			"color": "yellow",
+			"glyph": "󰈟"
+		},
+		"toml": {
+			"color": "orange",
+			"glyph": ""
+		},
+		"ts": {
+			"color": "azure",
+			"glyph": "󰛦"
+		},
+		"tsv": {
+			"color": "blue",
+			"glyph": ""
+		},
+		"tsx": {
+			"color": "blue",
+			"glyph": ""
+		},
+		"txt": {
+			"color": "yellow",
+			"glyph": "󰦪"
+		},
+		"txz": {
+			"color": "purple",
+			"glyph": "󰗄"
+		},
+		"typ": {
+			"color": "azure",
+			"glyph": "󰬛"
+		},
+		"vue": {
+			"color": "green",
+			"glyph": "󰡄"
+		},
+		"wav": {
+			"color": "green",
+			"glyph": "󰈣"
+		},
+		"webm": {
+			"color": "grey",
+			"glyph": "󰈫"
+		},
+		"webp": {
+			"color": "blue",
+			"glyph": "󰈟"
+		},
+		"wma": {
+			"color": "blue",
+			"glyph": "󰈣"
+		},
+		"wmv": {
+			"color": "blue",
+			"glyph": "󰈫"
+		},
+		"xls": {
+			"color": "green",
+			"glyph": "󱎏"
+		},
+		"xlsm": {
+			"color": "green",
+			"glyph": "󱎏"
+		},
+		"xlsx": {
+			"color": "green",
+			"glyph": "󱎏"
+		},
+		"xlt": {
+			"color": "green",
+			"glyph": "󱎏"
+		},
+		"xltm": {
+			"color": "green",
+			"glyph": "󱎏"
+		},
+		"xltx": {
+			"color": "green",
+			"glyph": "󱎏"
+		},
+		"xml": {
+			"color": "orange",
+			"glyph": "󰗀"
+		},
+		"xz": {
+			"color": "green",
+			"glyph": "󰗄"
+		},
+		"yaml": {
+			"color": "purple",
+			"glyph": ""
+		},
+		"yml": {
+			"color": "purple",
+			"glyph": ""
+		},
+		"z": {
+			"color": "grey",
+			"glyph": "󰗄"
+		},
+		"zig": {
+			"color": "orange",
+			"glyph": ""
+		},
+		"zip": {
+			"color": "azure",
+			"glyph": "󰗄"
+		},
+		"zsh": {
+			"color": "green",
+			"glyph": ""
+		},
+		"zst": {
+			"color": "yellow",
+			"glyph": "󰗄"
+		}
+	},
+	"files": {
+		".DS_Store": {
+			"color": "red",
+			"glyph": "󰒓"
+		},
+		".bash_profile": {
+			"color": "green",
+			"glyph": "󰒓"
+		},
+		".bashrc": {
+			"color": "green",
+			"glyph": "󰒓"
+		},
+		".containerignore": {
+			"color": "grey",
+			"glyph": "󰒓"
+		},
+		".dockerignore": {
+			"color": "orange",
+			"glyph": "󰡨"
+		},
+		".fdignore": {
+			"color": "yellow",
+			"glyph": "󰒓"
+		},
+		".git": {
+			"color": "orange",
+			"glyph": "󰊢"
+		},
+		".gitkeep": {
+			"color": "red",
+			"glyph": "󰊢"
+		},
+		".gitlab-ci.yml": {
+			"color": "orange",
+			"glyph": "󰮠"
+		},
+		".gitolite.rc": {
+			"color": "azure",
+			"glyph": ""
+		},
+		".ignore": {
+			"color": "grey",
+			"glyph": "󰒓"
+		},
+		".indent.pro": {
+			"color": "green",
+			"glyph": "󰉶"
+		},
+		".mailmap": {
+			"color": "cyan",
+			"glyph": "󰊢"
+		},
+		".npmignore": {
+			"color": "grey",
+			"glyph": "󰒓"
+		},
+		".nvmrc": {
+			"color": "green",
+			"glyph": "󰒓"
+		},
+		".oelint.cfg": {
+			"color": "azure",
+			"glyph": "󰯂"
+		},
+		".prettierignore": {
+			"color": "orange",
+			"glyph": ""
+		},
+		".rgignore": {
+			"color": "yellow",
+			"glyph": "󰒓"
+		},
+		".vscodeignore": {
+			"color": "azure",
+			"glyph": ""
+		},
+		".wakatime.cfg": {
+			"color": "azure",
+			"glyph": "󰯂"
+		},
+		".xinitrc": {
+			"color": "blue",
+			"glyph": "󰒓"
+		},
+		".zshrc": {
+			"color": "green",
+			"glyph": "󰒓"
+		},
+		"CHANGELOG": {
+			"color": "blue",
+			"glyph": "󰉻"
+		},
+		"CHANGELOG.md": {
+			"color": "blue",
+			"glyph": "󰉻"
+		},
+		"CMakeCache.txt": {
+			"color": "red",
+			"glyph": "󱁤"
+		},
+		"CMakeLists.txt": {
+			"color": "orange",
+			"glyph": "󱁤"
+		},
+		"CODEOWNERS": {
+			"color": "purple",
+			"glyph": "󰜻"
+		},
+		"CODE_OF_CONDUCT": {
+			"color": "red",
+			"glyph": "󱃱"
+		},
+		"CODE_OF_CONDUCT.md": {
+			"color": "red",
+			"glyph": "󱃱"
+		},
+		"CONTRIBUTING": {
+			"color": "azure",
+			"glyph": "󰺾"
+		},
+		"CONTRIBUTING.md": {
+			"color": "azure",
+			"glyph": "󰺾"
+		},
+		"FUNDING.yml": {
+			"color": "green",
+			"glyph": "󰇁"
+		},
+		"GNUmakefile.am": {
+			"color": "purple",
+			"glyph": "󱁤"
+		},
+		"LICENSE": {
+			"color": "cyan",
+			"glyph": ""
+		},
+		"LICENSE.md": {
+			"color": "cyan",
+			"glyph": ""
+		},
+		"LICENSE.txt": {
+			"color": "cyan",
+			"glyph": ""
+		},
+		"Makefile.am": {
+			"color": "purple",
+			"glyph": "󱁤"
+		},
+		"NEWS": {
+			"color": "blue",
+			"glyph": "󰎕"
+		},
+		"NEWS.md": {
+			"color": "blue",
+			"glyph": "󰎕"
+		},
+		"PKGBUILD": {
+			"color": "purple",
+			"glyph": "󱁤"
+		},
+		"README": {
+			"color": "yellow",
+			"glyph": ""
+		},
+		"README.md": {
+			"color": "yellow",
+			"glyph": ""
+		},
+		"README.txt": {
+			"color": "yellow",
+			"glyph": ""
+		},
+		"TODO": {
+			"color": "purple",
+			"glyph": "󰝖"
+		},
+		"TODO.md": {
+			"color": "purple",
+			"glyph": "󰝖"
+		},
+		"auto.master": {
+			"color": "grey",
+			"glyph": "󰒓"
+		},
+		"build.xml": {
+			"color": "red",
+			"glyph": "󰫮"
+		},
+		"cm3.cfg": {
+			"color": "green",
+			"glyph": "󰫺"
+		},
+		"config.ld": {
+			"color": "azure",
+			"glyph": "󰢱"
+		},
+		"constraints.txt": {
+			"color": "purple",
+			"glyph": "󱘎"
+		},
+		"example.gitolite.rc": {
+			"color": "azure",
+			"glyph": ""
+		},
+		"gitolite.rc": {
+			"color": "azure",
+			"glyph": ""
+		},
+		"go.sum": {
+			"color": "cyan",
+			"glyph": "󰟓"
+		},
+		"go.work.sum": {
+			"color": "cyan",
+			"glyph": "󰟓"
+		},
+		"indent.pro": {
+			"color": "green",
+			"glyph": "󰉶"
+		},
+		"init.lua": {
+			"color": "green",
+			"glyph": ""
+		},
+		"ipf.rules": {
+			"color": "azure",
+			"glyph": "󰒓"
+		},
+		"lltxxxxx.txt": {
+			"color": "red",
+			"glyph": "󰫴"
+		},
+		"lynx.cfg": {
+			"color": "red",
+			"glyph": "󰒓"
+		},
+		"main.cf.proto": {
+			"color": "orange",
+			"glyph": "󰒓"
+		},
+		"makefile.am": {
+			"color": "purple",
+			"glyph": "󱁤"
+		},
+		"maxima-init.mac": {
+			"color": "grey",
+			"glyph": "󰫺"
+		},
+		"meson_options.txt": {
+			"color": "blue",
+			"glyph": "󰫺"
+		},
+		"pudb.cfg": {
+			"color": "azure",
+			"glyph": "󰯂"
+		},
+		"requirements.txt": {
+			"color": "purple",
+			"glyph": "󱘎"
+		},
+		"robots.txt": {
+			"color": "grey",
+			"glyph": "󰚩"
+		},
+		"setup.cfg": {
+			"color": "azure",
+			"glyph": "󰯂"
+		},
+		"tclsh.rc": {
+			"color": "red",
+			"glyph": "󰛓"
+		}
+	}
+}

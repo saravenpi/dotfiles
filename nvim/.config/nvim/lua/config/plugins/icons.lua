@@ -10,7 +10,7 @@ local function load_icons()
 	end)
 	if not ok then
 		vim.notify("icons.json not loaded: " .. tostring(data), vim.log.levels.WARN)
-		return { colors = {}, files = {}, extensions = {} }
+		return { colors = {}, files = {}, extensions = {}, directories = {} }
 	end
 	return data
 end
@@ -41,6 +41,7 @@ return {
 			style = "glyph",
 			file = to_spec(data.files),
 			extension = to_spec(data.extensions),
+			directory = to_spec(data.directories or {}),
 		})
 
 		apply_colors(data.colors)

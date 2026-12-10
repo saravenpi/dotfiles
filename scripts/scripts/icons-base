@@ -1,0 +1,80 @@
+#!/bin/bash
+set -euo pipefail
+
+root="${DOTFILES:-$HOME/.dotfiles}"
+mini="${MINI_ICONS:-$HOME/.local/share/nvim/lazy/mini.icons}"
+target="$root/icons/.config/icons/base.json"
+
+if [ ! -f "$mini/lua/mini/icons.lua" ]; then
+    echo "mini.icons not found in $mini: set MINI_ICONS" >&2
+    exit 1
+fi
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+cat >"$work/dump.lua" <<'LUA'
+vim.opt.runtimepath:prepend(vim.env.MINI_ICONS)
+local icons = require("mini.icons")
+icons.setup()
+
+local seeds = {
+    "go", "rs", "ts", "tsx", "js", "jsx", "mjs", "cjs", "mts", "cts", "svelte", "vue", "astro",
+    "py", "rb", "php", "java", "kt", "swift", "c", "h", "cpp", "hpp", "cs", "zig", "lua",
+    "sh", "bash", "zsh", "fish", "nix", "sql", "html", "css", "scss", "sass", "less",
+    "md", "mdx", "json", "jsonc", "json5", "toml", "yaml", "yml", "xml", "csv", "tsv",
+    "ini", "conf", "env", "lock", "log", "txt", "pdf", "png", "jpg", "jpeg", "gif", "webp",
+    "svg", "ico", "mp3", "mp4", "mov", "mkv", "wav", "zip", "gz", "tar", "tgz", "xz", "bz2",
+    "7z", "dockerfile", "gitignore", "proto", "graphql", "tf", "hcl", "ex", "exs", "erl",
+    "hs", "ml", "clj", "dart", "r", "jl", "sol", "wasm", "typ", "tex",
+}
+
+local out = { files = {}, extensions = {}, directories = {} }
+
+local function entry(category, name)
+    local glyph, hl, is_default = icons.get(category, name)
+    if is_default then
+        return nil
+    end
+    return { glyph = glyph, color = (hl:gsub("^MiniIcons", ""):lower()) }
+end
+
+for _, name in ipairs(icons.list("file")) do
+    out.files[name] = entry("file", name)
+end
+for _, name in ipairs(icons.list("directory")) do
+    out.directories[name] = entry("directory", name)
+end
+
+local extensions = {}
+for _, ext in ipairs(icons.list("extension")) do
+    extensions[ext:lower()] = true
+end
+for _, ext in ipairs(seeds) do
+    extensions[ext] = true
+end
+for ext in pairs(extensions) do
+    out.extensions[ext] = entry("file", "x." .. ext)
+end
+
+vim.fn.writefile({ vim.json.encode(out) }, vim.env.ICONS_DUMP)
+LUA
+
+MINI_ICONS="$mini" ICONS_DUMP="$work/dump.json" nvim --headless -u NONE -l "$work/dump.lua"
+jq -S --tab . "$work/dump.json" >"$work/base.json"
+
+case "${1:-}" in
+    "")
+        mv "$work/base.json" "$target"
+        ;;
+    --check)
+        diff -u "$target" "$work/base.json" >/dev/null || {
+            echo "base.json is stale: run icons-base" >&2
+            exit 1
+        }
+        ;;
+    *)
+        echo "usage: icons-base [--check]" >&2
+        exit 2
+        ;;
+esac

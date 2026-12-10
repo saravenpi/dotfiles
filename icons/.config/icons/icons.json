@@ -10,6 +10,64 @@
 		"red": "red",
 		"yellow": "yellow"
 	},
+	"directories": {
+		"api": {
+			"color": "azure",
+			"glyph": "󱂛"
+		},
+		"assets": {
+			"color": "azure",
+			"glyph": "󰉏"
+		},
+		"cmd": {
+			"color": "azure",
+			"glyph": "󰞷"
+		},
+		"components": {
+			"color": "azure",
+			"glyph": "󰐱"
+		},
+		"dist": {
+			"color": "azure",
+			"glyph": "󰛫"
+		},
+		"fonts": {
+			"color": "azure",
+			"glyph": "󰛖"
+		},
+		"internal": {
+			"color": "azure",
+			"glyph": "󰉐"
+		},
+		"migrations": {
+			"color": "azure",
+			"glyph": "󰆼"
+		},
+		"public": {
+			"color": "azure",
+			"glyph": "󰉏"
+		},
+		"routes": {
+			"color": "azure",
+			"glyph": "󰑪"
+		},
+		"scripts": {
+			"color": "azure",
+			"glyph": "󰯂"
+		},
+		"static": {
+			"color": "azure",
+			"glyph": "󰉏"
+		},
+		"styles": {
+			"color": "azure",
+			"glyph": "󰏘"
+		},
+		"wallpapers": {
+			"color": "azure",
+			"glyph": "󰉔"
+		}
+	},
 	"extensions": {
 		"yaml": {
 			"color": "grey",
@@ -25,9 +83,53 @@
 			"color": "orange",
 			"glyph": ""
 		},
+		".env": {
+			"color": "yellow",
+			"glyph": "󱆄"
+		},
+		".env.development": {
+			"color": "yellow",
+			"glyph": "󱆄"
+		},
+		".env.example": {
+			"color": "yellow",
+			"glyph": "󱆄"
+		},
+		".env.local": {
+			"color": "yellow",
+			"glyph": "󱆄"
+		},
+		".env.production": {
+			"color": "yellow",
+			"glyph": "󱆄"
+		},
+		".env.production.example": {
+			"color": "yellow",
+			"glyph": "󱆄"
+		},
+		".env.test": {
+			"color": "yellow",
+			"glyph": "󱆄"
+		},
 		".glint.yml": {
 			"color": "grey",
 			"glyph": "󰎕"
+		},
+		".golangci.yaml": {
+			"color": "cyan",
+			"glyph": "󰃢"
+		},
+		".golangci.yml": {
+			"color": "cyan",
+			"glyph": "󰃢"
+		},
+		".goreleaser.yaml": {
+			"color": "cyan",
+			"glyph": "󱓞"
+		},
+		".goreleaser.yml": {
+			"color": "cyan",
+			"glyph": "󱓞"
 		},
 		".kori.yaml": {
 			"color": "green",
@@ -36,6 +138,18 @@
 		".kori.yml": {
 			"color": "green",
 			"glyph": "󰬒"
+		},
+		".lefthook.yaml": {
+			"color": "purple",
+			"glyph": "󰛢"
+		},
+		".lefthook.yml": {
+			"color": "purple",
+			"glyph": "󰛢"
+		},
+		".mcp.json": {
+			"color": "blue",
+			"glyph": ""
 		},
 		".purse.yml": {
 			"color": "grey",
@@ -73,6 +187,10 @@
 			"color": "green",
 			"glyph": ""
 		},
+		"bom.yml": {
+			"color": "orange",
+			"glyph": "󰘚"
+		},
 		"bun.lock": {
 			"color": "green",
 			"glyph": "󰑖"
@@ -80,6 +198,14 @@
 		"bun.lockb": {
 			"color": "green",
 			"glyph": "󰑖"
+		},
+		"bunfig.toml": {
+			"color": "orange",
+			"glyph": ""
+		},
+		"casier.yml": {
+			"color": "orange",
+			"glyph": "󰌆"
 		},
 		"compose.yaml": {
 			"color": "blue",
@@ -97,6 +223,10 @@
 			"color": "blue",
 			"glyph": "󰒋"
 		},
+		"douane.yml": {
+			"color": "red",
+			"glyph": "󱏚"
+		},
 		"egg.yml": {
 			"color": "orange",
 			"glyph": ""
@@ -108,6 +238,14 @@
 		"filet.yml": {
 			"color": "purple",
 			"glyph": "󰚔"
+		},
+		"flake.lock": {
+			"color": "blue",
+			"glyph": "󱄅"
+		},
+		"fusible.yml": {
+			"color": "orange",
+			"glyph": "󰲅"
 		},
 		"gare.yaml": {
 			"color": "purple",
@@ -124,6 +262,22 @@
 		"kettle.json": {
 			"color": "green",
 			"glyph": "󰗺"
+		},
+		"lefthook.yaml": {
+			"color": "purple",
+			"glyph": "󰛢"
+		},
+		"lefthook.yml": {
+			"color": "purple",
+			"glyph": "󰛢"
+		},
+		"mise.lock": {
+			"color": "grey",
+			"glyph": "󰌾"
+		},
+		"opencode.json": {
+			"color": "orange",
+			"glyph": "󰚩"
 		},
 		"package-lock.json": {
 			"color": "green",
@@ -144,6 +298,10 @@
 		"tsconfig.json": {
 			"color": "green",
 			"glyph": ""
+		},
+		"vercel.json": {
+			"color": "grey",
+			"glyph": ""
 		}
 	}
 }

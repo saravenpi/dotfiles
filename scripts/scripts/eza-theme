@@ -2,18 +2,19 @@
 set -euo pipefail
 
 root="${DOTFILES:-$HOME/.dotfiles}"
-source_file="$root/icons/.config/icons/icons.json"
+icons="$root/icons/.config/icons"
 target="$root/eza/.config/eza/theme.yml"
 
 # shellcheck disable=SC2016
 expression='
-    (.colors | map_values(split("_") | map(. as $w | ($w | upcase | .[0:1]) + ($w | .[1:])) | join(""))) as $ansi
-    | (.files, .extensions) |= with_entries(.value = {"icon": {"glyph": .value.glyph, "style": {"foreground": $ansi[.value.color]}}})
-    | {"filenames": .files, "extensions": .extensions}
+    . as $item ireduce ({}; . * $item)
+    | (.colors | map_values(split("_") | map(. as $w | ($w | upcase | .[0:1]) + ($w | .[1:])) | join(""))) as $ansi
+    | {"filenames": (.files * .directories), "extensions": .extensions}
+    | (.filenames, .extensions) |= with_entries(.value = {"icon": {"glyph": .value.glyph, "style": {"foreground": $ansi[.value.color]}}})
 '
 
 render() {
-    yq -p=json -o=yaml "$expression" "$source_file"
+    yq -p=json -o=yaml eval-all "$expression" "$icons/base.json" "$icons/icons.json"
 }
 
 case "${1:-}" in

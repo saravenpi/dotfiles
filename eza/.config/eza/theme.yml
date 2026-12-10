@@ -1,7 +1,382 @@
 filenames:
+  .DS_Store:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Red
+  .bash_profile:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Green
+  .bashrc:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Green
+  .containerignore:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: White
+  .dockerignore:
+    icon:
+      glyph: "\U000F0868"
+      style:
+        foreground: Yellow
+  .fdignore:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Yellow
+  .git:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  .gitkeep:
+    icon:
+      glyph: "\U000F02A2"
+      style:
+        foreground: Red
+  .gitlab-ci.yml:
+    icon:
+      glyph: "\U000F0BA0"
+      style:
+        foreground: Yellow
+  .gitolite.rc:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  .ignore:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: White
+  .indent.pro:
+    icon:
+      glyph: "\U000F0276"
+      style:
+        foreground: Green
+  .mailmap:
+    icon:
+      glyph: "\U000F02A2"
+      style:
+        foreground: Cyan
+  .npmignore:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: White
+  .nvmrc:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Green
+  .oelint.cfg:
+    icon:
+      glyph: "\U000F0BC2"
+      style:
+        foreground: Blue
+  .prettierignore:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  .rgignore:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Yellow
+  .vscodeignore:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  .wakatime.cfg:
+    icon:
+      glyph: "\U000F0BC2"
+      style:
+        foreground: Blue
+  .xinitrc:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Blue
+  .zshrc:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Green
+  CHANGELOG:
+    icon:
+      glyph: "\U000F027B"
+      style:
+        foreground: Blue
+  CHANGELOG.md:
+    icon:
+      glyph: "\U000F027B"
+      style:
+        foreground: Blue
+  CMakeCache.txt:
+    icon:
+      glyph: "\U000F1064"
+      style:
+        foreground: Red
+  CMakeLists.txt:
+    icon:
+      glyph: "\U000F1064"
+      style:
+        foreground: Yellow
+  CODEOWNERS:
+    icon:
+      glyph: "\U000F073B"
+      style:
+        foreground: Magenta
+  CODE_OF_CONDUCT:
+    icon:
+      glyph: "\U000F10F1"
+      style:
+        foreground: Red
+  CODE_OF_CONDUCT.md:
+    icon:
+      glyph: "\U000F10F1"
+      style:
+        foreground: Red
+  CONTRIBUTING:
+    icon:
+      glyph: "\U000F0EBE"
+      style:
+        foreground: Blue
+  CONTRIBUTING.md:
+    icon:
+      glyph: "\U000F0EBE"
+      style:
+        foreground: Blue
+  FUNDING.yml:
+    icon:
+      glyph: "\U000F01C1"
+      style:
+        foreground: Green
+  GNUmakefile.am:
+    icon:
+      glyph: "\U000F1064"
+      style:
+        foreground: Magenta
+  LICENSE:
+    icon:
+      glyph: 
+      style:
+        foreground: Cyan
+  LICENSE.md:
+    icon:
+      glyph: 
+      style:
+        foreground: Cyan
+  LICENSE.txt:
+    icon:
+      glyph: 
+      style:
+        foreground: Cyan
+  Makefile.am:
+    icon:
+      glyph: "\U000F1064"
+      style:
+        foreground: Magenta
+  NEWS:
+    icon:
+      glyph: "\U000F0395"
+      style:
+        foreground: Blue
+  NEWS.md:
+    icon:
+      glyph: "\U000F0395"
+      style:
+        foreground: Blue
+  PKGBUILD:
+    icon:
+      glyph: "\U000F1064"
+      style:
+        foreground: Magenta
+  README:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  README.md:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  README.txt:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  TODO:
+    icon:
+      glyph: "\U000F0756"
+      style:
+        foreground: Magenta
+  TODO.md:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  auto.master:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: White
+  build.xml:
+    icon:
+      glyph: "\U000F0AEE"
+      style:
+        foreground: Red
+  cm3.cfg:
+    icon:
+      glyph: "\U000F0AFA"
+      style:
+        foreground: Green
+  config.ld:
+    icon:
+      glyph: "\U000F08B1"
+      style:
+        foreground: Blue
+  constraints.txt:
+    icon:
+      glyph: "\U000F160E"
+      style:
+        foreground: Magenta
+  example.gitolite.rc:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  gitolite.rc:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  go.sum:
+    icon:
+      glyph: "\U000F07D3"
+      style:
+        foreground: Cyan
+  go.work.sum:
+    icon:
+      glyph: "\U000F07D3"
+      style:
+        foreground: Cyan
+  indent.pro:
+    icon:
+      glyph: "\U000F0276"
+      style:
+        foreground: Green
+  init.lua:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  ipf.rules:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Blue
+  lltxxxxx.txt:
+    icon:
+      glyph: "\U000F0AF4"
+      style:
+        foreground: Red
+  lynx.cfg:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Red
+  main.cf.proto:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: Yellow
+  makefile.am:
+    icon:
+      glyph: "\U000F1064"
+      style:
+        foreground: Magenta
+  maxima-init.mac:
+    icon:
+      glyph: "\U000F0AFA"
+      style:
+        foreground: White
+  meson_options.txt:
+    icon:
+      glyph: "\U000F0AFA"
+      style:
+        foreground: Blue
+  pudb.cfg:
+    icon:
+      glyph: "\U000F0BC2"
+      style:
+        foreground: Blue
+  requirements.txt:
+    icon:
+      glyph: "\U000F160E"
+      style:
+        foreground: Magenta
+  robots.txt:
+    icon:
+      glyph: "\U000F06A9"
+      style:
+        foreground: White
+  setup.cfg:
+    icon:
+      glyph: "\U000F0BC2"
+      style:
+        foreground: Blue
+  tclsh.rc:
+    icon:
+      glyph: "\U000F06D3"
+      style:
+        foreground: Red
   .egg.yml:
     icon:
       glyph: 
+      style:
+        foreground: Yellow
+  .env:
+    icon:
+      glyph: "\U000F1184"
+      style:
+        foreground: Yellow
+  .env.development:
+    icon:
+      glyph: "\U000F1184"
+      style:
+        foreground: Yellow
+  .env.example:
+    icon:
+      glyph: "\U000F1184"
+      style:
+        foreground: Yellow
+  .env.local:
+    icon:
+      glyph: "\U000F1184"
+      style:
+        foreground: Yellow
+  .env.production:
+    icon:
+      glyph: "\U000F1184"
+      style:
+        foreground: Yellow
+  .env.production.example:
+    icon:
+      glyph: "\U000F1184"
+      style:
+        foreground: Yellow
+  .env.test:
+    icon:
+      glyph: "\U000F1184"
       style:
         foreground: Yellow
   .glint.yml:
@@ -9,6 +384,26 @@ filenames:
       glyph: "\U000F0395"
       style:
         foreground: White
+  .golangci.yaml:
+    icon:
+      glyph: "\U000F00E2"
+      style:
+        foreground: Cyan
+  .golangci.yml:
+    icon:
+      glyph: "\U000F00E2"
+      style:
+        foreground: Cyan
+  .goreleaser.yaml:
+    icon:
+      glyph: "\U000F14DE"
+      style:
+        foreground: Cyan
+  .goreleaser.yml:
+    icon:
+      glyph: "\U000F14DE"
+      style:
+        foreground: Cyan
   .kori.yaml:
     icon:
       glyph: "\U000F0B12"
@@ -19,6 +414,21 @@ filenames:
       glyph: "\U000F0B12"
       style:
         foreground: Green
+  .lefthook.yaml:
+    icon:
+      glyph: "\U000F06E2"
+      style:
+        foreground: Magenta
+  .lefthook.yml:
+    icon:
+      glyph: "\U000F06E2"
+      style:
+        foreground: Magenta
+  .mcp.json:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
   .purse.yml:
     icon:
       glyph: 
@@ -49,11 +459,6 @@ filenames:
       glyph: "\U000F0474"
       style:
         foreground: Yellow
-  TODO.md:
-    icon:
-      glyph: 
-      style:
-        foreground: Green
   app.yaml:
     icon:
       glyph: 
@@ -64,6 +469,11 @@ filenames:
       glyph: 
       style:
         foreground: Green
+  bom.yml:
+    icon:
+      glyph: "\U000F061A"
+      style:
+        foreground: Yellow
   bun.lock:
     icon:
       glyph: "\U000F0456"
@@ -74,6 +484,16 @@ filenames:
       glyph: "\U000F0456"
       style:
         foreground: Green
+  bunfig.toml:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  casier.yml:
+    icon:
+      glyph: "\U000F0306"
+      style:
+        foreground: Yellow
   compose.yaml:
     icon:
       glyph: "\U000F048B"
@@ -94,6 +514,11 @@ filenames:
       glyph: "\U000F048B"
       style:
         foreground: Blue
+  douane.yml:
+    icon:
+      glyph: "\U000F13DA"
+      style:
+        foreground: Red
   egg.yml:
     icon:
       glyph: 
@@ -109,6 +534,16 @@ filenames:
       glyph: "\U000F0694"
       style:
         foreground: Magenta
+  flake.lock:
+    icon:
+      glyph: "\U000F1105"
+      style:
+        foreground: Blue
+  fusible.yml:
+    icon:
+      glyph: "\U000F0C85"
+      style:
+        foreground: Yellow
   gare.yaml:
     icon:
       glyph: 
@@ -129,6 +564,26 @@ filenames:
       glyph: "\U000F05FA"
       style:
         foreground: Green
+  lefthook.yaml:
+    icon:
+      glyph: "\U000F06E2"
+      style:
+        foreground: Magenta
+  lefthook.yml:
+    icon:
+      glyph: "\U000F06E2"
+      style:
+        foreground: Magenta
+  mise.lock:
+    icon:
+      glyph: "\U000F033E"
+      style:
+        foreground: White
+  opencode.json:
+    icon:
+      glyph: "\U000F06A9"
+      style:
+        foreground: Yellow
   package-lock.json:
     icon:
       glyph: "\U000F0456"
@@ -154,7 +609,1057 @@ filenames:
       glyph: 
       style:
         foreground: Green
+  vercel.json:
+    icon:
+      glyph: 
+      style:
+        foreground: White
+  .cache:
+    icon:
+      glyph: "\U000F0ABA"
+      style:
+        foreground: Cyan
+  .config:
+    icon:
+      glyph: "\U000F107F"
+      style:
+        foreground: Cyan
+  .github:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  .local:
+    icon:
+      glyph: "\U000F024C"
+      style:
+        foreground: Cyan
+  .vim:
+    icon:
+      glyph: "\U000F024B"
+      style:
+        foreground: Green
+  AppData:
+    icon:
+      glyph: "\U000F024C"
+      style:
+        foreground: Yellow
+  Applications:
+    icon:
+      glyph: "\U000F19FA"
+      style:
+        foreground: Yellow
+  Desktop:
+    icon:
+      glyph: "\U000F069D"
+      style:
+        foreground: Yellow
+  Documents:
+    icon:
+      glyph: "\U000F19F6"
+      style:
+        foreground: Yellow
+  Downloads:
+    icon:
+      glyph: "\U000F024D"
+      style:
+        foreground: Yellow
+  Favorites:
+    icon:
+      glyph: "\U000F10EA"
+      style:
+        foreground: Yellow
+  Library:
+    icon:
+      glyph: "\U000F0C82"
+      style:
+        foreground: Yellow
+  Music:
+    icon:
+      glyph: "\U000F1359"
+      style:
+        foreground: Yellow
+  Network:
+    icon:
+      glyph: "\U000F0870"
+      style:
+        foreground: Yellow
+  Pictures:
+    icon:
+      glyph: "\U000F024F"
+      style:
+        foreground: Yellow
+  ProgramData:
+    icon:
+      glyph: "\U000F024C"
+      style:
+        foreground: Yellow
+  Public:
+    icon:
+      glyph: "\U000F19F0"
+      style:
+        foreground: Yellow
+  System:
+    icon:
+      glyph: "\U000F19FC"
+      style:
+        foreground: Yellow
+  Templates:
+    icon:
+      glyph: "\U000F12E3"
+      style:
+        foreground: Yellow
+  Trash:
+    icon:
+      glyph: "\U000F19F4"
+      style:
+        foreground: Yellow
+  Users:
+    icon:
+      glyph: "\U000F024C"
+      style:
+        foreground: Yellow
+  Videos:
+    icon:
+      glyph: "\U000F178A"
+      style:
+        foreground: Yellow
+  Volumes:
+    icon:
+      glyph: "\U000F0253"
+      style:
+        foreground: Yellow
+  autoload:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  bin:
+    icon:
+      glyph: "\U000F19FA"
+      style:
+        foreground: Yellow
+  boot:
+    icon:
+      glyph: "\U000F0D0B"
+      style:
+        foreground: Yellow
+  build:
+    icon:
+      glyph: "\U000F19FC"
+      style:
+        foreground: White
+  colors:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  compiler:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  dev:
+    icon:
+      glyph: "\U000F19FC"
+      style:
+        foreground: Yellow
+  doc:
+    icon:
+      glyph: "\U000F10B7"
+      style:
+        foreground: Magenta
+  docs:
+    icon:
+      glyph: "\U000F10B7"
+      style:
+        foreground: Magenta
+  etc:
+    icon:
+      glyph: "\U000F107F"
+      style:
+        foreground: Yellow
+  ftdetect:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  ftplugin:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  home:
+    icon:
+      glyph: "\U000F10B5"
+      style:
+        foreground: Yellow
+  indent:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  keymap:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  lang:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  lib:
+    icon:
+      glyph: "\U000F0C82"
+      style:
+        foreground: Yellow
+  lsp:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  lua:
+    icon:
+      glyph: "\U000F024B"
+      style:
+        foreground: Blue
+  media:
+    icon:
+      glyph: "\U000F19FA"
+      style:
+        foreground: Yellow
+  mini.nvim:
+    icon:
+      glyph: "\U000F069D"
+      style:
+        foreground: Red
+  mnt:
+    icon:
+      glyph: "\U000F0253"
+      style:
+        foreground: Yellow
+  node_modules:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  nvim:
+    icon:
+      glyph: "\U000F024B"
+      style:
+        foreground: Green
+  opt:
+    icon:
+      glyph: "\U000F0257"
+      style:
+        foreground: Yellow
+  pack:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  parser:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  plugin:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  proc:
+    icon:
+      glyph: "\U000F08AC"
+      style:
+        foreground: Yellow
+  queries:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  root:
+    icon:
+      glyph: "\U000F0DCC"
+      style:
+        foreground: Yellow
+  rplugin:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  sbin:
+    icon:
+      glyph: "\U000F19FA"
+      style:
+        foreground: Yellow
+  snippets:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Yellow
+  spell:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  src:
+    icon:
+      glyph: "\U000F0D09"
+      style:
+        foreground: Magenta
+  srv:
+    icon:
+      glyph: "\U000F12E3"
+      style:
+        foreground: Yellow
+  syntax:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  test:
+    icon:
+      glyph: "\U000F178A"
+      style:
+        foreground: Blue
+  tests:
+    icon:
+      glyph: "\U000F178A"
+      style:
+        foreground: Blue
+  tmp:
+    icon:
+      glyph: "\U000F0ABA"
+      style:
+        foreground: Yellow
+  tutor:
+    icon:
+      glyph: "\U000F107D"
+      style:
+        foreground: Green
+  usr:
+    icon:
+      glyph: "\U000F024C"
+      style:
+        foreground: Yellow
+  var:
+    icon:
+      glyph: "\U000F12E3"
+      style:
+        foreground: Yellow
+  api:
+    icon:
+      glyph: "\U000F109B"
+      style:
+        foreground: Blue
+  assets:
+    icon:
+      glyph: "\U000F024F"
+      style:
+        foreground: Blue
+  cmd:
+    icon:
+      glyph: "\U000F07B7"
+      style:
+        foreground: Blue
+  components:
+    icon:
+      glyph: "\U000F0431"
+      style:
+        foreground: Blue
+  dist:
+    icon:
+      glyph: "\U000F06EB"
+      style:
+        foreground: Blue
+  fonts:
+    icon:
+      glyph: "\U000F06D6"
+      style:
+        foreground: Blue
+  internal:
+    icon:
+      glyph: "\U000F0250"
+      style:
+        foreground: Blue
+  migrations:
+    icon:
+      glyph: "\U000F01BC"
+      style:
+        foreground: Blue
+  public:
+    icon:
+      glyph: "\U000F024F"
+      style:
+        foreground: Blue
+  routes:
+    icon:
+      glyph: "\U000F046A"
+      style:
+        foreground: Blue
+  scripts:
+    icon:
+      glyph: "\U000F0BC2"
+      style:
+        foreground: Blue
+  static:
+    icon:
+      glyph: "\U000F024F"
+      style:
+        foreground: Blue
+  styles:
+    icon:
+      glyph: "\U000F03D8"
+      style:
+        foreground: Blue
+  wallpapers:
+    icon:
+      glyph: "\U000F0254"
+      style:
+        foreground: Blue
 extensions:
+  3gp:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: Yellow
+  7z:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Blue
+  aac:
+    icon:
+      glyph: "\U000F0223"
+      style:
+        foreground: Yellow
+  aif:
+    icon:
+      glyph: "\U000F0223"
+      style:
+        foreground: Cyan
+  astro:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  avi:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: White
+  bash:
+    icon:
+      glyph: 
+      style:
+        foreground: White
+  bmp:
+    icon:
+      glyph: "\U000F021F"
+      style:
+        foreground: Green
+  bz:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Yellow
+  bz2:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Yellow
+  bz3:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Yellow
+  c:
+    icon:
+      glyph: "\U000F0671"
+      style:
+        foreground: Blue
+  cast:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: Red
+  cjs:
+    icon:
+      glyph: "\U000F031E"
+      style:
+        foreground: Yellow
+  clj:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  code-snippets:
+    icon:
+      glyph: "\U000F0626"
+      style:
+        foreground: Yellow
+  conf:
+    icon:
+      glyph: "\U000F0493"
+      style:
+        foreground: White
+  cpp:
+    icon:
+      glyph: "\U000F0672"
+      style:
+        foreground: Blue
+  cs:
+    icon:
+      glyph: "\U000F031B"
+      style:
+        foreground: Green
+  css:
+    icon:
+      glyph: "\U000F031C"
+      style:
+        foreground: Blue
+  csv:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  cts:
+    icon:
+      glyph: "\U000F06E6"
+      style:
+        foreground: Blue
+  dart:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  doc:
+    icon:
+      glyph: "\U000F1392"
+      style:
+        foreground: Blue
+  dockerfile:
+    icon:
+      glyph: "\U000F0868"
+      style:
+        foreground: Blue
+  docm:
+    icon:
+      glyph: "\U000F1392"
+      style:
+        foreground: Blue
+  docx:
+    icon:
+      glyph: "\U000F1392"
+      style:
+        foreground: Blue
+  dot:
+    icon:
+      glyph: "\U000F1392"
+      style:
+        foreground: Blue
+  dotx:
+    icon:
+      glyph: "\U000F1392"
+      style:
+        foreground: Blue
+  env:
+    icon:
+      glyph: "\U000F0214"
+      style:
+        foreground: White
+  eps:
+    icon:
+      glyph: 
+      style:
+        foreground: Red
+  erl:
+    icon:
+      glyph: 
+      style:
+        foreground: Red
+  ex:
+    icon:
+      glyph: 
+      style:
+        foreground: Magenta
+  exe:
+    icon:
+      glyph: "\U000F05B3"
+      style:
+        foreground: Red
+  exs:
+    icon:
+      glyph: 
+      style:
+        foreground: Magenta
+  fish:
+    icon:
+      glyph: 
+      style:
+        foreground: White
+  flac:
+    icon:
+      glyph: "\U000F0223"
+      style:
+        foreground: Yellow
+  gif:
+    icon:
+      glyph: "\U000F0D78"
+      style:
+        foreground: Blue
+  go:
+    icon:
+      glyph: "\U000F07D3"
+      style:
+        foreground: Blue
+  graphql:
+    icon:
+      glyph: "\U000F0877"
+      style:
+        foreground: Red
+  gz:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: White
+  h:
+    icon:
+      glyph: "\U000F0AF5"
+      style:
+        foreground: Magenta
+  hcl:
+    icon:
+      glyph: "\U000F0AF5"
+      style:
+        foreground: Blue
+  hpp:
+    icon:
+      glyph: "\U000F0672"
+      style:
+        foreground: Blue
+  hs:
+    icon:
+      glyph: "\U000F0C92"
+      style:
+        foreground: Magenta
+  html:
+    icon:
+      glyph: "\U000F031D"
+      style:
+        foreground: Yellow
+  ini:
+    icon:
+      glyph: "\U000F0BC2"
+      style:
+        foreground: Blue
+  ipynb:
+    icon:
+      glyph: "\U000F082E"
+      style:
+        foreground: Yellow
+  java:
+    icon:
+      glyph: "\U000F0B37"
+      style:
+        foreground: Yellow
+  jl:
+    icon:
+      glyph: 
+      style:
+        foreground: Magenta
+  jpeg:
+    icon:
+      glyph: "\U000F0225"
+      style:
+        foreground: Yellow
+  jpg:
+    icon:
+      glyph: "\U000F0225"
+      style:
+        foreground: Yellow
+  js:
+    icon:
+      glyph: "\U000F031E"
+      style:
+        foreground: Yellow
+  json:
+    icon:
+      glyph: "\U000F0626"
+      style:
+        foreground: Yellow
+  json5:
+    icon:
+      glyph: "\U000F0626"
+      style:
+        foreground: Yellow
+  jsonc:
+    icon:
+      glyph: "\U000F0626"
+      style:
+        foreground: Yellow
+  jsx:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  kt:
+    icon:
+      glyph: "\U000F1219"
+      style:
+        foreground: Blue
+  less:
+    icon:
+      glyph: "\U000F031C"
+      style:
+        foreground: Magenta
+  lua:
+    icon:
+      glyph: "\U000F08B1"
+      style:
+        foreground: Blue
+  m4a:
+    icon:
+      glyph: "\U000F0223"
+      style:
+        foreground: Magenta
+  m4v:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: Yellow
+  md:
+    icon:
+      glyph: "\U000F0354"
+      style:
+        foreground: White
+  mjs:
+    icon:
+      glyph: "\U000F031E"
+      style:
+        foreground: Yellow
+  mkv:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: Green
+  ml:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  mov:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: Cyan
+  mp3:
+    icon:
+      glyph: "\U000F0223"
+      style:
+        foreground: Blue
+  mp4:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: Blue
+  mpeg:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: Magenta
+  mpg:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: Magenta
+  mts:
+    icon:
+      glyph: "\U000F06E6"
+      style:
+        foreground: Blue
+  nix:
+    icon:
+      glyph: "\U000F1105"
+      style:
+        foreground: Blue
+  ogg:
+    icon:
+      glyph: "\U000F0223"
+      style:
+        foreground: White
+  pdf:
+    icon:
+      glyph: "\U000F0226"
+      style:
+        foreground: Red
+  php:
+    icon:
+      glyph: "\U000F031F"
+      style:
+        foreground: Magenta
+  png:
+    icon:
+      glyph: "\U000F0E2D"
+      style:
+        foreground: Magenta
+  pps:
+    icon:
+      glyph: "\U000F1390"
+      style:
+        foreground: Red
+  ppsm:
+    icon:
+      glyph: "\U000F1390"
+      style:
+        foreground: Red
+  ppsx:
+    icon:
+      glyph: "\U000F1390"
+      style:
+        foreground: Red
+  ppt:
+    icon:
+      glyph: "\U000F1390"
+      style:
+        foreground: Red
+  pptm:
+    icon:
+      glyph: "\U000F1390"
+      style:
+        foreground: Red
+  pptx:
+    icon:
+      glyph: "\U000F1390"
+      style:
+        foreground: Red
+  proto:
+    icon:
+      glyph: 
+      style:
+        foreground: Red
+  purs:
+    icon:
+      glyph: 
+      style:
+        foreground: White
+  py:
+    icon:
+      glyph: "\U000F0320"
+      style:
+        foreground: Yellow
+  r:
+    icon:
+      glyph: "\U000F07D4"
+      style:
+        foreground: Blue
+  rar:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Green
+  rb:
+    icon:
+      glyph: "\U000F0D2D"
+      style:
+        foreground: Red
+  rpm:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Red
+  rs:
+    icon:
+      glyph: "\U000F1617"
+      style:
+        foreground: Yellow
+  sass:
+    icon:
+      glyph: "\U000F07EC"
+      style:
+        foreground: Red
+  scss:
+    icon:
+      glyph: "\U000F07EC"
+      style:
+        foreground: Red
+  sh:
+    icon:
+      glyph: 
+      style:
+        foreground: White
+  sit:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Red
+  snd:
+    icon:
+      glyph: "\U000F0223"
+      style:
+        foreground: Red
+  sol:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  sql:
+    icon:
+      glyph: "\U000F01BC"
+      style:
+        foreground: White
+  svelte:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  svg:
+    icon:
+      glyph: "\U000F0721"
+      style:
+        foreground: Yellow
+  swift:
+    icon:
+      glyph: "\U000F06E5"
+      style:
+        foreground: Yellow
+  tar:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Cyan
+  tex:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  tf:
+    icon:
+      glyph: "\U000F1062"
+      style:
+        foreground: Blue
+  tgz:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: White
+  tif:
+    icon:
+      glyph: "\U000F021F"
+      style:
+        foreground: Yellow
+  tiff:
+    icon:
+      glyph: "\U000F021F"
+      style:
+        foreground: Yellow
+  toml:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  ts:
+    icon:
+      glyph: "\U000F06E6"
+      style:
+        foreground: Blue
+  tsv:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  tsx:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  txt:
+    icon:
+      glyph: "\U000F09AA"
+      style:
+        foreground: Yellow
+  txz:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Magenta
+  typ:
+    icon:
+      glyph: "\U000F0B1B"
+      style:
+        foreground: Blue
+  vue:
+    icon:
+      glyph: "\U000F0844"
+      style:
+        foreground: Green
+  wav:
+    icon:
+      glyph: "\U000F0223"
+      style:
+        foreground: Green
+  webm:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: White
+  webp:
+    icon:
+      glyph: "\U000F021F"
+      style:
+        foreground: Blue
+  wma:
+    icon:
+      glyph: "\U000F0223"
+      style:
+        foreground: Blue
+  wmv:
+    icon:
+      glyph: "\U000F022B"
+      style:
+        foreground: Blue
+  xls:
+    icon:
+      glyph: "\U000F138F"
+      style:
+        foreground: Green
+  xlsm:
+    icon:
+      glyph: "\U000F138F"
+      style:
+        foreground: Green
+  xlsx:
+    icon:
+      glyph: "\U000F138F"
+      style:
+        foreground: Green
+  xlt:
+    icon:
+      glyph: "\U000F138F"
+      style:
+        foreground: Green
+  xltm:
+    icon:
+      glyph: "\U000F138F"
+      style:
+        foreground: Green
+  xltx:
+    icon:
+      glyph: "\U000F138F"
+      style:
+        foreground: Green
+  xml:
+    icon:
+      glyph: "\U000F05C0"
+      style:
+        foreground: Yellow
+  xz:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Green
   yaml:
     icon:
       glyph: 
@@ -165,3 +1670,28 @@ extensions:
       glyph: 
       style:
         foreground: White
+  z:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: White
+  zig:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  zip:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Blue
+  zsh:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  zst:
+    icon:
+      glyph: "\U000F05C4"
+      style:
+        foreground: Yellow

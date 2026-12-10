@@ -23,7 +23,7 @@ jobs:
           extra_nix_config: experimental-features = nix-command flakes
 
       - name: Lint the shell scripts
-        run: nix run --inputs-from . nixpkgs#shellcheck -- install.sh scripts/scripts/eza-theme
+        run: nix run --inputs-from . nixpkgs#shellcheck -- install.sh scripts/scripts/eza-theme scripts/scripts/icons-base
 
       - name: Check the eza theme is generated
         env:
