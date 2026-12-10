@@ -6,6 +6,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-10
+
+### Added
+
+- `icons` package: `~/.config/icons/icons.json` is the single source of the file and extension icons, with a color name per icon and one table that maps each color name to a palette color.
+- `eza` package: `~/.config/eza/theme.yml`, generated from `icons.json` by the new `eza-theme` script (`eza-theme --check` fails when the file is stale, and CI runs it). eza shows the same glyphs as nvim and takes its colors from the terminal palette that `palette sync` writes.
+- `shell`: `~/.variables` sets `EZA_CONFIG_DIR` to `~/.config/eza`, because eza on macOS otherwise reads `~/Library/Application Support/eza`.
+
+### Changed
+
+- `nvim`: `plugins/icons.lua` reads the icons from `icons.json` and defines the `MiniIcons*` highlight groups from the palette. Green, purple, orange and grey icons, and the LSP kind icons that use them, now use palette colors. Before, green was Neovim's built-in mint and purple resolved to the yellow of `Constant`.
+
 ## [0.22.0] - 2026-12-10
 
 ### Added
