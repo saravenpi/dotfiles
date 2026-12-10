@@ -6,6 +6,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-10
+
+### Added
+
+- `nvim`: neo-tree shows the folder icons from the `directories` section of `icons.json`. Files keep neo-tree's default icon provider, and a folder without an entry keeps neo-tree's own glyph.
+
+### Changed
+
+- `icons`: `base.json` now also holds the names and extensions that Neovim's filetype detection resolves (`Dockerfile`, `justfile`, `Gemfile`, `.gitmodules`, `.npmrc` and about 370 more), plus a seed list for names detected by rule or pattern (`Makefile`, `go.mod`, `build.gradle`, common dotfiles). Before, eza kept its own icon for 12 of 54 common project filenames. It grew from 68 file names and 135 extensions to 444 and 1,112.
+- `eza`: `theme.yml` grows from 60 KB to 140 KB (575 names, 1,112 extensions). eza starts about 4 ms slower.
+- `scripts`: `icons-base` reads Neovim's own filetype tables and stops with a clear error if a Neovim update moves them.
+
 ## [0.24.0] - 2026-12-10
 
 ### Added
