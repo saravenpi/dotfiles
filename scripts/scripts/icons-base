@@ -39,8 +39,44 @@ local function entry(category, name)
     return { glyph = glyph, color = (hl:gsub("^MiniIcons", ""):lower()) }
 end
 
+local function filetype_table(wanted)
+    local index = 1
+    while true do
+        local name, value = debug.getupvalue(vim.filetype.match, index)
+        if not name then
+            error("vim.filetype.match has no `" .. wanted .. "` upvalue: update icons-base for this Neovim")
+        end
+        if name == wanted and type(value) == "table" then
+            return value
+        end
+        index = index + 1
+    end
+end
+
+local pattern_names = {
+    "Makefile", "makefile", "GNUmakefile", "Jenkinsfile", "Containerfile", "Vagrantfile",
+    "Brewfile", "Tiltfile", "Justfile", "Procfile", "Pipfile", "CMakeLists.txt", "BUILD",
+    "WORKSPACE", "go.mod", "go.sum", "go.work", "build.gradle", "settings.gradle", "pom.xml",
+    "requirements.txt", "Cargo.toml", "Package.swift", "mix.exs", "deno.json", "bun.lockb",
+    ".vimrc", ".gvimrc", ".bashrc", ".bash_profile", ".bash_logout", ".zshrc", ".zshenv",
+    ".zprofile", ".zlogin", ".profile", ".inputrc", ".gitconfig", ".tmux.conf", ".editorconfig",
+    ".eslintrc", ".babelrc", ".nvmrc", ".npmrc", ".prettierrc",
+}
+
 for _, name in ipairs(icons.list("file")) do
     out.files[name] = entry("file", name)
+end
+
+local names = vim.deepcopy(pattern_names)
+for name in pairs(filetype_table("filename")) do
+    if not name:find("/", 1, true) then
+        names[#names + 1] = name
+    end
+end
+for _, name in ipairs(names) do
+    if out.files[name] == nil then
+        out.files[name] = entry("file", name)
+    end
 end
 for _, name in ipairs(icons.list("directory")) do
     out.directories[name] = entry("directory", name)
@@ -52,6 +88,11 @@ for _, ext in ipairs(icons.list("extension")) do
 end
 for _, ext in ipairs(seeds) do
     extensions[ext] = true
+end
+for ext, filetype in pairs(filetype_table("extension")) do
+    if type(filetype) == "string" and not ext:find("[^%w_+-]") then
+        extensions[ext:lower()] = true
+    end
 end
 for ext in pairs(extensions) do
     out.extensions[ext] = entry("file", "x." .. ext)

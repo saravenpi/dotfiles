@@ -286,11 +286,17 @@ fails when the committed theme is stale. Both tools take their colors from the
 palette, so `palette sync` recolors them.
 
 `base.json` is a snapshot of the icons `mini.icons` ships (its file names, folder
-names and extensions, plus a list of common extensions it resolves through
-filetype detection). It lets eza show the same icon as nvim for names you did
-not override. Your entries in `icons.json` win over it. Run `icons-base` after a
-`mini.icons` update; it needs `nvim` and the plugin checkout
-(`MINI_ICONS` overrides the default `~/.local/share/nvim/lazy/mini.icons`).
+names and extensions) plus the names and extensions that Neovim's filetype
+detection knows, such as `Dockerfile`, `justfile` and `.gitmodules`. It lets eza
+show the same icon as nvim for names you did not override. Your entries in
+`icons.json` win over it. Run `icons-base` after a `mini.icons` or Neovim
+update; it needs `nvim` and the plugin checkout (`MINI_ICONS` overrides the
+default `~/.local/share/nvim/lazy/mini.icons`).
+
+Neo-tree takes file icons from `mini.icons` and, through the icon provider in
+`plugins/core.lua`, folder icons from the `directories` section. A folder
+without an entry keeps neo-tree's own folder glyph, and a named folder keeps
+its glyph whether it is open or closed.
 
 Rules to know:
 
@@ -301,6 +307,10 @@ Rules to know:
 - eza shows theme icons only when color output is on (`--color=never` falls back
   to its own icons).
 - A name listed in neither file keeps eza's own icon.
+- Names that Neovim detects with a rule function or a pattern, such as
+  `Makefile`, `go.mod` and `.vimrc`, cannot be listed automatically. `icons-base`
+  carries a short seed list (`pattern_names`) for the common ones; add a name
+  there when eza and nvim disagree on it.
 
 ## Submodules
 
