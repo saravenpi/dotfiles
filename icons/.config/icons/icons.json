@@ -1,0 +1,149 @@
+{
+	"colors": {
+		"azure": "blue",
+		"blue": "blue",
+		"cyan": "cyan",
+		"green": "green",
+		"grey": "white",
+		"orange": "yellow",
+		"purple": "magenta",
+		"red": "red",
+		"yellow": "yellow"
+	},
+	"extensions": {
+		"yaml": {
+			"color": "grey",
+			"glyph": ""
+		},
+		"yml": {
+			"color": "grey",
+			"glyph": ""
+		}
+	},
+	"files": {
+		".egg.yml": {
+			"color": "orange",
+			"glyph": ""
+		},
+		".glint.yml": {
+			"color": "grey",
+			"glyph": "󰎕"
+		},
+		".kori.yaml": {
+			"color": "green",
+			"glyph": "󰬒"
+		},
+		".kori.yml": {
+			"color": "green",
+			"glyph": "󰬒"
+		},
+		".purse.yml": {
+			"color": "grey",
+			"glyph": ""
+		},
+		"AGENTS.md": {
+			"color": "orange",
+			"glyph": "󰚩"
+		},
+		"CLAUDE.md": {
+			"color": "orange",
+			"glyph": "󰚩"
+		},
+		"Home.md": {
+			"color": "green",
+			"glyph": ""
+		},
+		"ROADMAP.md": {
+			"color": "green",
+			"glyph": "󰍍"
+		},
+		"SKILL.md": {
+			"color": "orange",
+			"glyph": "󰑴"
+		},
+		"TODO.md": {
+			"color": "green",
+			"glyph": ""
+		},
+		"app.yaml": {
+			"color": "green",
+			"glyph": ""
+		},
+		"app.yml": {
+			"color": "green",
+			"glyph": ""
+		},
+		"bun.lock": {
+			"color": "green",
+			"glyph": "󰑖"
+		},
+		"bun.lockb": {
+			"color": "green",
+			"glyph": "󰑖"
+		},
+		"compose.yaml": {
+			"color": "blue",
+			"glyph": "󰒋"
+		},
+		"compose.yml": {
+			"color": "blue",
+			"glyph": "󰒋"
+		},
+		"docker-compose.yaml": {
+			"color": "blue",
+			"glyph": "󰒋"
+		},
+		"docker-compose.yml": {
+			"color": "blue",
+			"glyph": "󰒋"
+		},
+		"egg.yml": {
+			"color": "orange",
+			"glyph": ""
+		},
+		"filet.yaml": {
+			"color": "purple",
+			"glyph": "󰚔"
+		},
+		"filet.yml": {
+			"color": "purple",
+			"glyph": "󰚔"
+		},
+		"gare.yaml": {
+			"color": "purple",
+			"glyph": ""
+		},
+		"gare.yml": {
+			"color": "purple",
+			"glyph": ""
+		},
+		"glint.yml": {
+			"color": "grey",
+			"glyph": "󰎕"
+		},
+		"kettle.json": {
+			"color": "green",
+			"glyph": "󰗺"
+		},
+		"package-lock.json": {
+			"color": "green",
+			"glyph": "󰑖"
+		},
+		"package.json": {
+			"color": "green",
+			"glyph": "󰏗"
+		},
+		"package.yaml": {
+			"color": "green",
+			"glyph": "󰏗"
+		},
+		"purse.yml": {
+			"color": "grey",
+			"glyph": ""
+		},
+		"tsconfig.json": {
+			"color": "green",
+			"glyph": ""
+		}
+	}
+}

@@ -1,0 +1,167 @@
+filenames:
+  .egg.yml:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  .glint.yml:
+    icon:
+      glyph: "\U000F0395"
+      style:
+        foreground: White
+  .kori.yaml:
+    icon:
+      glyph: "\U000F0B12"
+      style:
+        foreground: Green
+  .kori.yml:
+    icon:
+      glyph: "\U000F0B12"
+      style:
+        foreground: Green
+  .purse.yml:
+    icon:
+      glyph: 
+      style:
+        foreground: White
+  AGENTS.md:
+    icon:
+      glyph: "\U000F06A9"
+      style:
+        foreground: Yellow
+  CLAUDE.md:
+    icon:
+      glyph: "\U000F06A9"
+      style:
+        foreground: Yellow
+  Home.md:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  ROADMAP.md:
+    icon:
+      glyph: "\U000F034D"
+      style:
+        foreground: Green
+  SKILL.md:
+    icon:
+      glyph: "\U000F0474"
+      style:
+        foreground: Yellow
+  TODO.md:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  app.yaml:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  app.yml:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+  bun.lock:
+    icon:
+      glyph: "\U000F0456"
+      style:
+        foreground: Green
+  bun.lockb:
+    icon:
+      glyph: "\U000F0456"
+      style:
+        foreground: Green
+  compose.yaml:
+    icon:
+      glyph: "\U000F048B"
+      style:
+        foreground: Blue
+  compose.yml:
+    icon:
+      glyph: "\U000F048B"
+      style:
+        foreground: Blue
+  docker-compose.yaml:
+    icon:
+      glyph: "\U000F048B"
+      style:
+        foreground: Blue
+  docker-compose.yml:
+    icon:
+      glyph: "\U000F048B"
+      style:
+        foreground: Blue
+  egg.yml:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
+  filet.yaml:
+    icon:
+      glyph: "\U000F0694"
+      style:
+        foreground: Magenta
+  filet.yml:
+    icon:
+      glyph: "\U000F0694"
+      style:
+        foreground: Magenta
+  gare.yaml:
+    icon:
+      glyph: 
+      style:
+        foreground: Magenta
+  gare.yml:
+    icon:
+      glyph: 
+      style:
+        foreground: Magenta
+  glint.yml:
+    icon:
+      glyph: "\U000F0395"
+      style:
+        foreground: White
+  kettle.json:
+    icon:
+      glyph: "\U000F05FA"
+      style:
+        foreground: Green
+  package-lock.json:
+    icon:
+      glyph: "\U000F0456"
+      style:
+        foreground: Green
+  package.json:
+    icon:
+      glyph: "\U000F03D7"
+      style:
+        foreground: Green
+  package.yaml:
+    icon:
+      glyph: "\U000F03D7"
+      style:
+        foreground: Green
+  purse.yml:
+    icon:
+      glyph: 
+      style:
+        foreground: White
+  tsconfig.json:
+    icon:
+      glyph: 
+      style:
+        foreground: Green
+extensions:
+  yaml:
+    icon:
+      glyph: 
+      style:
+        foreground: White
+  yml:
+    icon:
+      glyph: 
+      style:
+        foreground: White

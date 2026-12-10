@@ -1,45 +1,54 @@
+local function pascal(word)
+	return (word:gsub("^%l", string.upper))
+end
+
+local function load_icons()
+	local root = vim.env.XDG_CONFIG_HOME or (vim.env.HOME .. "/.config")
+	local path = root .. "/icons/icons.json"
+	local ok, data = pcall(function()
+		return vim.json.decode(table.concat(vim.fn.readfile(path), "\n"))
+	end)
+	if not ok then
+		vim.notify("icons.json not loaded: " .. tostring(data), vim.log.levels.WARN)
+		return { colors = {}, files = {}, extensions = {} }
+	end
+	return data
+end
+
+local function to_spec(entries)
+	local spec = {}
+	for name, icon in pairs(entries) do
+		spec[name] = { glyph = icon.glyph, hl = "MiniIcons" .. pascal(icon.color) }
+	end
+	return spec
+end
+
+local function apply_colors(colors)
+	if vim.g.colors_name ~= "palette" then
+		return
+	end
+	local palette = require("palette").colors
+	for name, key in pairs(colors) do
+		vim.api.nvim_set_hl(0, "MiniIcons" .. pascal(name), { fg = palette[key] })
+	end
+end
+
 return {
 	{ url = "https://github.com/echasnovski/mini.icons", config = function()
+		local data = load_icons()
 		local icons = require("mini.icons")
 		icons.setup({
 			style = "glyph",
-			file = {
-				["TODO.md"] = { glyph = "", hl = "MiniIconsGreen" },
-				["ROADMAP.md"] = { glyph = "󰍍", hl = "MiniIconsGreen" },
-				["AGENTS.md"] = { glyph = "󰚩", hl = "MiniIconsOrange" },
-				["CLAUDE.md"] = { glyph = "󰚩", hl = "MiniIconsOrange" },
-				["SKILL.md"] = { glyph = "󰑴", hl = "MiniIconsOrange" },
-				["Home.md"] = { glyph = "", hl = "MiniIconsGreen" },
-				[".kori.yml"] = { glyph = "󰬒", hl = "MiniIconsGreen" },
-				[".kori.yaml"] = { glyph = "󰬒", hl = "MiniIconsGreen" },
-				["compose.yml"] = { glyph = "󰒋", hl = "MiniIconsBlue" },
-				["compose.yaml"] = { glyph = "󰒋", hl = "MiniIconsBlue" },
-				["docker-compose.yml"] = { glyph = "󰒋", hl = "MiniIconsBlue" },
-				["docker-compose.yaml"] = { glyph = "󰒋", hl = "MiniIconsBlue" },
-				["gare.yml"] = { glyph = "", hl = "MiniIconsPurple" },
-				["gare.yaml"] = { glyph = "", hl = "MiniIconsPurple" },
-				["filet.yml"] = { glyph = "󰚔", hl = "MiniIconsPurple" },
-				["filet.yaml"] = { glyph = "󰚔", hl = "MiniIconsPurple" },
-				["app.yml"] = { glyph = "", hl = "MiniIconsGreen" },
-				["app.yaml"] = { glyph = "", hl = "MiniIconsGreen" },
-				["package.yaml"] = { glyph = "󰏗", hl = "MiniIconsGreen" },
-				["kettle.json"] = { glyph = "󰗺", hl = "MiniIconsGreen" },
-				["tsconfig.json"] = { glyph = "", hl = "MiniIconsGreen" },
-				["package.json"] = { glyph = "󰏗", hl = "MiniIconsGreen" },
-				["package-lock.json"] = { glyph = "󰑖", hl = "MiniIconsGreen" },
-				["bun.lock"] = { glyph = "󰑖", hl = "MiniIconsGreen" },
-				["bun.lockb"] = { glyph = "󰑖", hl = "MiniIconsGreen" },
-				["egg.yml"] = { glyph = "", hl = "MiniIconsOrange" },
-				[".egg.yml"] = { glyph = "", hl = "MiniIconsOrange" },
-				["glint.yml"] = { glyph = "󰎕", hl = "MiniIconsGrey" },
-				[".glint.yml"] = { glyph = "󰎕", hl = "MiniIconsGrey" },
-				["purse.yml"] = { glyph = "", hl = "MiniIconsGrey" },
-				[".purse.yml"] = { glyph = "", hl = "MiniIconsGrey" },
-			},
-			extension = {
-				["yml"] = { glyph = "", hl = "MiniIconsGrey" },
-				["yaml"] = { glyph = "", hl = "MiniIconsGrey" },
-			},
+			file = to_spec(data.files),
+			extension = to_spec(data.extensions),
+		})
+
+		apply_colors(data.colors)
+		vim.api.nvim_create_autocmd("ColorScheme", {
+			group = vim.api.nvim_create_augroup("IconsPalette", { clear = true }),
+			callback = function()
+				apply_colors(data.colors)
+			end,
 		})
 
 		icons.tweak_lsp_kind("replace", {

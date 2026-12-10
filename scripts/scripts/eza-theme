@@ -1,0 +1,35 @@
+#!/bin/bash
+set -euo pipefail
+
+root="${DOTFILES:-$HOME/.dotfiles}"
+source_file="$root/icons/.config/icons/icons.json"
+target="$root/eza/.config/eza/theme.yml"
+
+# shellcheck disable=SC2016
+expression='
+    (.colors | map_values(split("_") | map(. as $w | ($w | upcase | .[0:1]) + ($w | .[1:])) | join(""))) as $ansi
+    | (.files, .extensions) |= with_entries(.value = {"icon": {"glyph": .value.glyph, "style": {"foreground": $ansi[.value.color]}}})
+    | {"filenames": .files, "extensions": .extensions}
+'
+
+render() {
+    yq -p=json -o=yaml "$expression" "$source_file"
+}
+
+case "${1:-}" in
+    "")
+        mkdir -p "$(dirname "$target")"
+        render >"$target.tmp"
+        mv "$target.tmp" "$target"
+        ;;
+    --check)
+        render | diff -u "$target" - >/dev/null || {
+            echo "eza theme is stale: run eza-theme" >&2
+            exit 1
+        }
+        ;;
+    *)
+        echo "usage: eza-theme [--check]" >&2
+        exit 2
+        ;;
+esac
