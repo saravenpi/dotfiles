@@ -6,6 +6,20 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-10
+
+### Added
+
+- `tmux`: `prefix <` and `prefix >` swap the window with its left or right neighbour and keep focus on it. Both repeat, so you can keep moving without the prefix.
+- `nvim`: the `svelte` language server, and treesitter parsers for `svelte`, `markdown`, `markdown_inline`, `go` and `rust`.
+- `shell`: the prompt colours the nix glyph blue.
+
+### Changed
+
+- `fonts`: the proportional `UndefinedNerdFont-Medium.otf` and the plain `undefined-medium.otf` are removed. `UndefinedNerdFontMono-Medium.otf` is the only Undefined font shipped. `foot`, `ghostty`, `kitty` and sway use it.
+- `nvim`: neo-tree uses libuv file watching. Plugin lock file updated.
+- `nix`: `nixpkgs` lock updated.
+
 ## [0.25.0] - 2026-12-10
 
 ### Added
