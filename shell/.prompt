@@ -1,16 +1,32 @@
 PROMPT_HOST="$(hostname 2>/dev/null || uname -n 2>/dev/null || printf 'host')"
 PROMPT_HOST="${PROMPT_HOST%%.*}"
 
+if [ "${TERM:-}" = "linux" ]; then
+    PROMPT_BRANCH_OPEN='('
+    PROMPT_BRANCH_CLOSE=')'
+    PROMPT_NIX_LABEL='[nix]'
+    PROMPT_SSH_LABEL=''
+else
+    PROMPT_BRANCH_OPEN='󰘬 '
+    PROMPT_BRANCH_CLOSE=''
+    PROMPT_NIX_LABEL='󱄅'
+    PROMPT_SSH_LABEL='󰣀 '
+fi
+
+if [ -n "${SSH_CONNECTION:-}" ]; then
+    PROMPT_HOST="${PROMPT_SSH_LABEL}${PROMPT_HOST}"
+fi
+
 format_current_git_branch() {
     git_branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
     if [ -n "$git_branch" ]; then
-        printf '(%s)' "$git_branch"
+        printf '%s%s%s' "$PROMPT_BRANCH_OPEN" "$git_branch" "$PROMPT_BRANCH_CLOSE"
     fi
 }
 
 format_nix_shell() {
     if [ -n "${IN_NIX_SHELL:-}" ]; then
-        printf ' [nix]'
+        printf ' %s' "$PROMPT_NIX_LABEL"
     fi
 }
 
