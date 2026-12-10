@@ -18,6 +18,8 @@ return {
 				["docker-compose.yaml"] = { glyph = "󰒋", hl = "MiniIconsBlue" },
 				["gare.yml"] = { glyph = "", hl = "MiniIconsPurple" },
 				["gare.yaml"] = { glyph = "", hl = "MiniIconsPurple" },
+				["filet.yml"] = { glyph = "󰚔", hl = "MiniIconsPurple" },
+				["filet.yaml"] = { glyph = "󰚔", hl = "MiniIconsPurple" },
 				["app.yml"] = { glyph = "", hl = "MiniIconsGreen" },
 				["app.yaml"] = { glyph = "", hl = "MiniIconsGreen" },
 				["package.yaml"] = { glyph = "󰏗", hl = "MiniIconsGreen" },
