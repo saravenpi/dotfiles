@@ -267,7 +267,7 @@ apply_nix() {
 
 # Install kit when it is missing, then install the Facile tools the shell
 # config calls. kit sync installs what ~/.config/kit/kit.yml lists; kit add
-# then covers tiroir, palette and poke on a machine whose list lacks them. kit
+# then covers tiroir, palette, poke and nuage on a machine whose list lacks them. kit
 # add rebuilds a tool even when it is installed, so only missing ones are added.
 install_kit() {
     kit="$(tool_bin kit)"
@@ -299,7 +299,7 @@ install_kit() {
     fi
 
     missing_tools=""
-    for tool in tiroir palette poke; do
+    for tool in tiroir palette poke nuage; do
         [ -n "$(tool_bin "$tool")" ] || missing_tools="$missing_tools $tool"
     done
     if [ -n "$missing_tools" ]; then
@@ -352,8 +352,7 @@ seed_tiroir_defaults() {
     seed_tiroir_default "$tiroir_bin" DOTFILES "$SOURCE_DIR"
     seed_tiroir_default "$tiroir_bin" WORKSPACE "$HOME/Code"
     seed_tiroir_default "$tiroir_bin" WORKSPACE_PRO "$HOME/Code/Facile"
-    seed_tiroir_default "$tiroir_bin" BRAIN "$HOME/Documents/NuagePersonal/Wiki"
-    seed_tiroir_default "$tiroir_bin" NUAGE "$HOME/Documents/NuagePersonal"
+    seed_tiroir_default "$tiroir_bin" NUAGE "$HOME/Nuage"
     seed_tiroir_default "$tiroir_bin" PORTALS "$HOME/Portals"
     seed_tiroir_default "$tiroir_bin" HARNESS "bulle"
     seed_tiroir_default "$tiroir_bin" EDITOR "nvim"
@@ -364,6 +363,28 @@ seed_tiroir_defaults() {
         success "Seeded $tiroir_seeded tiroir default(s)"
     else
         info "tiroir already holds every default"
+    fi
+}
+
+# Point the Nuage personal space at $NUAGE so the synced folder and the shell
+# variables cannot disagree. A config that already lists spaces is left alone:
+# setting `spaces` replaces the whole map, which would drop the other spaces.
+configure_nuage() {
+    nuage_bin="$(tool_bin nuage)"
+    tiroir_bin="$(tool_bin tiroir)"
+    [ -n "$nuage_bin" ] && [ -n "$tiroir_bin" ] || return 0
+
+    if "$nuage_bin" config show 2>/dev/null | grep -q '^spaces:'; then
+        return 0
+    fi
+
+    nuage_dir="$("$tiroir_bin" get NUAGE 2>/dev/null || true)"
+    [ -n "$nuage_dir" ] || return 0
+
+    if "$nuage_bin" config set spaces "{personal: '$nuage_dir'}" --yaml >/dev/null 2>&1; then
+        success "Pointed the Nuage personal space at $nuage_dir"
+    else
+        warn "Could not set the Nuage personal space"
     fi
 }
 
@@ -409,8 +430,9 @@ show_summary() {
 
     printf '\n%bNext Steps:%b\n' "${WHITE}" "${NC}"
     printf '  %b1.%b Restart your terminal or run: %bsource ~/.bashrc%b (or ~/.zshrc)\n' "${CYAN}" "${NC}" "${YELLOW}" "${NC}"
-    printf '  %b2.%b Install optional GUI apps as needed\n' "${CYAN}" "${NC}"
-    printf '  %b3.%b See README for program installation links\n' "${CYAN}" "${NC}"
+    printf '  %b2.%b Sign in and pull your notes and wallpapers: %bnuage login && nuage sync%b\n' "${CYAN}" "${NC}" "${YELLOW}" "${NC}"
+    printf '  %b3.%b Install optional GUI apps as needed\n' "${CYAN}" "${NC}"
+    printf '  %b4.%b See README for program installation links\n' "${CYAN}" "${NC}"
 
     warn_login_shell
 
@@ -448,6 +470,7 @@ main() {
     apply_nix || { error "Switching the Nix configuration failed"; exit 1; }
     install_kit
     seed_tiroir_defaults
+    configure_nuage
 
     show_summary
 
