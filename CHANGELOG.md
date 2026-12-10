@@ -6,6 +6,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-10
+
+### Added
+
+- `icons`: `icons.json` gains icons for `lefthook`, `.goreleaser`, `.golangci`, `douane.yml`, `casier.yml`, `fusible.yml`, `bom.yml`, the `.env` family, `opencode.json`, `flake.lock`, `mise.lock`, `.mcp.json`, `vercel.json` and `bunfig.toml`, plus a new `directories` section (`cmd`, `scripts`, `internal`, `dist`, `assets`, `public`, `static`, `migrations`, `routes`, `components`, `api`, `fonts`, `styles`, `wallpapers`).
+- `icons`: `base.json`, a snapshot of the `mini.icons` built-in file, folder and extension icons, written by the new `icons-base` script. `eza-theme` merges it under `icons.json`, so eza shows the same glyph and color as nvim for every name, not only the ones you overrode.
+- `shell`: the prompt shows a branch glyph, a nix glyph and, in an SSH session, an SSH glyph before the host. On the Linux console (`TERM=linux`) it keeps the old `(branch)` and `[nix]` text.
+
+### Changed
+
+- `nvim`: `plugins/icons.lua` passes the `directories` section to `mini.icons`.
+- `eza`: `theme.yml` now covers 204 names and 135 extensions instead of 31 names and 2 extensions. A name that is both a file and a folder (`.git`) shows the folder icon.
+
 ## [0.23.0] - 2026-12-10
 
 ### Added
