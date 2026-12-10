@@ -22,9 +22,14 @@
 # A missing or failing palette never undoes the wallpaper change.
 #
 # Usage:
-#   setwallpaper <image>       set the wallpaper for the current session
+#   setwallpaper <image>       set the wallpaper for the current session; a bare
+#                              file name is looked up in the wallpapers folder
 #   setwallpaper -a <image>    macOS: apply to every Space, not just the first
 #   setwallpaper -h            show this help
+#
+# Wallpapers folder:
+#   $WALLPAPERS if set, else $NUAGE/wallpapers, else ~/Nuage/wallpapers. The
+#   folder lives in Nuage, so every machine that syncs Nuage has the same images.
 #
 # Options:
 #   -a, --all-spaces   macOS only: set the picture on every desktop/Space
@@ -320,6 +325,7 @@ done
     exit 2
 }
 
+[ -f "$IMAGE_ARG" ] || IMAGE_ARG="${WALLPAPERS:-${NUAGE:-$HOME/Nuage}/wallpapers}/$IMAGE_ARG"
 [ -f "$IMAGE_ARG" ] || die "file '$IMAGE_ARG' not found"
 IMAGE="$(absolute_path "$IMAGE_ARG")"
 
