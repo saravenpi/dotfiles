@@ -61,7 +61,7 @@ jobs:
           test "$(cat "$HOME/.bashrc")" = "$(cat bash/.bashrc)"
           grep -qx 'pre-existing' "$HOME/.bashrc.hm-backup"
           test -d "$HOME/.config/nvim"
-          test -e "$HOME/.local/share/fonts/UndefinedNerdFont-Medium.otf"
+          test -e "$HOME/.local/share/fonts/UndefinedNerdFontMono-Medium.otf"
           test -d "$HOME/scripts"
           test ! -e "$HOME/nix"
 

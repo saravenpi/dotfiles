@@ -205,12 +205,10 @@ without a single line changed, and any other fontconfig program finds the same
 family under the same name. The copyright strings inside the OTFs and the GUST
 Font License are untouched.
 
-The `fonts` package also ships `UndefinedNerdFont-Medium.otf`, the `undefined`
-monospace face patched with the Nerd Fonts v3.5.1 glyph set and named
-`Undefined Nerd Font`, plus the single-width `UndefinedNerdFontMono-Medium.otf`
-sibling named `Undefined Nerd Font Mono`. `foot`, `ghostty` and `kitty` use the Mono
-variant as their terminal font, and the sway title font uses
-`Undefined Nerd Font`.
+The `fonts` package ships `UndefinedNerdFontMono-Medium.otf`, the `undefined`
+monospace face patched with the Nerd Fonts v3.5.1 glyph set (single-width, family
+`Undefined Nerd Font Mono`). `foot`, `ghostty`, `kitty` and the sway title font all
+use it.
 
 Desktop widgets (statusbar, sidebar, launcher) live in the separate
 [yann/widgets](https://forge.facile.studio/yann/widgets) Cargo workspace;
