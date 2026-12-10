@@ -6,6 +6,21 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `shell`: `~/.variables` derives `NUAGE` (default `~/Nuage`), `BRAIN` (`$NUAGE/Brain`) and `WALLPAPERS` (`$NUAGE/wallpapers`), so one tiroir value per machine drives the notes, the wallpapers and the aliases. A tiroir value still overrides each one.
+- `install.sh`: installs `nuage` through kit, points the Nuage personal space at `$NUAGE` when its config lists no space, and prints `nuage login && nuage sync` as a next step.
+
+### Changed
+
+- `install.sh`: seeds `NUAGE=~/Nuage` and no longer seeds `BRAIN`, which is derived. The old defaults pointed at `~/Documents/NuagePersonal`, a folder `nuage` never creates.
+- `setwallpaper`: a bare file name is looked up in `$WALLPAPERS`, then `$NUAGE/wallpapers`, then `~/Nuage/wallpapers`.
+- `sway`: the default wallpaper points to `~/Nuage/wallpapers/celebi.jpeg`.
+
+### Removed
+
+- `wallpapers` package: the images now live only in the Nuage `wallpapers` folder. This also drops the `~/wallpapers` home-manager link.
+
 ## [0.21.0] - 2026-12-09
 
 ### Added

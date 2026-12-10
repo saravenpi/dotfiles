@@ -41,10 +41,18 @@ The recommended place to set them is the tiroir store: `~/.variables` runs
 paths in the repository. Set only the ones your workflow uses; an alias built
 from an unset variable degrades to `cd` with no argument.
 
+`~/.variables` also derives the Nuage paths, so one value per machine is enough:
+`NUAGE` defaults to `~/Nuage`, `BRAIN` to `$NUAGE/Brain` and `WALLPAPERS` to
+`$NUAGE/wallpapers`. A value in the tiroir store always wins. Notes and
+wallpapers therefore live in one synced space and every machine finds them the
+same way. On a new machine: run the installer, then `nuage login` and
+`nuage sync`, then open a new shell. The installer installs `nuage` through kit
+and, when its config lists no space yet, points the personal space at `$NUAGE`.
+
 The installer seeds the missing keys through `tiroir` with the defaults this
 configuration expects: `DOTFILES` (the checkout it links), `WORKSPACE=~/Code`,
-`WORKSPACE_PRO=~/Code/Facile`, `BRAIN=~/Documents/NuagePersonal/Wiki`,
-`NUAGE=~/Documents/NuagePersonal`, `PORTALS=~/Portals`, `HARNESS=bulle`,
+`WORKSPACE_PRO=~/Code/Facile`, `NUAGE=~/Nuage`, `PORTALS=~/Portals`,
+`HARNESS=bulle`,
 `EDITOR=nvim`, `MYBINS=~/mybins` and `XDG_CONFIG_HOME=~/.config`. Existing
 values are never overwritten. `SCHOOL` and `NTFY_SH` have no default because
 only you can choose a school directory or an ntfy topic.
@@ -55,8 +63,9 @@ only you can choose a school directory or an ntfy topic.
 | `WORKSPACE`     | `goc` | Main workspace directory. |
 | `WORKSPACE_PRO` | `gow` | Work/professional workspace directory. |
 | `SCHOOL`        | `gos` | School directory. |
-| `BRAIN`         | `gob`, `brain`, `b`, `bnn`, `j` | Notes vault. `j` writes to `$BRAIN/Journal` and reads `$BRAIN/Templates/daily_template.md`. |
-| `NUAGE`         | `gon` | Local Nuage files directory. |
+| `NUAGE`         | `gon`, `setwallpaper` | Local directory of your personal Nuage space. The one path to set per machine. |
+| `BRAIN`         | `gob`, `brain`, `b`, `bnn`, `j` | Notes vault, `$NUAGE/Brain` unless set. `j` writes to `$BRAIN/Journal` and reads `$BRAIN/Templates/daily_template.md`. |
+| `WALLPAPERS`    | `setwallpaper` | Wallpaper folder, `$NUAGE/wallpapers` unless set. |
 | `PORTALS`       | `cportal` | Directory holding portal YAML files. |
 | `HARNESS`       | `a` (when `bulle` is installed) | Command the `a` alias runs. |
 | `NTFY_SH`       | `tellme` | ntfy.sh topic URL used for notifications. |
@@ -237,7 +246,13 @@ stays on the same colors as the rest of the desktop.
 
 ## Wallpaper
 
-`setwallpaper <image>` records the image in `~/.config/wallpaper` and applies it
+The images are not in this repository. They live in `$WALLPAPERS` (by default
+`$NUAGE/wallpapers`, see Environment Variables), so any machine that syncs Nuage
+has the same set. A fresh install themes from the tracked `palette` config and
+needs no image; run `nuage sync` before the first `setwallpaper`.
+
+`setwallpaper <image>` accepts a path or a bare file name from that folder,
+records the image in `~/.config/wallpaper` and applies it
 to the running session. On sway it also regenerates
 `~/.config/sway/wallpaper.conf` (`output * bg <image> fill`, included by the
 sway config); on Hyprland it writes `~/.config/hypr/wallpaper.conf`
