@@ -1,5 +1,23 @@
 return {
-	{ url = "https://github.com/nvim-neo-tree/neo-tree.nvim", dependencies = { "nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim", "echasnovski/mini.icons" } },
+	{ url = "https://github.com/nvim-neo-tree/neo-tree.nvim", dependencies = { "nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim", "echasnovski/mini.icons" }, config = function()
+		local file_provider = require("neo-tree.defaults").default_component_configs.icon.provider
+		require("neo-tree").setup({
+			default_component_configs = {
+				icon = {
+					provider = function(icon, node, state)
+						if node.type ~= "directory" then
+							return file_provider(icon, node, state)
+						end
+						local glyph, hl, is_default = require("mini.icons").get("directory", node.name)
+						if not is_default then
+							icon.text = glyph
+							icon.highlight = hl
+						end
+					end,
+				},
+			},
+		})
+	end },
 	{ url = "https://github.com/rachartier/tiny-code-action.nvim", config = function()
 		require("tiny-code-action").setup({
 			picker = {
