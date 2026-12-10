@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-10
+
 ### Added
 
 - `shell`: `~/.variables` derives `NUAGE` (default `~/Nuage`), `BRAIN` (`$NUAGE/Brain`) and `WALLPAPERS` (`$NUAGE/wallpapers`), so one tiroir value per machine drives the notes, the wallpapers and the aliases. A tiroir value still overrides each one.
