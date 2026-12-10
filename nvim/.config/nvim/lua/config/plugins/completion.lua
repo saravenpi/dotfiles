@@ -10,7 +10,7 @@ return {
 				},
 			},
 		})
-		vim.lsp.enable({ "lua_ls", "clangd", "rust_analyzer", "gopls", "ts_ls", "bashls", "jsonls", "yamlls", "taplo" })
+		vim.lsp.enable({ "lua_ls", "clangd", "rust_analyzer", "gopls", "ts_ls", "svelte", "bashls", "jsonls", "yamlls", "taplo" })
 
 		vim.api.nvim_create_autocmd("LspAttach", {
 			callback = function(ev)

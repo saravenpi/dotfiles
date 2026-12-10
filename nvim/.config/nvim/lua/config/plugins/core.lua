@@ -2,6 +2,9 @@ return {
 	{ url = "https://github.com/nvim-neo-tree/neo-tree.nvim", dependencies = { "nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim", "echasnovski/mini.icons" }, config = function()
 		local file_provider = require("neo-tree.defaults").default_component_configs.icon.provider
 		require("neo-tree").setup({
+			filesystem = {
+				use_libuv_file_watcher = true,
+			},
 			default_component_configs = {
 				icon = {
 					provider = function(icon, node, state)
@@ -83,7 +86,7 @@ return {
 		require("nvim-treesitter").setup({
 			install_dir = vim.fn.stdpath("data") .. "/site",
 		})
-		require("nvim-treesitter").install({ "json", "yaml", "toml" })
+		require("nvim-treesitter").install({ "json", "yaml", "toml", "svelte", "markdown", "markdown_inline", "go", "rust" })
 		vim.treesitter.language.register("json", "jsonl")
 
 		vim.api.nvim_create_autocmd("FileType", {
