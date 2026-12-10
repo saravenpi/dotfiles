@@ -16,15 +16,6 @@ ui:
 editor:
   editor: "nvim"
 
-sources:
-  mcp:
-    mycelium:
-      command: mycelium
-      args: [mcp]
-    sonar:
-      command: sonar
-      args: [mcp]
-
 gates:
   - name: filet
     command: [filet, check]
