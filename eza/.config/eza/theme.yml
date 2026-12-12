@@ -2824,9 +2824,24 @@ filenames:
       glyph: "\U000F109B"
       style:
         foreground: Blue
+  apps:
+    icon:
+      glyph: "\U000F003B"
+      style:
+        foreground: Blue
   assets:
     icon:
       glyph: "\U000F024F"
+      style:
+        foreground: Blue
+  cli:
+    icon:
+      glyph: "\U000F018D"
+      style:
+        foreground: Blue
+  client:
+    icon:
+      glyph: "\U000F0379"
       style:
         foreground: Blue
   cmd:
@@ -2857,6 +2872,11 @@ filenames:
   migrations:
     icon:
       glyph: "\U000F01BC"
+      style:
+        foreground: Blue
+  packages:
+    icon:
+      glyph: "\U000F03D6"
       style:
         foreground: Blue
   public:

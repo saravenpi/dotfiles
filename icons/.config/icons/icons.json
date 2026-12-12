@@ -15,9 +15,21 @@
 			"color": "azure",
 			"glyph": "󱂛"
 		},
+		"apps": {
+			"color": "azure",
+			"glyph": "󰀻"
+		},
 		"assets": {
 			"color": "azure",
 			"glyph": "󰉏"
+		},
+		"cli": {
+			"color": "azure",
+			"glyph": "󰆍"
+		},
+		"client": {
+			"color": "azure",
+			"glyph": "󰍹"
 		},
 		"cmd": {
 			"color": "azure",
@@ -42,6 +54,10 @@
 		"migrations": {
 			"color": "azure",
 			"glyph": "󰆼"
+		},
+		"packages": {
+			"color": "azure",
+			"glyph": "󰏖"
 		},
 		"public": {
 			"color": "azure",
