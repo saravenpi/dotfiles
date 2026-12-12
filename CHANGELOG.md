@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-12
+
 ### Fixed
 
 - `tmux`: `prefix <` and `prefix >` no longer wrap around. From the first window
