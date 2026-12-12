@@ -6,6 +6,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-12
+
+### Added
+
+- `icons`: `icons.json` gains icons for `trio.yml` and folder icons for `apps`, `cli`, `client` and `packages`.
+
+### Changed
+
+- `scripts`: moved from `~/scripts` to `~/.local/bin`, adhering to the XDG Base Directory specification. The `scripts` package links scripts individually into `~/.local/bin`, keeping non-managed executables intact, and drops the redundant `~/scripts` path from shell settings.
+
 ## [0.26.0] - 2026-12-10
 
 ### Added
