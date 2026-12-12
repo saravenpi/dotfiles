@@ -353,7 +353,6 @@ seed_tiroir_defaults() {
     seed_tiroir_default "$tiroir_bin" WORKSPACE "$HOME/Code"
     seed_tiroir_default "$tiroir_bin" WORKSPACE_PRO "$HOME/Code/Facile"
     seed_tiroir_default "$tiroir_bin" NUAGE "$HOME/Nuage"
-    seed_tiroir_default "$tiroir_bin" PORTALS "$HOME/Portals"
     seed_tiroir_default "$tiroir_bin" HARNESS "bulle"
     seed_tiroir_default "$tiroir_bin" EDITOR "nvim"
     seed_tiroir_default "$tiroir_bin" MYBINS "$HOME/mybins"

@@ -3,7 +3,8 @@ command -v tiroir >/dev/null 2>&1 && eval "$(tiroir export)"
 
 export NUAGE="${NUAGE:-$HOME/Nuage}"
 export BRAIN="${BRAIN:-$NUAGE/Brain}"
-export WALLPAPERS="${WALLPAPERS:-$NUAGE/wallpapers}"
+export WALLPAPERS="${WALLPAPERS:-$NUAGE/Pictures/Wallpapers}"
+export PORTALS="${PORTALS:-$NUAGE/Portals}"
 
 export EZA_CONFIG_DIR="${EZA_CONFIG_DIR:-$HOME/.config/eza}"
 

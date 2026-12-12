@@ -6,6 +6,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `tmux`: `prefix <` and `prefix >` no longer wrap around. From the first window
+  `<` moved that window to the end of the list, and from the last `>` moved it to
+  the front; both are now no-ops at the edges. The guard compares
+  `#{>:#{window_index},#{base-index}}` and `#{<:#{window_index},#{session_windows}}`,
+  because an unbraced `#window_index` inside a comparison is not expanded and
+  silently evaluates false.
+- `sway`, `shell`, `setwallpaper`: wallpapers now live at
+  `$NUAGE/Pictures/Wallpapers`. The derived `WALLPAPERS` value, the bare-name
+  lookup in `setwallpaper` and the sway include all point there.
+
+### Changed
+
+- `shell`: `PORTALS` is derived as `$NUAGE/Portals` like the other Nuage paths,
+  and the installer no longer seeds it, so a folder moved inside Nuage cannot
+  leave a stale absolute path in tiroir.
+
 ## [0.27.0] - 2026-12-12
 
 ### Added
