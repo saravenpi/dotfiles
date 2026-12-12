@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.28.1] - 2026-12-12
+
+### Fixed
+
+- `nix`: the home-manager input is updated to a commit that reports the same Nixpkgs release (27.05), so `darwin-rebuild switch` no longer prints the Nixpkgs release mismatch warning.
+
 ## [0.28.0] - 2026-12-12
 
 ### Fixed
