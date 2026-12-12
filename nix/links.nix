@@ -3,7 +3,7 @@ let
   repo = ../.;
   checkout = "${config.home.homeDirectory}/.dotfiles";
   linuxOnly = [ "foot" "hypr" "mako" "niri" "sway" "waybar" "widgets" ];
-  alwaysShared = [ ".config" ".config/kit" ".local" ".local/share" ];
+  alwaysShared = [ ".config" ".config/kit" ".local" ".local/bin" ".local/share" ];
 
   packages = lib.attrNames (lib.filterAttrs
     (name: type: type == "directory"

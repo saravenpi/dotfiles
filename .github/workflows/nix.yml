@@ -23,12 +23,12 @@ jobs:
           extra_nix_config: experimental-features = nix-command flakes
 
       - name: Lint the shell scripts
-        run: nix run --inputs-from . nixpkgs#shellcheck -- install.sh scripts/scripts/eza-theme scripts/scripts/icons-base
+        run: nix run --inputs-from . nixpkgs#shellcheck -- install.sh scripts/.local/bin/eza-theme scripts/.local/bin/icons-base
 
       - name: Check the eza theme is generated
         env:
           DOTFILES: ${{ github.workspace }}
-        run: nix shell --inputs-from . nixpkgs#yq-go --command scripts/scripts/eza-theme --check
+        run: nix shell --inputs-from . nixpkgs#yq-go --command scripts/.local/bin/eza-theme --check
 
       # Activate only nix/links.nix, without the packages, so the job tests
       # the linking in a scratch HOME without downloading every tool.
@@ -62,7 +62,8 @@ jobs:
           grep -qx 'pre-existing' "$HOME/.bashrc.hm-backup"
           test -d "$HOME/.config/nvim"
           test -e "$HOME/.local/share/fonts/UndefinedNerdFontMono-Medium.otf"
-          test -d "$HOME/scripts"
+          test -e "$HOME/.local/bin/setwallpaper"
+          test ! -e "$HOME/scripts"
           test ! -e "$HOME/nix"
 
           if [ "$(uname -s)" = "Darwin" ]; then

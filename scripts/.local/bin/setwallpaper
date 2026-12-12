@@ -2,8 +2,8 @@
 #
 # setwallpaper - set the desktop wallpaper on Wayland, X11 and macOS.
 #
-# Installed with the scripts package (scripts/scripts/setwallpaper ->
-# ~/scripts/setwallpaper) and reachable as `setwallpaper` from anywhere.
+# Installed with the scripts package (scripts/.local/bin/setwallpaper ->
+# ~/.local/bin/setwallpaper) and reachable as `setwallpaper` from anywhere.
 #
 # The chosen image is written to a single state file,
 # $XDG_CONFIG_HOME/wallpaper (usually ~/.config/wallpaper), which is the source
