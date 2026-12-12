@@ -23,6 +23,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `shell`: `PORTALS` is derived as `$NUAGE/Portals` like the other Nuage paths,
   and the installer no longer seeds it, so a folder moved inside Nuage cannot
   leave a stale absolute path in tiroir.
+- `sway`: the tracked default wallpaper is now
+  `$NUAGE/Pictures/Wallpapers/daniel-sessler-AUPja_8Smd0-unsplash.jpg` instead of
+  `celebi.jpeg`.
 
 ## [0.27.0] - 2026-12-12
 
