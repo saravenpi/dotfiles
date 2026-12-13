@@ -90,6 +90,3 @@ bulle/.bulle/trust.json
 # Python bytecode - qutebrowser imports the config from its package directory
 __pycache__/
 *.pyc
-
-# Python bytecode from the qutebrowser config module
-__pycache__/
