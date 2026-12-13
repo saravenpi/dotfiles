@@ -86,3 +86,6 @@ kettle/.config/kettle/**/*.log
 bulle/.bulle/chat/
 bulle/.bulle/sessions/
 bulle/.bulle/trust.json
+
+# Python bytecode from the qutebrowser config module
+__pycache__/
