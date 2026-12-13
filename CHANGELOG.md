@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- `qutebrowser`: the window is frameless, so macOS no longer draws a title bar
+  over the browser.
+
 ## [0.29.0] - 2026-12-13
 
 ### Added
