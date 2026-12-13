@@ -13,6 +13,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   last entry it finds, so a forgotten day is visible under the `poke spawn`
   banner instead of going unnoticed.
 
+- `qutebrowser`: the browser config is tracked, with a hand-written `config.py`
+  that takes its colors from `palette sync` through
+  `config.source("palette.py")`. `links.nix` links each file a second time under
+  `~/.qutebrowser` on macOS, where qutebrowser reads its config instead of the
+  XDG directory, and the package directory is kept real so bookmarks and
+  quickmarks stay out of the repository.
+
 ## [0.28.1] - 2026-12-12
 
 ### Fixed

@@ -3,7 +3,7 @@ let
   repo = ../.;
   checkout = "${config.home.homeDirectory}/.dotfiles";
   linuxOnly = [ "foot" "hypr" "mako" "niri" "sway" "waybar" "widgets" ];
-  alwaysShared = [ ".config" ".config/kit" ".local" ".local/bin" ".local/share" ];
+  alwaysShared = [ ".config" ".config/kit" ".config/qutebrowser" ".local" ".local/bin" ".local/share" ];
 
   packages = lib.attrNames (lib.filterAttrs
     (name: type: type == "directory"
@@ -36,7 +36,17 @@ let
       source = config.lib.file.mkOutOfStoreSymlink "${checkout}/${fonts}/${name}";
     })
     (builtins.readDir "${repo}/${fonts}"));
+  # qutebrowser reads config.py from ~/.qutebrowser on macOS and from
+  # ~/.config/qutebrowser everywhere else, so each file of the package is linked
+  # twice there. The directory itself stays real: qutebrowser writes its
+  # bookmarks and quickmarks next to the config.
+  qutebrowserFiles = builtins.readDir "${repo}/qutebrowser/.config/qutebrowser";
+  macQutebrowser = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin (lib.mapAttrs'
+    (name: _: lib.nameValuePair ".qutebrowser/${name}" {
+      source = config.lib.file.mkOutOfStoreSymlink "${checkout}/qutebrowser/.config/qutebrowser/${name}";
+    })
+    qutebrowserFiles);
 in
 {
-  home.file = lib.listToAttrs (walk "") // macFonts;
+  home.file = lib.listToAttrs (walk "") // macFonts // macQutebrowser;
 }

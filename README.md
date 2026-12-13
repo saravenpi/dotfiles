@@ -182,6 +182,7 @@ first: `command -v zsh | sudo tee -a /etc/shells`, then `chsh -s "$(command -v z
 | `ghostty` | `~/.config/ghostty` (config + `themes/palette`, Undefined Nerd Font Mono) |
 | `mako`    | `~/.config/mako` (config + palette colors)    |
 | `yazi`    | `~/.config/yazi` (palette-generated theme)    |
+| `qutebrowser` | `~/.config/qutebrowser` (config.py + palette-generated `palette.py`; linked to `~/.qutebrowser` too on macOS) |
 
 On macOS the Linux-only desktop packages (`foot`, `hypr`, `mako`, `niri`,
 `sway`, `waybar`, `widgets`) are not linked. A directory that several packages
@@ -193,6 +194,13 @@ package inside it.
 so only the colors are managed here; layout, icons and keymaps stay in
 `yazi.toml` and `keymap.toml`. Yazi reads the theme at startup, so restart it
 after a palette change (requires `palette` 0.12.0 or newer).
+
+`palette sync` writes qutebrowser's colors to `~/.qutebrowser/palette.py` on
+macOS and `~/.config/qutebrowser/palette.py` on Linux. The hand-written
+`config.py` pulls that fragment in with `config.source("palette.py")`, so
+keybinds, fonts and dark-mode policy stay in the repository file and only the
+colors are generated. Qutebrowser has no reload signal: run `:config-source` in
+a running instance, or restart it, after a palette change.
 
 The `fonts` package also ships a **Helvetica** family
 (`texgyreheros-{regular,bold,italic,bolditalic}.otf`, next to
