@@ -202,6 +202,12 @@ keybinds, fonts and dark-mode policy stay in the repository file and only the
 colors are generated. Qutebrowser has no reload signal: run `:config-source` in
 a running instance, or restart it, after a palette change.
 
+`config.py` also points the startup page and every new tab at
+`$PORTALS/personal.index.html`, the page generated from `personal.portal.yml` in
+the Nuage portals repository. `PORTALS` comes from the environment and falls back
+to `~/Nuage/Portals`, so launching from a shell or from the macOS app bundle
+reaches the same file.
+
 The `fonts` package also ships a **Helvetica** family
 (`texgyreheros-{regular,bold,italic,bolditalic}.otf`, next to
 `fonts/LICENSE-TeXGyreHeros.txt`). Helvetica is a commercial Monotype typeface,

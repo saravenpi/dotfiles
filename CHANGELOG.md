@@ -20,6 +20,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   XDG directory, and the package directory is kept real so bookmarks and
   quickmarks stay out of the repository.
 
+- `qutebrowser`: the startup page and every new tab open the personal portal
+  built from `$PORTALS`, which defaults to `~/Nuage/Portals`. The path is read
+  from the environment at config load, so the shell and the macOS app bundle
+  land on the same page.
+
 ## [0.28.1] - 2026-12-12
 
 ### Fixed
