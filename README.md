@@ -64,7 +64,7 @@ only you can choose a school directory or an ntfy topic.
 | `WORKSPACE_PRO` | `gow` | Work/professional workspace directory. |
 | `SCHOOL`        | `gos` | School directory. |
 | `NUAGE`         | `gon`, `setwallpaper` | Local directory of your personal Nuage space. The one path to set per machine. |
-| `BRAIN`         | `gob`, `brain`, `b`, `bnn`, `j` | Notes vault, `$NUAGE/Brain` unless set. `j` writes to `$BRAIN/Journal` and reads `$BRAIN/Templates/daily_template.md`. |
+| `BRAIN`         | `gob`, `brain`, `b`, `bnn`, `j`, `journal_check` | Notes vault, `$NUAGE/Brain` unless set. `j` writes to `$BRAIN/Journal` and reads `$BRAIN/Templates/daily_template.md`. `journal_check` reads `$BRAIN/Journal` to warn at shell startup when today's note is missing. |
 | `WALLPAPERS`    | `setwallpaper` | Wallpaper folder, `$NUAGE/Pictures/Wallpapers` unless set. |
 | `PORTALS`       | `cportal` | Directory holding portal YAML files, `$NUAGE/Portals` unless set. |
 | `HARNESS`       | `a` (when `bulle` is installed) | Command the `a` alias runs. |

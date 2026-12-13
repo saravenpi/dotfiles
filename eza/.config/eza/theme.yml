@@ -2854,6 +2854,11 @@ filenames:
       glyph: "\U000F0431"
       style:
         foreground: Blue
+  crates:
+    icon:
+      glyph: 
+      style:
+        foreground: Yellow
   dist:
     icon:
       glyph: "\U000F06EB"

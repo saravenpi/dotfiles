@@ -3,7 +3,7 @@
 
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-tmux bind-key b run-shell "bash '$CURRENT_DIR/scripts/toggle.sh'"
+tmux bind-key p run-shell "bash '$CURRENT_DIR/scripts/toggle.sh'"
 
 # sidebar on + new window = sidebar opens in it too (auto-close is scoped
 # per-window when the canvas pane is created, not via a global hook)

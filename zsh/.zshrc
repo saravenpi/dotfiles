@@ -14,3 +14,5 @@ do
 done
 
 command -v poke >/dev/null 2>&1 && poke spawn
+
+command -v journal_check >/dev/null 2>&1 && journal_check

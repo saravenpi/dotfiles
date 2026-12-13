@@ -359,7 +359,7 @@ Usage: j [text]
        j [command] [args]
 
 Commands:
-  j                    Open today's note
+  j                    Show this help
   j "text"             Append a timestamped line to Journal
   j a "text"           Append a timestamped line to Journal
   j r "text"           Append a timestamped line to Rêve
@@ -382,7 +382,7 @@ main() {
     }
 
     if [ "$#" -eq 0 ]; then
-        journal_open_date "$(date +%F)"
+        journal_help
         return
     fi
 

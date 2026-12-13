@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `shell`: the zsh welcome prints a reminder when today's journal entry is
+  missing. `journal_check` looks for `$BRAIN/Journal/<date>.md` and names the
+  last entry it finds, so a forgotten day is visible under the `poke spawn`
+  banner instead of going unnoticed.
+
 ## [0.28.1] - 2026-12-12
 
 ### Fixed
