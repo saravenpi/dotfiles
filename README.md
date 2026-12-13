@@ -208,6 +208,10 @@ the Nuage portals repository. `PORTALS` comes from the environment and falls bac
 to `~/Nuage/Portals`, so launching from a shell or from the macOS app bundle
 reaches the same file.
 
+The qutebrowser package needs `palette` 0.13.0 or newer for the `palette.py`
+fragment; until that release is installed, `palette sync` writes no fragment and
+qutebrowser reports that `palette.py` is missing.
+
 The `fonts` package also ships a **Helvetica** family
 (`texgyreheros-{regular,bold,italic,bolditalic}.otf`, next to
 `fonts/LICENSE-TeXGyreHeros.txt`). Helvetica is a commercial Monotype typeface,
