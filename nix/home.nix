@@ -56,6 +56,8 @@ in
     meson
     mise
     neovim
+    nixd
+    nixfmt-rfc-style
     nodejs_26
     pandoc
     pipx
@@ -67,6 +69,7 @@ in
     shellcheck
     shfmt
     stylua
+    svelte-language-server
     taplo
     tmux
     tokei
@@ -75,6 +78,7 @@ in
     typst
     vhs
     vscode-langservers-extracted
+    wgsl-analyzer
     yaml-language-server
     yazi
     yq-go

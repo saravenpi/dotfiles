@@ -10,7 +10,55 @@ return {
 				},
 			},
 		})
-		vim.lsp.enable({ "lua_ls", "clangd", "rust_analyzer", "gopls", "ts_ls", "svelte", "bashls", "jsonls", "yamlls", "taplo" })
+
+		-- nixd resolves real package and module options out of the flake that builds this
+		-- machine, so editing ~/.dotfiles/nix completes every home-manager option.
+		local uname = vim.uv.os_uname()
+		local system = (uname.machine:match("arm") and "aarch64" or "x86_64")
+			.. "-"
+			.. (uname.sysname == "Darwin" and "darwin" or "linux")
+		local dotfiles = vim.fn.expand("~/.dotfiles")
+		local nixd_options = {
+			home_manager = {
+				expr = string.format(
+					'(builtins.getFlake "%s").homeConfigurations."%s".options',
+					dotfiles,
+					system
+				),
+			},
+		}
+		if uname.sysname == "Darwin" then
+			nixd_options.nixos = {
+				expr = string.format(
+					'(builtins.getFlake "%s").darwinConfigurations.%s.options',
+					dotfiles,
+					vim.uv.os_gethostname():gsub("%..*$", "")
+				),
+			}
+		end
+		vim.lsp.config("nixd", {
+			settings = {
+				nixd = {
+					nixpkgs = { expr = "import <nixpkgs> {}" },
+					options = nixd_options,
+				},
+			},
+		})
+
+		vim.lsp.enable({
+			"lua_ls",
+			"clangd",
+			"rust_analyzer",
+			"gopls",
+			"ts_ls",
+			"svelte",
+			"bashls",
+			"jsonls",
+			"yamlls",
+			"taplo",
+			"nixd",
+			"wgsl_analyzer",
+		})
 
 		vim.api.nvim_create_autocmd("LspAttach", {
 			callback = function(ev)
@@ -83,10 +131,17 @@ return {
 			formatters_by_ft = {
 				lua = { "stylua" },
 				sh = { "shfmt" },
+				nix = { "nixfmt" },
+				toml = { "taplo" },
+				yaml = { "prettier" },
+				json = { "prettierd", "prettier", stop_after_first = true },
 				svelte = { "prettier" },
+				html = { "prettier" },
+				css = { "prettier" },
 				typescript = { "prettierd", "prettier", stop_after_first = true },
+				typescriptreact = { "prettierd", "prettier", stop_after_first = true },
 				javascript = { "prettierd", "prettier", stop_after_first = true },
-				json = { "prettierd" },
+				javascriptreact = { "prettierd", "prettier", stop_after_first = true },
 			},
 			formatters = {
 				prettier = {

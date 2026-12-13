@@ -86,7 +86,24 @@ return {
 		require("nvim-treesitter").setup({
 			install_dir = vim.fn.stdpath("data") .. "/site",
 		})
-		require("nvim-treesitter").install({ "json", "yaml", "toml", "svelte", "markdown", "markdown_inline", "go", "rust" })
+		require("nvim-treesitter").install({
+			"json",
+			"json5",
+			"yaml",
+			"toml",
+			"nix",
+			"wgsl",
+			"typescript",
+			"tsx",
+			"javascript",
+			"css",
+			"html",
+			"svelte",
+			"markdown",
+			"markdown_inline",
+			"go",
+			"rust",
+		})
 		vim.treesitter.language.register("json", "jsonl")
 
 		vim.api.nvim_create_autocmd("FileType", {
