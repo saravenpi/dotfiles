@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-13
+
 ### Added
 
 - `shell`: the zsh welcome prints a reminder when today's journal entry is
@@ -24,6 +26,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   built from `$PORTALS`, which defaults to `~/Nuage/Portals`. The path is read
   from the environment at config load, so the shell and the macOS app bundle
   land on the same page.
+
+### Fixed
+
+- `qutebrowser`: the config swallows the macOS file-open event for
+  `.qutebrowser-wrapped`, the script the nix wrapper runs qutebrowser through.
+  Qt reports the process arguments back as file-open events, so without this
+  every launch opened a tab showing that script.
 
 ## [0.28.1] - 2026-12-12
 
