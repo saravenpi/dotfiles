@@ -1,0 +1,21 @@
+version: 1
+facile:
+- filet
+- bulle
+- boite
+- poke
+- mycelium
+- tiroir
+- palette
+- nuage
+- journal
+nix:
+- fastfetch
+- antigravity
+- github:earendil-works/pi/stable
+- qutebrowser
+- yt-dlp
+- blender
+- fd
+- forgejo-cli
+flathub: []

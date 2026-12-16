@@ -13,8 +13,17 @@
 	"directories": {
 		"api": {
 			"color": "azure",
-			"glyph": "󱂛"
+			"glyph": ""
 		},
+        "backend": {
+			"color": "azure",
+			"glyph": ""
+		},
+        "backoffice": {
+			"color": "azure",
+			"glyph": "󰕮"
+		},
+
 		"apps": {
 			"color": "azure",
 			"glyph": "󰀻"
@@ -29,7 +38,7 @@
 		},
 		"client": {
 			"color": "azure",
-			"glyph": "󰍹"
+			"glyph": "󰾰"
 		},
 		"cmd": {
 			"color": "azure",
@@ -229,19 +238,19 @@
 		},
 		"compose.yaml": {
 			"color": "blue",
-			"glyph": "󰒋"
+			"glyph": "󰒍"
 		},
 		"compose.yml": {
 			"color": "blue",
-			"glyph": "󰒋"
+			"glyph": "󰒍"
 		},
 		"docker-compose.yaml": {
 			"color": "blue",
-			"glyph": "󰒋"
+			"glyph": "󰒍"
 		},
 		"docker-compose.yml": {
 			"color": "blue",
-			"glyph": "󰒋"
+			"glyph": "󰒍"
 		},
 		"douane.yml": {
 			"color": "red",
