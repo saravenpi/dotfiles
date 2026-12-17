@@ -3,10 +3,8 @@ facile:
 - filet
 - bulle
 - boite
-- poke
 - mycelium
 - tiroir
-- palette
 - nuage
 - journal
 nix:
@@ -18,4 +16,21 @@ nix:
 - blender
 - fd
 - forgejo-cli
+- wireshark
+- neovim
+- mise
+- tokei
+- zoxide
+- yazi
+- fzf
+- gh
+- glow
+- gum
+- csvlens
+- ripgrep
+- tmux
+- pandoc
+- typst
+- vhs
+- imagemagick
 flathub: []

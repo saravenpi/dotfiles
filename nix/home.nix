@@ -35,34 +35,23 @@ in
     clang-tools
     clippy
     cmake
-    csvlens
     delta
-    fd
-    fzf
-    gh
     git
     gitu
-    glow
     go
     go-tools
     gopls
-    gum
-    imagemagick
     jdk21
     just
     lefthook
     lua5_5
     lua-language-server
     meson
-    mise
-    neovim
     nixd
     nixfmt-rfc-style
     nodejs_26
-    pandoc
     pipx
     python314
-    ripgrep
     rust-analyzer
     rustc
     rustfmt
@@ -71,18 +60,12 @@ in
     stylua
     svelte-language-server
     taplo
-    tmux
-    tokei
     tree-sitter
     typescript-language-server
-    typst
-    vhs
     vscode-langservers-extracted
     wgsl-analyzer
     yaml-language-server
-    yazi
     yq-go
-    zoxide
     zsh
   ]
   ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ mas ]
