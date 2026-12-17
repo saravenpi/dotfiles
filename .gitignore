@@ -15,6 +15,9 @@ result-*
 # Theme state
 .theme_mode
 
+# kit lock beside the tracked package list
+kit/.config/kit/kit.yml.lock
+
 # Editor temp files
 .netrwhist
 .nvimlog

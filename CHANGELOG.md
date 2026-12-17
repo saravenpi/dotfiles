@@ -8,8 +8,25 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `nix`: kit is now the single package manager. The remaining packages from
+  `nix/home.nix` moved to `kit/.config/kit/kit.yml`; home-manager keeps only
+  `mas` on macOS and links config files. Android keeps its tools in
+  `nix/droid.nix`.
+- `nix/links.nix`: `~/.config/kit` is linked as a directory, so kit writes the
+  tracked `kit.yml` through the link instead of replacing a file symlink.
+- `shell`: every shell profile puts kit's Nix profile on `PATH`, ahead of the
+  home-manager and Homebrew paths.
+- `kit`: the installer fallback no longer tries to add `palette` and `poke`,
+  which are not in the kit catalog.
+- `kit`: `poke` and `palette` are installed from their own Nix flakes.
 - `qutebrowser`: the window is frameless, so macOS no longer draws a title bar
   over the browser.
+
+### Removed
+
+- `fusible` from `nix/home.nix`.
+- `mise`: removed from `kit.yml`, from the shell profiles and aliases, and
+  the `mise` package with `~/.config/mise`.
 
 ## [0.29.0] - 2026-12-13
 

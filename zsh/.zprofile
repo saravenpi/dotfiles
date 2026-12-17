@@ -12,16 +12,13 @@ elif [ -x /usr/local/bin/brew ]; then
 fi
 
 # brew shellenv prepends Homebrew, so put the Nix profiles back in front:
-# packages declared in flake.nix win over a brew copy of the same tool.
-for nix_dir in "$HOME/.local/state/kit/nix-profile/bin" /run/current-system/sw/bin \
-    "/etc/profiles/per-user/${USER:-}/bin" "$HOME/.nix-profile/bin"; do
+# the kit profile is listed last, so the loop prepends it first and packages
+# declared in kit.yml win over a brew or flake copy of the same tool.
+for nix_dir in "$HOME/.nix-profile/bin" "/etc/profiles/per-user/${USER:-}/bin" \
+    /run/current-system/sw/bin "$HOME/.local/state/kit/nix-profile/bin"; do
     [ -d "$nix_dir" ] && PATH="$nix_dir:$PATH"
 done
 unset nix_dir
-
-if command -v mise >/dev/null 2>&1; then
-    eval "$(mise activate zsh)"
-fi
 
 # Sway is the Wayland session on Linux only; macOS has no /dev/tty1.
 if [ "$(uname -s)" = "Linux" ] && [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ] \

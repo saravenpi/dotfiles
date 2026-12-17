@@ -1,3 +1,0 @@
-[settings]
-all_compile = false
-idiomatic_version_file_enable_tools = ["bun", "python"]

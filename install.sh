@@ -267,7 +267,7 @@ apply_nix() {
 
 # Install kit when it is missing, then install the Facile tools the shell
 # config calls. kit sync installs what ~/.config/kit/kit.yml lists; kit add
-# then covers tiroir, palette, poke and nuage on a machine whose list lacks them. kit
+# then covers tiroir and nuage on a machine whose list lacks them. kit
 # add rebuilds a tool even when it is installed, so only missing ones are added.
 install_kit() {
     kit="$(tool_bin kit)"
@@ -299,7 +299,7 @@ install_kit() {
     fi
 
     missing_tools=""
-    for tool in tiroir palette poke nuage; do
+    for tool in tiroir nuage; do
         [ -n "$(tool_bin "$tool")" ] || missing_tools="$missing_tools $tool"
     done
     if [ -n "$missing_tools" ]; then

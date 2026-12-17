@@ -19,10 +19,6 @@ if [ -n "$TMUX" ]; then
     add-zsh-hook precmd _update_fzf_from_tmux
 fi
 
-if command -v mise >/dev/null 2>&1; then
-    eval "$(mise activate zsh)"
-fi
-
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh --no-cmd)"
 fi

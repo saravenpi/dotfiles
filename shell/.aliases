@@ -118,7 +118,6 @@ fi
 command -v donut >/dev/null 2>&1 && alias d="donut"
 command -v purse >/dev/null 2>&1 && alias p="purse i"
 command -v vero >/dev/null 2>&1 && alias v="vero"
-command -v mise >/dev/null 2>&1 && alias m="mise"
 command -v iamb >/dev/null 2>&1 && alias i="iamb"
 command -v rg >/dev/null 2>&1 && alias rg="rg --smart-case"
 command -v bat >/dev/null 2>&1 && alias cat="bat"
