@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-17
+
 ### Changed
 
 - `nix`: kit is now the single package manager. The remaining packages from
