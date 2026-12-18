@@ -10,7 +10,7 @@ else
     PROMPT_BRANCH_OPEN='󰘬 '
     PROMPT_BRANCH_CLOSE=''
     PROMPT_NIX_LABEL='󱄅'
-    PROMPT_SSH_LABEL='󰣀 '
+    PROMPT_SSH_LABEL=' '
 fi
 
 if [ -n "${SSH_CONNECTION:-}" ]; then
