@@ -53,7 +53,7 @@ refresh() {
                 if [ "$down_count" -gt 0 ]; then
                     parts+=("#[fg=red]󰀨 ${down_count} down#[default]")
                 else
-                    parts+=("#[fg=green]󰗠#[default]")
+                    parts+=("#[fg=green]󰗠 ${down_count} down#[default]")
                 fi
             fi
         fi
@@ -75,7 +75,7 @@ refresh() {
         for part in "${parts[@]}"; do
             out="${out:+${out}  }${part}"
         done
-        printf '%s  \n' "$out" >"$tmp_file"
+        printf '%s  #[fg=#{@palette_color8}]│#[default]  \n' "$out" >"$tmp_file"
     else
         : >"$tmp_file"
     fi
