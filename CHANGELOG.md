@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.33.2] - 2026-12-19
+
+### Changed
+
+- `tmux`: removed `│` status bar separators and harmonized spacing to 3 spaces across `status-left`, window tabs, `git-status.sh`, and `facile-pulse.sh`.
+
 ## [0.33.1] - 2026-12-19
 
 ### Changed
