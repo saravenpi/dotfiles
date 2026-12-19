@@ -7,10 +7,28 @@ if [ "${TERM:-}" = "linux" ]; then
     PROMPT_NIX_LABEL='[nix]'
     PROMPT_SSH_LABEL=''
 else
-    PROMPT_BRANCH_OPEN='󰘬 '
-    PROMPT_BRANCH_CLOSE=''
+    PROMPT_BRANCH_GLYPH='󰘬'
     PROMPT_NIX_LABEL='󱄅'
-    PROMPT_SSH_LABEL=' '
+    PROMPT_SSH_GLYPH=''
+    _icons_file="${XDG_CONFIG_HOME:-$HOME/.config}/icons/icons.json"
+    if [ -r "$_icons_file" ] && command -v jq >/dev/null 2>&1; then
+        _prompt_icons="$(jq -r '[.prompt.branch.glyph // "", .prompt.nix.glyph // "", .prompt.ssh.glyph // ""] | @tsv' "$_icons_file" 2>/dev/null || true)"
+        if [ -n "$_prompt_icons" ]; then
+            IFS='	' read -r _b _n _s <<EOF
+$_prompt_icons
+EOF
+            [ -n "${_b:-}" ] && PROMPT_BRANCH_GLYPH="$_b"
+            [ -n "${_n:-}" ] && PROMPT_NIX_LABEL="$_n"
+            [ -n "${_s:-}" ] && PROMPT_SSH_GLYPH="$_s"
+            unset _b _n _s
+        fi
+        unset _prompt_icons
+    fi
+    unset _icons_file
+    PROMPT_BRANCH_OPEN="${PROMPT_BRANCH_GLYPH} "
+    PROMPT_BRANCH_CLOSE=''
+    PROMPT_SSH_LABEL="${PROMPT_SSH_GLYPH} "
+    unset PROMPT_BRANCH_GLYPH PROMPT_SSH_GLYPH
 fi
 
 if [ -n "${SSH_CONNECTION:-}" ]; then

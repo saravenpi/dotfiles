@@ -23,7 +23,14 @@
 			"color": "azure",
 			"glyph": "󰕮"
 		},
-
+        "admin": {
+			"color": "azure",
+			"glyph": "󰕮"
+		},
+        "web": {
+			"color": "azure",
+			"glyph": "󰖟"
+		},
 		"apps": {
 			"color": "azure",
 			"glyph": "󰀻"
@@ -335,6 +342,20 @@
 		"vercel.json": {
 			"color": "grey",
 			"glyph": ""
+		}
+	},
+	"prompt": {
+		"branch": {
+			"color": "green",
+			"glyph": "󰘬"
+		},
+		"nix": {
+			"color": "blue",
+			"glyph": "󱄅"
+		},
+		"ssh": {
+			"color": "purple",
+			"glyph": ""
 		}
 	}
 }

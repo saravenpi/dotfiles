@@ -2366,22 +2366,22 @@ filenames:
         foreground: Yellow
   compose.yaml:
     icon:
-      glyph: "\U000F048B"
+      glyph: "\U000F048D"
       style:
         foreground: Blue
   compose.yml:
     icon:
-      glyph: "\U000F048B"
+      glyph: "\U000F048D"
       style:
         foreground: Blue
   docker-compose.yaml:
     icon:
-      glyph: "\U000F048B"
+      glyph: "\U000F048D"
       style:
         foreground: Blue
   docker-compose.yml:
     icon:
-      glyph: "\U000F048B"
+      glyph: "\U000F048D"
       style:
         foreground: Blue
   douane.yml:
@@ -2821,7 +2821,27 @@ filenames:
         foreground: Yellow
   api:
     icon:
-      glyph: "\U000F109B"
+      glyph: 
+      style:
+        foreground: Blue
+  backend:
+    icon:
+      glyph: 
+      style:
+        foreground: Blue
+  backoffice:
+    icon:
+      glyph: "\U000F056E"
+      style:
+        foreground: Blue
+  admin:
+    icon:
+      glyph: "\U000F056E"
+      style:
+        foreground: Blue
+  web:
+    icon:
+      glyph: "\U000F059F"
       style:
         foreground: Blue
   apps:
@@ -2841,7 +2861,7 @@ filenames:
         foreground: Blue
   client:
     icon:
-      glyph: "\U000F0379"
+      glyph: "\U000F0FB0"
       style:
         foreground: Blue
   cmd:

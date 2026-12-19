@@ -6,6 +6,20 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-19
+
+### Added
+
+- `icons`: `icons.json` defines `prompt` glyphs (`branch`, `nix`, `ssh`) used by both the shell prompt and tmux.
+- `tmux`: window tabs show the SSH icon (`@ssh_icon`) whenever any pane in the window is running `ssh`.
+- `tmux`: `status-right` shows the active pane's git branch and dirty state (`git-status.sh`), a 60s background-cached Facile pulse (`facile-pulse.sh` for `sablier`, `sonde`, and `courrier`), and a colored mode indicator with icons (`PREFIX`, `COPY`, `SYNC`, `ZOOM`, `NORMAL`).
+- `kit`: added `sonde` to `kit.yml`.
+
+### Changed
+
+- `shell`: `.prompt` reads `branch`, `nix`, and `ssh` glyphs from `~/.config/icons/icons.json` with `jq`, keeping the existing glyphs as fallbacks.
+- `eza`: regenerated `theme.yml` from `icons.json` and `base.json`.
+
 ## [0.30.0] - 2026-12-17
 
 ### Changed
