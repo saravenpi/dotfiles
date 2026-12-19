@@ -64,7 +64,7 @@ is_nix_shell() {
     for child in $(pgrep -P "$ppid" 2>/dev/null || true); do
         pids="${pids},${child}"
     done
-    ps eww -p "$pids" 2>/dev/null | grep -Eq '(^|[[:space:]])IN_NIX_SHELL=(impure|pure)([[:space:]]|$)'
+    ps eww -p "$pids" 2>/dev/null | grep -Eq '(^|[[:space:]])(IN_NIX_SHELL=(impure|pure)|(NIX_GCROOT|NIX_BUILD_TOP)=[^[:space:]]*nix-shell[^[:space:]]*)([[:space:]]|$)'
 }
 
 pane_icon() {
