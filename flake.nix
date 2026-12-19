@@ -38,6 +38,13 @@
         ];
       };
     in {
+      devShells = nixpkgs.lib.genAttrs systems (system:
+        let pkgs = nixpkgs.legacyPackages.${system}; in {
+          default = pkgs.mkShell {
+            packages = with pkgs; [ jq shellcheck yq-go ];
+          };
+        });
+
       homeConfigurations = nixpkgs.lib.genAttrs systems standalone;
 
       darwinConfigurations.lucy = nix-darwin.lib.darwinSystem {
