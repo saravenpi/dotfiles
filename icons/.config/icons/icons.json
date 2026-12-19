@@ -350,7 +350,7 @@
 			"glyph": "󰘬"
 		},
 		"editor": {
-			"color": "green",
+			"color": "grey",
 			"glyph": ""
 		},
 		"nix": {

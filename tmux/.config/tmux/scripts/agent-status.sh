@@ -74,7 +74,7 @@ pane_icon() {
         return 0
     fi
     if is_editor_pane "$pcmd" "$ppid"; then
-        printf '#[fg=%s]%s ' "$(option_or @palette_color2 '#73b8a8')" "$(option_or @editor_icon '')"
+        printf '#[fg=%s]%s ' "$(option_or @palette_color8 '#726b73')" "$(option_or @editor_icon '')"
         return 0
     fi
     if [ "$pcmd" = "ssh" ]; then
