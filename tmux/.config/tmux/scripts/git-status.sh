@@ -14,4 +14,4 @@ if [ -n "$(git --no-optional-locks -C "$dir" status --porcelain 2>/dev/null | he
     dirty="#[fg=yellow]*#[default]"
 fi
 
-printf '#[fg=green]%s#[default] %s%s  #[fg=#{@palette_color8}]│#[default]  ' "$icon" "$branch" "$dirty"
+printf '#[fg=green]%s#[default] %s%s   ' "$icon" "$branch" "$dirty"

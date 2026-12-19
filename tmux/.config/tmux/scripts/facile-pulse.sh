@@ -73,9 +73,9 @@ refresh() {
     if [ "${#parts[@]}" -gt 0 ]; then
         out=""
         for part in "${parts[@]}"; do
-            out="${out:+${out}  }${part}"
+            out="${out:+${out}   }${part}"
         done
-        printf '%s  #[fg=#{@palette_color8}]│#[default]  \n' "$out" >"$tmp_file"
+        printf '%s   \n' "$out" >"$tmp_file"
     else
         : >"$tmp_file"
     fi
