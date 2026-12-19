@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.32.1] - 2026-12-19
+
+### Fixed
+
+- `tmux`: [agent-status.sh](tmux/.config/tmux/scripts/agent-status.sh) matches pane IDs exactly with `awk` and re-syncs windows whose `@agent_icons` drifted from active state files.
+
 ## [0.32.0] - 2026-12-19
 
 ### Added
