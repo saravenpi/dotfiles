@@ -23,3 +23,14 @@ gates:
   - name: filet-fix
     command: [filet, clean]
     format: true
+
+hooks:
+  - on: session_start
+    run: ~/.config/tmux/scripts/agent-status.sh set idle
+    async: true
+  - on: before_tool_call
+    run: ~/.config/tmux/scripts/agent-status.sh set working
+    async: true
+  - on: after_tool_call
+    run: ~/.config/tmux/scripts/agent-status.sh set working
+    async: true

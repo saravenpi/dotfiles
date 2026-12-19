@@ -6,6 +6,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-19
+
+### Added
+
+- `tmux`: [agent-status.sh](tmux/.config/tmux/scripts/agent-status.sh) tracks per-pane agent state (`working`, `waiting`, `done`, `idle`) and renders one colored icon per active agent pane in the window tab (`@agent_icons`) without altering the tab name color.
+- `bulle`: wired `session_start`, `before_tool_call`, and `after_tool_call` hooks in `config.yml` to update tmux tab agent status.
+
+### Removed
+
+- `tmux`: removed the vendored `tmux-agent-sidebar` plugin and its `plugins.conf` entry.
+
 ## [0.31.0] - 2026-12-19
 
 ### Added
