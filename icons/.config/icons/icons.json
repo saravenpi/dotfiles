@@ -349,9 +349,17 @@
 			"color": "green",
 			"glyph": "󰘬"
 		},
+		"editor": {
+			"color": "green",
+			"glyph": ""
+		},
 		"nix": {
 			"color": "blue",
 			"glyph": "󱄅"
+		},
+		"shell": {
+			"color": "grey",
+			"glyph": ""
 		},
 		"ssh": {
 			"color": "purple",
