@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.33.1] - 2026-12-19
+
+### Changed
+
+- `tmux`: added `│` separators with extra padding after `status-left`, between tabs, and between right-side status segments (`git-status.sh`, `facile-pulse.sh`, and the mode indicator).
+- `tmux`: `facile-pulse.sh` shows `󰗠 0 down` for `sonde` when no monitors are down instead of an icon alone.
+
 ## [0.33.0] - 2026-12-19
 
 ### Added
