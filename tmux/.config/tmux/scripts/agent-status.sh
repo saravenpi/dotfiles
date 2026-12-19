@@ -52,6 +52,13 @@ is_editor_pane() {
     has_child_matching "$ppid" '(^|/)(n?vim|vi|vis|hx|helix|kak|kakoune|nano|micro|emacs)$'
 }
 
+is_shell_idle() {
+    case "$1" in
+        zsh|bash|sh|fish|-zsh|-bash|-sh|-fish) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
 is_nix_shell() {
     local ppid="$1" pids="$1" child
     for child in $(pgrep -P "$ppid" 2>/dev/null || true); do
@@ -81,11 +88,17 @@ pane_icon() {
         printf '#[fg=%s]%s ' "$(option_or @palette_color5 '#bf9fd4')" "$(option_or @ssh_icon '')"
         return 0
     fi
+    local shell_color
+    if is_shell_idle "$pcmd"; then
+        shell_color="$(option_or @palette_color8 '#726b73')"
+    else
+        shell_color="$(option_or @palette_color3 '#e49981')"
+    fi
     if is_nix_shell "$ppid"; then
-        printf '#[fg=%s]%s ' "$(option_or @palette_color4 '#92acdb')" "$(option_or @nix_icon '󱄅')"
+        printf '#[fg=%s]%s ' "$shell_color" "$(option_or @nix_icon '󱄅')"
         return 0
     fi
-    printf '#[fg=%s]%s ' "$(option_or @palette_color8 '#726b73')" "$(option_or @shell_icon '')"
+    printf '#[fg=%s]%s ' "$shell_color" "$(option_or @shell_icon '')"
 }
 
 sync_window() {

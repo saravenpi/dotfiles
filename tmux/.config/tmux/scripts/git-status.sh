@@ -10,7 +10,7 @@ branch=$(git -C "$dir" symbolic-ref --short HEAD 2>/dev/null || git -C "$dir" re
 [ -n "$branch" ] || exit 0
 
 dirty=""
-if [ -n "$(git -C "$dir" status --porcelain 2>/dev/null | head -n 1)" ]; then
+if [ -n "$(git --no-optional-locks -C "$dir" status --porcelain 2>/dev/null | head -n 1)" ]; then
     dirty="#[fg=yellow]*#[default]"
 fi
 
