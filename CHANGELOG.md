@@ -6,6 +6,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-19
+
+### Added
+
+- `icons`: `icons.json` defines `prompt.editor` (``) and `prompt.shell` (``) glyphs.
+- `tmux`: window tabs render one ordered icon per pane via `@pane_icons` (dynamic agent state, neutral editor, `ssh`, `nix` shell, or normal shell colored when a command is running), refreshed on pane lifecycle hooks and `status-interval 5`.
+- `nix`: `flake.nix` provides a default `devShell` (`jq`, `shellcheck`, `yq-go`).
+
+### Changed
+
+- `tmux`: `status-left` uses the tmux icon (``) for the session name and `window-status-separator` renders `│` between tabs.
+
+### Fixed
+
+- `tmux`: `git-status.sh` passes `--no-optional-locks` to avoid `.git/index.lock` races during status refreshes.
+
 ## [0.32.1] - 2026-12-19
 
 ### Fixed
