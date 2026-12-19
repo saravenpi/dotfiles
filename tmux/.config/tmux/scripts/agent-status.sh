@@ -88,9 +88,10 @@ case "$cmd" in
         pane_list="$(tmux list-panes -a -F '#{pane_id}|#{window_id}|#{pane_current_command}|#{pane_pid}' 2>/dev/null || true)"
         changed=0
         dirty_wins=""
+        state_wins=""
         for f in "${files[@]}"; do
             pane_id="$(basename "$f" .state)"
-            row="$(printf '%s\n' "$pane_list" | grep -F "${pane_id}|" | head -n 1 || true)"
+            row="$(printf '%s\n' "$pane_list" | awk -F'|' -v p="$pane_id" '$1 == p { print; exit }')"
             if [ -z "$row" ]; then
                 rm -f "$f"
                 changed=1
@@ -101,12 +102,22 @@ case "$cmd" in
                 rm -f "$f"
                 dirty_wins="${dirty_wins} ${win}"
                 changed=1
+                continue
             fi
+            state_wins="${state_wins} ${win}"
         done
+        while IFS='|' read -r win aicons; do
+            if [ "$changed" -eq 1 ] && [ -n "$aicons" ]; then
+                dirty_wins="${dirty_wins} ${win}"
+            elif [ -n "$aicons" ] && [[ " ${state_wins} " != *" ${win} "* ]]; then
+                dirty_wins="${dirty_wins} ${win}"
+                changed=1
+            elif [ -z "$aicons" ] && [[ " ${state_wins} " == *" ${win} "* ]]; then
+                dirty_wins="${dirty_wins} ${win}"
+                changed=1
+            fi
+        done < <(tmux list-windows -a -F '#{window_id}|#{@agent_icons}' 2>/dev/null || true)
         if [ "$changed" -eq 1 ]; then
-            while IFS='|' read -r win aicons; do
-                [ -n "$aicons" ] && dirty_wins="${dirty_wins} ${win}"
-            done < <(tmux list-windows -a -F '#{window_id}|#{@agent_icons}' 2>/dev/null || true)
             for win in $(printf '%s\n' $dirty_wins | sort -u); do
                 sync_window "$win"
             done
