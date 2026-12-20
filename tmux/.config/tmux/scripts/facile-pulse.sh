@@ -25,6 +25,7 @@ refresh() {
     fi
     trap 'rmdir "$lock_dir" 2>/dev/null || true' EXIT
 
+    pill_bg="#231e24"
     parts=()
 
     if command -v sablier >/dev/null 2>&1; then
@@ -34,13 +35,13 @@ refresh() {
                 elapsed=${sablier_out%% *}
                 project=${sablier_out#*[}
                 project=${project%]}
-                parts+=("#[fg=green]󱎫 ${elapsed} ${project}#[default]")
+                parts+=("#[fg=${pill_bg},bg=default]#[fg=#73b8a8,bg=${pill_bg}]󱎫 ${elapsed} ${project}#[fg=${pill_bg},bg=default]")
                 ;;
             *" Paused ["*)
                 elapsed=${sablier_out%% *}
                 project=${sablier_out#*[}
                 project=${project%]}
-                parts+=("#[fg=yellow]󱎫 ${elapsed} ${project} (paused)#[default]")
+                parts+=("#[fg=${pill_bg},bg=default]#[fg=#e49981,bg=${pill_bg}]󱎫 ${elapsed} ${project} (paused)#[fg=${pill_bg},bg=default]")
                 ;;
         esac
     fi
@@ -51,9 +52,9 @@ refresh() {
             down_count=$(printf '%s' "$sonde_json" | jq '[.[] | select(.status == "down")] | length' 2>/dev/null || true)
             if [ -n "$down_count" ]; then
                 if [ "$down_count" -gt 0 ]; then
-                    parts+=("#[fg=red]󰀨 ${down_count} down#[default]")
+                    parts+=("#[fg=${pill_bg},bg=default]#[fg=#e39792,bg=${pill_bg}]󰀨 ${down_count} down#[fg=${pill_bg},bg=default]")
                 else
-                    parts+=("#[fg=green]󰗠 ${down_count} down#[default]")
+                    parts+=("#[fg=${pill_bg},bg=default]#[fg=#73b8a8,bg=${pill_bg}]󰗠 ${down_count} down#[fg=${pill_bg},bg=default]")
                 fi
             fi
         fi
@@ -64,7 +65,7 @@ refresh() {
         if [ -n "$courrier_json" ]; then
             unread_count=$(printf '%s' "$courrier_json" | jq '.total // 0' 2>/dev/null || true)
             if [ -n "$unread_count" ] && [ "$unread_count" -gt 0 ]; then
-                parts+=("#[fg=cyan]󰇮 ${unread_count}#[default]")
+                parts+=("#[fg=${pill_bg},bg=default]#[fg=#70b7b7,bg=${pill_bg}]󰇮 ${unread_count}#[fg=${pill_bg},bg=default]")
             fi
         fi
     fi
@@ -73,9 +74,9 @@ refresh() {
     if [ "${#parts[@]}" -gt 0 ]; then
         out=""
         for part in "${parts[@]}"; do
-            out="${out:+${out}   }${part}"
+            out="${out:+${out} }${part}"
         done
-        printf '%s   \n' "$out" >"$tmp_file"
+        printf '%s \n' "$out" >"$tmp_file"
     else
         : >"$tmp_file"
     fi
