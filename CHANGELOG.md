@@ -6,6 +6,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-20
+
+### Added
+
+- `tmux`: pill-shaped status bar containers (``/``) across `status-left`, window tabs, `git-status.sh`, `facile-pulse.sh`, and the `status-right` mode indicator, with a neutral `#333333` active/session pill and state-driven mode colors.
+- `tmux`: enabled `automatic-rename` formatted to the pane's current directory basename (`#{b:pane_current_path}`).
+
+### Changed
+
+- `tmux`: harmonized status bar spacing to 1 space between pills, zero outer edge padding, and 2 spaces between pane icons and the window title.
+
 ## [0.33.2] - 2026-12-19
 
 ### Changed
