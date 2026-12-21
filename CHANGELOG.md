@@ -6,6 +6,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.34.1] - 2026-12-21
+
+### Changed
+
+- `ghostty`: use `Undefined Nerd Font` (`Medium`) instead of `Undefined Nerd Font Mono`.
+- `icons`, `tmux`: switch `prompt.shell` glyph to `󰞷` and tighten window tab spacing between `@pane_icons` and the window title to 1 space.
+
+### Fixed
+
+- `tmux`: prefix `<` and `>` now use `#{window_start_flag}`/`#{window_end_flag}` instead of lexicographic index comparisons (fixing `>` at 10+ windows), rotate cleanly across the first and last positions, and also bind `C-S-<`/`C-S->` for overlapping Ctrl under Ghostty `extkeys`.
+
 ## [0.34.0] - 2026-12-20
 
 ### Added
