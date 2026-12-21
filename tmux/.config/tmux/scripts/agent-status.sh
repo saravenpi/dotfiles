@@ -98,7 +98,7 @@ pane_icon() {
         printf '#[fg=%s]%s ' "$shell_color" "$(option_or @nix_icon '󱄅')"
         return 0
     fi
-    printf '#[fg=%s]%s ' "$shell_color" "$(option_or @shell_icon '')"
+    printf '#[fg=%s]%s ' "$shell_color" "$(option_or @shell_icon '󰞷')"
 }
 
 sync_window() {

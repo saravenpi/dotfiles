@@ -359,7 +359,7 @@
 		},
 		"shell": {
 			"color": "grey",
-			"glyph": ""
+			"glyph": "󰞷"
 		},
 		"ssh": {
 			"color": "purple",

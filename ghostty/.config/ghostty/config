@@ -8,7 +8,8 @@ background-blur = true
 window-padding-x = 10
 window-padding-y = 10
 
-font-family = "Undefined Nerd Font Mono"
+font-family = "Undefined Nerd Font"
+font-style = "Medium"
 font-style-bold = false
 
 theme = palette
